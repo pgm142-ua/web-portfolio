@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es" data-reading="normal">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pablo García Medina · Ingeniería Informática, Datos e IA</title>
+  <meta name="description" content="Portfolio de Pablo García Medina. Doble grado en Ingeniería Informática y ADE en Alicante. Pipelines de datos en Snowflake y aplicaciones de IA accesibles como DyslexiAssist.">
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+
+  <!-- Strict 2-font pairing: Plus Jakarta Sans (Product Studio display/UI) + Lexend (high-legibility reading & Easy Reading mode) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('pgm_reading_mode') === 'easy') {
+          document.documentElement.setAttribute('data-reading', 'easy');
+        }
+        var savedLang = localStorage.getItem('pgm_lang');
+        if (savedLang === 'en' || savedLang === 'es') {
+          document.documentElement.setAttribute('lang', savedLang);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skip">Saltar al contenido principal</a>
+
+  <!-- Reading ruler (active only in Easy Reading mode on pointer devices) -->
+  <div class="reading-ruler" id="reading-ruler" aria-hidden="true"></div>
+
+  <!-- Single-line sticky navigation -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-wordmark" aria-label="Pablo García Medina, inicio">
+        Pablo García Medina
+      </a>
+
+      <nav class="primary-nav" aria-label="Navegación principal">
+        <a href="#proyectos" data-i18n="nav.projects">Proyectos</a>
+        <a href="#trayectoria" data-i18n="nav.experience">Trayectoria</a>
+        <a href="#sobre-mi" data-i18n="nav.about">Sobre mí</a>
+        <a href="#contacto" data-i18n="nav.contact">Contacto</a>
+      </nav>
+
+      <div class="header-controls">
+        <label class="reading-switch" for="reading-toggle">
+          <input type="checkbox" id="reading-toggle" role="switch" aria-checked="false">
+          <span class="switch-track" aria-hidden="true">
+            <span class="switch-thumb"></span>
+          </span>
+          <span class="switch-label" data-i18n="nav.easyReading">Lectura fácil</span>
+        </label>
+
+        <div class="lang-segmented" role="group" aria-label="Idioma">
+          <button type="button" class="lang-option is-active" data-lang="es" aria-pressed="true">ES</button>
+          <button type="button" class="lang-option" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Abrir menú">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <div class="container mobile-drawer-inner">
+        <a href="#proyectos" data-i18n="nav.projects">Proyectos</a>
+        <a href="#trayectoria" data-i18n="nav.experience">Trayectoria</a>
+        <a href="#sobre-mi" data-i18n="nav.about">Sobre mí</a>
+        <a href="#contacto" data-i18n="nav.contact">Contacto</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- HERO: Oversized Product Studio headline + asymmetric intro & B&W editorial portrait -->
+    <section class="hero" id="top">
+      <div class="container">
+        <h1 class="hero-title" data-i18n="hero.title">Tecnología que se entiende.</h1>
+
+        <div class="hero-band">
+          <div class="hero-copy">
+            <p class="hero-subtitle" data-i18n="hero.subtitle">
+              Ingeniero informático y graduado en ADE en Alicante. Construyo pipelines de datos y aplicaciones de IA claras para las personas.
+            </p>
+            <div class="hero-action">
+              <a href="#proyectos" class="btn-primary" data-i18n="hero.cta">Ver proyectos</a>
+            </div>
+          </div>
+
+          <figure class="hero-portrait" aria-label="Retrato de Pablo García Medina">
+            <img
+              src="assets/portrait.jpg"
+              alt="Pablo García Medina"
+              class="portrait-img"
+              id="portrait-img"
+              loading="eager"
+              onerror="this.hidden=true; document.getElementById('portrait-placeholder').hidden=false;"
+            >
+            <div class="portrait-placeholder" id="portrait-placeholder" hidden>
+              <span class="portrait-initials" aria-hidden="true">PGM</span>
+              <span class="portrait-caption" data-i18n="hero.portraitNote">Alicante · Ingeniería Informática y ADE</span>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS: Interactive DyslexiAssist Studio + Snowflake Medallion Table + Norway Macro Chart -->
+    <section class="projects-section" id="proyectos">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" data-i18n="projects.heading">Proyectos seleccionados</h2>
+          <p class="section-intro" data-i18n="projects.intro">
+            Producto real con IA, arquitectura de datos en la nube y análisis económico riguroso.
+          </p>
+        </div>
+
+        <!-- Project 1: DyslexiAssist Interactive Reading Studio -->
+        <article class="studio-card" aria-labelledby="proj-dyslexiassist">
+          <div class="studio-head">
+            <div>
+              <h3 id="proj-dyslexiassist" class="project-title" data-i18n="projects.dyslexi.title">
+                Lectura accesible impulsada por IA
+              </h3>
+              <p class="project-meta" data-i18n="projects.dyslexi.meta">
+                DyslexiAssist · TFG Ingeniería Informática · 10/10 · Artículo de investigación en preparación
+              </p>
+            </div>
+            <button type="button" class="btn-secondary-action" id="activate-easy-from-card" data-i18n="projects.dyslexi.cta">
+              Aplicar lectura fácil a toda la web
+            </button>
+          </div>
+
+          <!-- Realistic interactive desktop reading window -->
+          <div class="workbench" id="dyslexi-workbench" data-surface="cream" data-font="lexend">
+            <div class="workbench-bar">
+              <div class="workbench-control">
+                <span class="control-label" data-i18n="lab.font">Fuente</span>
+                <div class="segmented" role="group" aria-label="Tipo de fuente">
+                  <button type="button" class="seg-btn" data-lab-font="sans" aria-pressed="false">Sans</button>
+                  <button type="button" class="seg-btn is-active" data-lab-font="lexend" aria-pressed="true">Lexend</button>
+                </div>
+              </div>
+
+              <div class="workbench-control workbench-slider-wrap">
+                <label class="control-label" for="lab-leading">
+                  <span data-i18n="lab.leading">Interlineado</span>
+                  <span class="tabular-val" id="lab-leading-val">1.6x</span>
+                </label>
+                <input type="range" id="lab-leading" class="studio-range" min="1.3" max="2.0" step="0.1" value="1.6">
+              </div>
+
+              <div class="workbench-control">
+                <span class="control-label" data-i18n="lab.surface">Fondo</span>
+                <div class="segmented" role="group" aria-label="Color de fondo">
+                  <button type="button" class="seg-btn" data-lab-surface="white" aria-pressed="false" data-i18n="lab.white">Blanco</button>
+                  <button type="button" class="seg-btn is-active" data-lab-surface="cream" aria-pressed="true" data-i18n="lab.cream">Crema</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="workbench-canvas" id="lab-canvas">
+              <p class="lab-paragraph" data-i18n="lab.p1">
+                La lectura accesible reduce la fatiga visual al ajustar el espaciado entre líneas y ofrecer un contraste cálido sin deslumbramientos.
+              </p>
+              <p class="lab-paragraph" data-i18n="lab.p2">
+                Al adaptar la tipografía y el ritmo de cada párrafo con Google Gemini Flash, <mark class="lab-focus">la comprensión mejora de forma natural</mark> tanto en estudio como en documentación técnica.
+              </p>
+              <p class="lab-paragraph" data-i18n="lab.p3">
+                Cada ajuste se guarda en el navegador para respetar la privacidad del lector y mantener una experiencia serena y sin distracciones.
+              </p>
+            </div>
+          </div>
+
+          <div class="studio-foot">
+            <p class="project-desc" data-i18n="projects.dyslexi.desc">
+              Aplicación web que integra la API de Google Gemini Flash para adaptar textos complejos a personas con dislexia. Actualmente preparando un artículo de investigación documentando el diseño y la evaluación experimental.
+            </p>
+            <p class="project-stack" data-i18n="projects.dyslexi.stack">
+              Python · Gemini Flash API · Accesibilidad WCAG AA · Evaluación de legibilidad
+            </p>
+          </div>
+        </article>
+
+        <!-- Project 2: DXC Technology Snowflake Medallion (Interactive Table) -->
+        <article class="ledger-case" aria-labelledby="proj-dxc">
+          <div class="ledger-copy">
+            <h3 id="proj-dxc" class="project-title" data-i18n="projects.dxc.title">
+              Del dato en bruto a decisiones de negocio
+            </h3>
+            <p class="project-meta" data-i18n="projects.dxc.meta">
+              DXC Technology · Pipeline Medallion en Snowflake · 2026
+            </p>
+            <p class="project-desc" data-i18n="projects.dxc.desc">
+              Diseño e implementación de un pipeline de datos completo siguiendo arquitectura Medallion: ingesta inmutable, limpieza y modelado en Snowflake, y cuadros de mando ejecutivos en PowerBI.
+            </p>
+            <p class="project-stack">Snowflake · SQL · PowerBI · Medallion Architecture</p>
+          </div>
+
+          <div class="ledger-artifact">
+            <div class="table-wrap">
+              <table class="data-table" aria-label="Capas del pipeline Medallion en Snowflake">
+                <thead>
+                  <tr>
+                    <th scope="col" data-i18n="projects.dxc.colLayer">Capa</th>
+                    <th scope="col" data-i18n="projects.dxc.colTable">Tabla modelo</th>
+                    <th scope="col" data-i18n="projects.dxc.colStatus">Estado</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="med-row is-selected" data-layer="bronze" tabindex="0">
+                    <td class="cell-strong">Bronze</td>
+                    <td class="cell-mono">raw_events</td>
+                    <td><span class="status-cell" data-i18n="projects.dxc.stBronze">Ingesta</span></td>
+                  </tr>
+                  <tr class="med-row" data-layer="silver" tabindex="0">
+                    <td class="cell-strong">Silver</td>
+                    <td class="cell-mono">clean_orders</td>
+                    <td><span class="status-cell" data-i18n="projects.dxc.stSilver">Validado</span></td>
+                  </tr>
+                  <tr class="med-row" data-layer="gold" tabindex="0">
+                    <td class="cell-strong">Gold</td>
+                    <td class="cell-mono">kpi_margin</td>
+                    <td><span class="status-cell is-active-dot" data-i18n="projects.dxc.stGold">PowerBI</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="artifact-caption" id="medallion-caption" aria-live="polite">
+              <strong id="medallion-detail-title" data-i18n="projects.dxc.bronzeTitle">Bronze: ingesta sin pérdida</strong>
+              <p id="medallion-detail-desc" data-i18n="projects.dxc.bronzeDesc">
+                Almacenamiento fiel de las fuentes originales en Snowflake con metadatos de carga y trazabilidad completa.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3: Economic Analysis of Norway (FT-style Macro Chart) -->
+        <article class="ledger-case" aria-labelledby="proj-norway">
+          <div class="ledger-copy">
+            <h3 id="proj-norway" class="project-title" data-i18n="projects.norway.title">
+              Resiliencia macroeconómica de Noruega
+            </h3>
+            <p class="project-meta" data-i18n="projects.norway.meta">
+              TFG Administración y Dirección de Empresas · 10/10 Matrícula de Honor · 2026
+            </p>
+            <p class="project-desc" data-i18n="projects.norway.desc">
+              Análisis estructural de la economía noruega: productividad, balanza comercial, política fiscal contracíclica y el papel estabilizador de su fondo soberano frente a ciclos energéticos.
+            </p>
+            <p class="project-stack" data-i18n="projects.norway.stack">
+              Macroeconomía · Análisis de datos · Política económica · Estrategia
+            </p>
+          </div>
+
+          <div class="ledger-artifact chart-box">
+            <div class="chart-top">
+              <span class="chart-heading" data-i18n="projects.norway.chartTitle">Balanza exterior y estabilidad estructural</span>
+              <span class="chart-sub" data-i18n="projects.norway.chartUnit">Serie ilustrativa 2016 a 2024</span>
+            </div>
+            <svg viewBox="0 0 460 170" class="macro-svg" role="img" aria-label="Gráfico de evolución macroeconómica de Noruega 2016 a 2024">
+              <g class="macro-grid">
+                <line x1="20" y1="28" x2="440" y2="28"></line>
+                <line x1="20" y1="68" x2="440" y2="68"></line>
+                <line x1="20" y1="108" x2="440" y2="108"></line>
+                <line x1="20" y1="142" x2="440" y2="142"></line>
+              </g>
+              <!-- Secondary baseline series (EU reference) -->
+              <path
+                d="M 28 122 C 95 115, 165 104, 225 96 C 260 92, 280 120, 315 106 C 360 94, 405 90, 434 86"
+                class="macro-line-secondary"
+              ></path>
+              <!-- Primary series (Norway) -->
+              <path
+                d="M 28 118 C 95 108, 165 92, 225 84 C 258 80, 282 114, 315 92 C 355 66, 398 52, 434 32"
+                class="macro-line-primary"
+              ></path>
+              <g class="macro-labels">
+                <text x="48" y="162" text-anchor="middle">2016</text>
+                <text x="230" y="162" text-anchor="middle">2020</text>
+                <text x="412" y="162" text-anchor="middle">2024</text>
+              </g>
+            </svg>
+            <p class="artifact-note" data-i18n="projects.norway.chartFoot">
+              Regla fiscal del 3 % sobre el fondo soberano: estabilidad incluso en episodios de alta volatilidad energética.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE & EDUCATION -->
+    <section class="timeline-section" id="trayectoria">
+      <div class="container">
+        <h2 class="section-title" data-i18n="timeline.heading">Trayectoria</h2>
+
+        <ol class="timeline-list">
+          <li class="timeline-row">
+            <span class="timeline-date">2026</span>
+            <div class="timeline-content">
+              <h3 class="timeline-role" data-i18n="timeline.dxc.role">Data Engineering Intern, DXC Technology</h3>
+              <p class="timeline-desc" data-i18n="timeline.dxc.desc">
+                Bootcamp intensivo de ingeniería de datos, desarrollo de un pipeline Medallion completo en Snowflake y visualización de negocio en PowerBI.
+              </p>
+            </div>
+          </li>
+
+          <li class="timeline-row">
+            <span class="timeline-date">2025-2026</span>
+            <div class="timeline-content">
+              <h3 class="timeline-role" data-i18n="timeline.mediateca.role">Soporte técnico en Mediateca, Universidad de Alicante</h3>
+              <p class="timeline-desc" data-i18n="timeline.mediateca.desc">
+                400 horas de prácticas dando soporte técnico directo a estudiantes y personal docente en equipamiento y software.
+              </p>
+            </div>
+          </li>
+
+          <li class="timeline-row">
+            <span class="timeline-date">2021-2026</span>
+            <div class="timeline-content">
+              <h3 class="timeline-role" data-i18n="timeline.degree.role">Doble Grado en Ingeniería Informática y ADE, Universidad de Alicante</h3>
+              <p class="timeline-desc" data-i18n="timeline.degree.desc">
+                Formación técnica y de negocio combinada. Dos Trabajos de Fin de Grado calificados con 10/10, incluyendo Matrícula de Honor en ADE.
+              </p>
+            </div>
+          </li>
+
+          <li class="timeline-row">
+            <span class="timeline-date" data-i18n="timeline.referee.date">2021-hoy</span>
+            <div class="timeline-content">
+              <h3 class="timeline-role" data-i18n="timeline.referee.role">Árbitro de fútbol federado, FFCV</h3>
+              <p class="timeline-desc" data-i18n="timeline.referee.desc">
+                Dirección de partidos oficiales en la Comunidad Valenciana. Toma de decisiones rápidas bajo presión, aplicación del reglamento y resolución de conflictos.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ABOUT & SKILLS -->
+    <section class="about-section" id="sobre-mi">
+      <div class="container about-grid">
+        <div class="about-lead">
+          <h2 class="section-title" data-i18n="about.heading">Sobre mí</h2>
+          <p class="about-bio" data-i18n="about.bio1">
+            Soy de Alicante y combino ingeniería informática con visión de negocio. Me interesa construir software y sistemas de datos que reduzcan complejidad real en vez de añadirla.
+          </p>
+          <p class="about-bio" data-i18n="about.bio2">
+            Fuera del teclado arbitro partidos federados desde 2021, donde he aprendido a mantener la calma y tomar decisiones claras bajo presión.
+          </p>
+
+          <dl class="about-facts">
+            <div class="fact-item">
+              <dt data-i18n="about.factLangLabel">Idiomas</dt>
+              <dd data-i18n="about.factLangValue">Español nativo · Inglés C1 · Alemán A1</dd>
+            </div>
+            <div class="fact-item">
+              <dt data-i18n="about.factLocationLabel">Ubicación</dt>
+              <dd data-i18n="about.factLocationValue">Alicante, España · Abierto a oportunidades</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="about-skills" aria-label="Competencias técnicas y de negocio">
+          <div class="skill-group">
+            <h3 class="skill-group-title" data-i18n="skills.dataTitle">Datos e ingeniería</h3>
+            <p class="skill-group-body">Python · SQL · Snowflake · PowerBI · Medallion Architecture · Data Pipelines · Machine Learning · LLM APIs · Git · DevOps</p>
+          </div>
+          <div class="skill-group">
+            <h3 class="skill-group-title" data-i18n="skills.csTitle">Ingeniería informática</h3>
+            <p class="skill-group-body" data-i18n="skills.csBody">Sistemas inteligentes · Gestión de bases de datos · Estructuras de datos · Programación orientada a objetos</p>
+          </div>
+          <div class="skill-group">
+            <h3 class="skill-group-title" data-i18n="skills.bizTitle">Negocio y finanzas</h3>
+            <p class="skill-group-body" data-i18n="skills.bizBody">Dirección estratégica · Política económica · Análisis macroeconómico · Contabilidad financiera</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact-section" id="contacto">
+      <div class="container">
+        <h2 class="contact-heading" data-i18n="contact.heading">Hablemos.</h2>
+        <p class="contact-sub" data-i18n="contact.sub">
+          Busco incorporarme a un equipo de datos, producto o IA aplicada donde aportar rigor técnico y criterio de negocio.
+        </p>
+
+        <div class="contact-bar">
+          <div class="contact-email-wrap">
+            <a href="mailto:pablogarmed02@gmail.com" class="contact-email">pablogarmed02@gmail.com</a>
+            <button type="button" class="copy-email-btn" id="copy-email-btn" data-i18n="contact.copy">Copiar correo</button>
+          </div>
+
+          <div class="contact-links">
+            <a href="https://linkedin.com/in/pablo-garcia-medina" target="_blank" rel="noopener noreferrer" class="ext-link">
+              LinkedIn <span aria-hidden="true">↗</span>
+            </a>
+            <a href="https://github.com/pgm142-ua" target="_blank" rel="noopener noreferrer" class="ext-link">
+              GitHub <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p data-i18n="footer.copy">© 2026 Pablo García Medina · Accesibilidad WCAG AA</p>
+      <p id="footer-mode-note" data-i18n="footer.modeNormal">Modo estándar activo</p>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

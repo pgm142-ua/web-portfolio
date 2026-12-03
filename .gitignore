@@ -1,0 +1,9 @@
+# Local agent tooling
+.agents/
+skills-lock.json
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

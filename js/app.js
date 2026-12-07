@@ -46,7 +46,9 @@
   function selectMedallionLayer(layer) {
     currentLayer = layer;
     medRows.forEach(function (row) {
-      row.classList.toggle('is-selected', row.getAttribute('data-layer') === layer);
+      const isSelected = row.getAttribute('data-layer') === layer;
+      row.classList.toggle('is-selected', isSelected);
+      row.setAttribute('aria-selected', String(isSelected));
     });
     updateMedallionCopy();
   }
@@ -167,8 +169,10 @@
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(email).then(function () {
           copyEmailBtn.textContent = dict.contact.copied;
+          copyEmailBtn.classList.add('is-copied');
           setTimeout(function () {
             copyEmailBtn.textContent = window.PORTFOLIO_I18N[currentLang].contact.copy;
+            copyEmailBtn.classList.remove('is-copied');
           }, 1800);
         }).catch(function () {});
       }
@@ -182,8 +186,10 @@
       if (!text || !navigator.clipboard || !navigator.clipboard.writeText) return;
       navigator.clipboard.writeText(text).then(function () {
         btn.textContent = dict.projects.dyslexi.copied;
+        btn.classList.add('is-copied');
         setTimeout(function () {
           btn.textContent = window.PORTFOLIO_I18N[currentLang].projects.dyslexi.copy;
+          btn.classList.remove('is-copied');
         }, 1600);
       }).catch(function () {});
     });

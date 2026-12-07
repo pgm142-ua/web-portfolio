@@ -28,14 +28,14 @@ window.PORTFOLIO_I18N = {
       contact: 'Contacto'
     },
     hero: {
-      title: 'Soy Pablo. Desarrollo software y sistemas de datos.',
-      subtitle: 'Ingeniero informático y graduado en ADE, en Alicante. Trabajo con Python, SQL y aplicaciones de IA.',
+      title: 'Ingeniería de datos y software con visión de negocio.',
+      subtitle: 'Soy Pablo García Medina, doble graduado en Ingeniería Informática y ADE en Alicante. Trabajo con Python, SQL, Snowflake e IA aplicada.',
       cta: 'Ver proyectos',
       cvCta: 'Descargar CV (PDF)',
       portraitNote: 'Alicante · Ingeniería Informática y ADE'
     },
     projects: {
-      heading: 'Proyectos seleccionados',
+      heading: 'Proyectos',
       dyslexi: {
         title: 'DyslexiAssist',
         meta: 'TFG de Ingeniería Informática · 10/10',
@@ -160,14 +160,14 @@ window.PORTFOLIO_I18N = {
       contact: 'Contact'
     },
     hero: {
-      title: "I'm Pablo. I build software and data systems.",
-      subtitle: 'Computer Engineering and Business Administration graduate, based in Alicante. I work with Python, SQL and AI applications.',
+      title: 'Data and software engineering with a business mindset.',
+      subtitle: "I'm Pablo García Medina, a Computer Engineering and Business graduate in Alicante. I work with Python, SQL, Snowflake, and applied AI.",
       cta: 'View projects',
       cvCta: 'Download CV (PDF)',
       portraitNote: 'Alicante · Computer Engineering & Business'
     },
     projects: {
-      heading: 'Selected work',
+      heading: 'Projects',
       dyslexi: {
         title: 'DyslexiAssist',
         meta: 'Computer Engineering thesis · 10/10',

@@ -1,4 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#e11d48"/>
-  <text x="32" y="32" dy="0.35em" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="26" font-weight="600" fill="#ffffff">WP</text>
+  <rect width="64" height="64" rx="14" fill="#E9B44C"/>
+  <path
+    fill="#0D1417"
+    fill-rule="evenodd"
+    d="M17 14h16.5a11.5 11.5 0 0 1 0 23H26v13h-9V14Zm9 7v9h7a4.5 4.5 0 0 0 0-9h-7Z"
+  />
+  <rect x="39" y="42" width="8" height="8" rx="1.5" fill="#0D1417"/>
 </svg>

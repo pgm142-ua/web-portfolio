@@ -20,6 +20,7 @@ window.PORTFOLIO_I18N = {
       pipelineDiagram: 'Esquema del pipeline Medallion en Snowflake',
       medallionTable: 'Capas del pipeline Medallion en Snowflake',
       norwayChart: 'Evolución del saldo público general de Noruega (+14,1 % en 2024) frente a su saldo estructural no petrolero (-10,3 %) y Alemania (-1,7 %) entre 2015 y 2024',
+      chronoChart: 'Línea temporal de trayectoria de 2021 a hoy',
       skills: 'Competencias técnicas y de negocio'
     },
     nav: {
@@ -113,22 +114,34 @@ window.PORTFOLIO_I18N = {
     },
     timeline: {
       heading: 'Trayectoria',
+      now: 'Hoy',
+      activeBadge: 'En activo',
       dxc: {
-        role: 'Data Engineering Intern, DXC Technology',
+        role: 'Data Engineering Intern',
         desc: 'Bootcamp de ingeniería de datos, desarrollo de un pipeline Medallion en Snowflake y cuadros de mando en Power BI.'
       },
       mediateca: {
-        role: 'Soporte técnico en Mediateca, Universidad de Alicante',
-        desc: '400 horas de prácticas dando soporte técnico directo a estudiantes y personal docente en equipamiento y software.'
-      },
-      degree: {
-        role: 'Doble Grado en Ingeniería Informática y ADE, Universidad de Alicante',
-        desc: 'Dos Trabajos de Fin de Grado calificados con 10/10, con Matrícula de Honor en ADE.'
+        org: 'Universidad de Alicante',
+        role: 'Soporte técnico en Mediateca',
+        desc: '400 horas de prácticas dando soporte técnico directo a estudiantes y personal docente en equipamiento y software.',
+        tag1: '400 h',
+        tag2: 'Soporte IT'
       },
       referee: {
-        date: '2021-hoy',
-        role: 'Árbitro de fútbol federado, FFCV',
-        desc: 'Arbitro partidos oficiales en la Comunidad Valenciana desde 2021.'
+        date: '2021–hoy',
+        role: 'Árbitro de fútbol federado',
+        desc: 'Arbitro partidos oficiales en la Comunidad Valenciana desde 2021.',
+        tag1: 'Comunidad Valenciana'
+      }
+    },
+    education: {
+      heading: 'Educación',
+      degree: {
+        org: 'Universidad de Alicante',
+        role: 'Doble Grado en Ingeniería Informática y ADE',
+        desc: 'Formación conjunta en desarrollo de software, ingeniería de datos y administración de empresas.',
+        statCs: 'TFG Ingeniería Informática',
+        statBiz: 'TFG ADE · Matrícula de Honor'
       }
     },
     about: {
@@ -180,6 +193,7 @@ window.PORTFOLIO_I18N = {
       pipelineDiagram: 'Snowflake Medallion pipeline diagram',
       medallionTable: 'Snowflake Medallion pipeline layers',
       norwayChart: 'Evolution of Norway general fiscal balance (+14.1% in 2024) vs. non-oil structural balance (-10.3%) and Germany (-1.7%) from 2015 to 2024',
+      chronoChart: 'Experience timeline from 2021 to present',
       skills: 'Technical and business skills'
     },
     nav: {
@@ -273,22 +287,34 @@ window.PORTFOLIO_I18N = {
     },
     timeline: {
       heading: 'Experience',
+      now: 'Now',
+      activeBadge: 'Active',
       dxc: {
-        role: 'Data Engineering Intern, DXC Technology',
+        role: 'Data Engineering Intern',
         desc: 'Data engineering bootcamp, a Medallion pipeline in Snowflake, and dashboards in Power BI.'
       },
       mediateca: {
-        role: 'Mediateca Support Intern, University of Alicante',
-        desc: '400-hour internship providing direct technical support for students and university staff across hardware and software workflows.'
-      },
-      degree: {
-        role: 'Dual Degree in Computer Engineering and Business Administration, University of Alicante',
-        desc: 'Earned 10/10 on both final-year theses, including Honours in Business Administration.'
+        org: 'University of Alicante',
+        role: 'Mediateca Support Intern',
+        desc: '400-hour internship providing direct technical support for students and university staff across hardware and software workflows.',
+        tag1: '400 h',
+        tag2: 'IT Support'
       },
       referee: {
-        date: '2021-present',
-        role: 'Federated Football Referee, FFCV',
-        desc: 'Officiating competitive matches across the Valencian Community since 2021.'
+        date: '2021–present',
+        role: 'Federated Football Referee',
+        desc: 'Officiating competitive matches across the Valencian Community since 2021.',
+        tag1: 'Valencian Community'
+      }
+    },
+    education: {
+      heading: 'Education',
+      degree: {
+        org: 'University of Alicante',
+        role: 'Dual Degree in Computer Engineering and Business Administration',
+        desc: 'Combined training in software engineering, data systems, and business administration.',
+        statCs: 'Computer Engineering Thesis',
+        statBiz: 'Business Thesis · Honours'
       }
     },
     about: {

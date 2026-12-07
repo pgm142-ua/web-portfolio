@@ -409,41 +409,112 @@
     <!-- EXPERIENCE & EDUCATION -->
     <section class="timeline-section" id="trayectoria">
       <div class="container">
-        <h2 class="section-title" data-i18n="timeline.heading">Trayectoria</h2>
+        <div class="career-grid">
+          <!-- Experience Column -->
+          <div class="career-col">
+            <h2 class="section-title" data-i18n="timeline.heading">Trayectoria</h2>
 
-        <ol class="timeline-list">
-          <li class="timeline-row">
-            <span class="timeline-date">2026</span>
-            <div class="timeline-content">
-              <h3 class="timeline-role" data-i18n="timeline.dxc.role">Data Engineering Intern, DXC Technology</h3>
-              <p class="timeline-desc" data-i18n="timeline.dxc.desc">Bootcamp de ingeniería de datos, desarrollo de un pipeline Medallion en Snowflake y cuadros de mando en Power BI.</p>
+            <!-- Chronological time-span overview (2021 → hoy) -->
+            <div class="chrono-chart" aria-label="Línea temporal de trayectoria de 2021 a hoy" data-i18n-aria="aria.chronoChart">
+              <div class="chrono-axis" aria-hidden="true">
+                <span>2021</span>
+                <span>2022</span>
+                <span>2023</span>
+                <span>2024</span>
+                <span>2025</span>
+                <span class="chrono-now" data-i18n="timeline.now">Hoy</span>
+              </div>
+              <div class="chrono-tracks">
+                <div class="chrono-row">
+                  <span class="chrono-label">DXC</span>
+                  <div class="chrono-bar-track">
+                    <span class="chrono-bar chrono-bar-dxc"></span>
+                  </div>
+                </div>
+                <div class="chrono-row">
+                  <span class="chrono-label">Mediateca</span>
+                  <div class="chrono-bar-track">
+                    <span class="chrono-bar chrono-bar-mediateca"></span>
+                  </div>
+                </div>
+                <div class="chrono-row">
+                  <span class="chrono-label">FFCV</span>
+                  <div class="chrono-bar-track">
+                    <span class="chrono-bar chrono-bar-ffcv is-ongoing"></span>
+                  </div>
+                </div>
+              </div>
             </div>
-          </li>
 
-          <li class="timeline-row">
-            <span class="timeline-date">2025-2026</span>
-            <div class="timeline-content">
-              <h3 class="timeline-role" data-i18n="timeline.mediateca.role">Soporte técnico en Mediateca, Universidad de Alicante</h3>
-              <p class="timeline-desc" data-i18n="timeline.mediateca.desc">400 horas de prácticas dando soporte técnico directo a estudiantes y personal docente en equipamiento y software.</p>
-            </div>
-          </li>
+            <ol class="timeline-rail">
+              <li class="timeline-card">
+                <div class="timeline-card-top">
+                  <span class="timeline-pill">2026</span>
+                  <span class="timeline-org">DXC Technology</span>
+                </div>
+                <h3 class="timeline-role" data-i18n="timeline.dxc.role">Data Engineering Intern</h3>
+                <p class="timeline-desc" data-i18n="timeline.dxc.desc">Bootcamp de ingeniería de datos, desarrollo de un pipeline Medallion en Snowflake y cuadros de mando en Power BI.</p>
+                <div class="timeline-tags" aria-hidden="true">
+                  <span>Snowflake</span>
+                  <span>SQL</span>
+                  <span>Power BI</span>
+                </div>
+              </li>
 
-          <li class="timeline-row">
-            <span class="timeline-date">2021-2026</span>
-            <div class="timeline-content">
-              <h3 class="timeline-role" data-i18n="timeline.degree.role">Doble Grado en Ingeniería Informática y ADE, Universidad de Alicante</h3>
-              <p class="timeline-desc" data-i18n="timeline.degree.desc">Dos Trabajos de Fin de Grado calificados con 10/10, con Matrícula de Honor en ADE.</p>
-            </div>
-          </li>
+              <li class="timeline-card">
+                <div class="timeline-card-top">
+                  <span class="timeline-pill">2025–2026</span>
+                  <span class="timeline-org" data-i18n="timeline.mediateca.org">Universidad de Alicante</span>
+                </div>
+                <h3 class="timeline-role" data-i18n="timeline.mediateca.role">Soporte técnico en Mediateca</h3>
+                <p class="timeline-desc" data-i18n="timeline.mediateca.desc">400 horas de prácticas dando soporte técnico directo a estudiantes y personal docente en equipamiento y software.</p>
+                <div class="timeline-tags" aria-hidden="true">
+                  <span data-i18n="timeline.mediateca.tag1">400 h</span>
+                  <span data-i18n="timeline.mediateca.tag2">Soporte IT</span>
+                </div>
+              </li>
 
-          <li class="timeline-row">
-            <span class="timeline-date" data-i18n="timeline.referee.date">2021-hoy</span>
-            <div class="timeline-content">
-              <h3 class="timeline-role" data-i18n="timeline.referee.role">Árbitro de fútbol federado, FFCV</h3>
-              <p class="timeline-desc" data-i18n="timeline.referee.desc">Arbitro partidos oficiales en la Comunidad Valenciana desde 2021.</p>
-            </div>
-          </li>
-        </ol>
+              <li class="timeline-card is-ongoing-card">
+                <div class="timeline-card-top">
+                  <span class="timeline-pill" data-i18n="timeline.referee.date">2021–hoy</span>
+                  <span class="timeline-org">FFCV</span>
+                  <span class="timeline-active-badge" data-i18n="timeline.activeBadge">En activo</span>
+                </div>
+                <h3 class="timeline-role" data-i18n="timeline.referee.role">Árbitro de fútbol federado</h3>
+                <p class="timeline-desc" data-i18n="timeline.referee.desc">Arbitro partidos oficiales en la Comunidad Valenciana desde 2021.</p>
+                <div class="timeline-tags" aria-hidden="true">
+                  <span data-i18n="timeline.referee.tag1">Comunidad Valenciana</span>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <!-- Education Column -->
+          <div class="education-col" id="educacion">
+            <h2 class="section-title" data-i18n="education.heading">Educación</h2>
+
+            <article class="education-card">
+              <div class="education-card-top">
+                <span class="education-pill">2021–2026</span>
+                <span class="education-org" data-i18n="education.degree.org">Universidad de Alicante</span>
+              </div>
+
+              <h3 class="education-title" data-i18n="education.degree.role">Doble Grado en Ingeniería Informática y ADE</h3>
+              <p class="education-desc" data-i18n="education.degree.desc">Formación conjunta en desarrollo de software, ingeniería de datos y administración de empresas.</p>
+
+              <div class="education-highlights">
+                <div class="edu-stat">
+                  <span class="edu-stat-value">10/10</span>
+                  <span class="edu-stat-label" data-i18n="education.degree.statCs">TFG Ingeniería Informática</span>
+                </div>
+                <div class="edu-stat">
+                  <span class="edu-stat-value">10/10 · MH</span>
+                  <span class="edu-stat-label" data-i18n="education.degree.statBiz">TFG ADE · Matrícula de Honor</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
       </div>
     </section>
 

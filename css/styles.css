@@ -1083,43 +1083,343 @@ ul, ol {
 }
 
 /* ==========================================================================
-   Timeline (Trayectoria)
+   Timeline & Education (Trayectoria + Educación)
    ========================================================================== */
 .timeline-section {
   padding-block: clamp(3.5rem, 6.5vw, 5.25rem);
   border-top: 1px solid var(--border);
 }
 
-.timeline-list {
-  margin-top: clamp(1.75rem, 3.5vw, 2.5rem);
-  border-top: 1px solid var(--border);
-}
-
-.timeline-row {
+.career-grid {
   display: grid;
-  grid-template-columns: minmax(115px, 175px) minmax(0, 1fr);
-  gap: 0.5rem 2.5rem;
-  padding-block: clamp(1.35rem, 2.8vw, 1.85rem);
-  border-bottom: 1px solid var(--border);
-  align-items: baseline;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+  gap: clamp(2.5rem, 5vw, 4rem);
+  align-items: start;
 }
 
-.timeline-date {
-  font-size: var(--text-sm);
+/* Chronological Span Overview (2021 → Hoy) */
+.chrono-chart {
+  margin-top: clamp(1.5rem, 3vw, 2rem);
+  padding: 1rem 1.2rem;
+  border-radius: 10px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.chrono-axis {
+  display: flex;
+  justify-content: space-between;
+  padding-left: 5.5rem;
+  margin-bottom: 0.65rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  color: var(--accent-2);
+  color: var(--ink-muted);
   font-variant-numeric: tabular-nums;
 }
 
-.timeline-role {
-  font-size: var(--text-body);
+.chrono-now {
+  color: var(--accent-2);
+}
+
+.chrono-tracks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.chrono-row {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.chrono-label {
+  font-size: 0.8125rem;
   font-weight: 600;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.chrono-bar-track {
+  position: relative;
+  height: 8px;
+  border-radius: 999px;
+  background-color: rgba(43, 61, 68, 0.45);
+}
+
+.chrono-bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 999px;
+  background-color: #6B8B94;
+}
+
+.chrono-bar-dxc {
+  left: 82%;
+  width: 11%;
+}
+
+.chrono-bar-mediateca {
+  left: 68%;
+  width: 18%;
+}
+
+.chrono-bar-ffcv {
+  left: 0;
+  width: 100%;
+  background: linear-gradient(90deg, rgba(82, 196, 184, 0.45), var(--accent-2));
+}
+
+.chrono-bar.is-ongoing::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background-color: var(--accent-2);
+  box-shadow: 0 0 0 3px var(--accent-2-soft);
+}
+
+.timeline-rail {
+  position: relative;
+  margin-top: 1.25rem;
+  padding-left: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.timeline-rail::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 0.75rem;
+  bottom: 0.75rem;
+  width: 2px;
+  background: linear-gradient(
+    to bottom,
+    var(--border),
+    var(--border) 60%,
+    var(--accent-2)
+  );
+  border-radius: 999px;
+}
+
+.timeline-card {
+  position: relative;
+  padding: 1.2rem 1.35rem;
+  border-radius: 10px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+.timeline-card::before {
+  content: "";
+  position: absolute;
+  left: -1.75rem;
+  top: 1.45rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background-color: var(--bg);
+  border: 2px solid var(--border);
+  box-sizing: border-box;
+}
+
+.timeline-card.is-ongoing-card {
+  border-color: rgba(82, 196, 184, 0.45);
+  background-image: radial-gradient(ellipse 75% 90% at 100% 0%, var(--accent-2-soft), transparent 70%);
+}
+
+.timeline-card.is-ongoing-card::before {
+  background-color: var(--accent-2);
+  border-color: var(--accent-2);
+  box-shadow: 0 0 0 4px var(--accent-2-soft);
+}
+
+.timeline-card:hover {
+  border-color: rgba(82, 196, 184, 0.55);
+  transform: translateY(-2px);
+}
+
+.timeline-card-top {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.timeline-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.6rem;
+  border-radius: 999px;
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border);
+  color: var(--ink-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.timeline-card.is-ongoing-card .timeline-pill {
+  background-color: var(--accent-2-soft);
+  border-color: transparent;
+  color: var(--accent-2);
+}
+
+.timeline-active-badge {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.14rem 0.55rem;
+  border-radius: 999px;
+  background-color: var(--accent-2-soft);
+  color: var(--accent-2);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.timeline-active-badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background-color: var(--accent-2);
+}
+
+.timeline-org {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.timeline-role {
+  margin-top: 0.6rem;
+  font-size: var(--text-body);
+  font-weight: 700;
   color: var(--ink);
+  letter-spacing: -0.01em;
 }
 
 .timeline-desc {
-  margin-top: 0.4rem;
-  max-width: var(--measure);
+  margin-top: 0.35rem;
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+.timeline-tags {
+  margin-top: 0.85rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.timeline-tags span {
+  padding: 0.16rem 0.55rem;
+  border-radius: 6px;
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+/* Education Featured Card */
+.education-card {
+  margin-top: clamp(1.5rem, 3vw, 2rem);
+  padding: 1.55rem 1.5rem;
+  border-radius: 12px;
+  background-color: var(--surface);
+  background-image: radial-gradient(ellipse 85% 75% at 100% 0%, var(--hero-glow-warm), transparent 72%);
+  border: 1px solid rgba(233, 180, 76, 0.32);
+  border-top: 3px solid var(--accent);
+  box-shadow: var(--shadow-card);
+}
+
+.education-card-top {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.education-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.65rem;
+  border-radius: 999px;
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.education-org {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.education-title {
+  margin-top: 0.85rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.18rem, 1.8vw, 1.35rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.education-desc {
+  margin-top: 0.55rem;
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+.education-highlights {
+  margin-top: 1.25rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.edu-stat {
+  padding: 0.75rem 0.85rem;
+  border-radius: 8px;
+  background-color: rgba(13, 20, 23, 0.55);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.edu-stat-value {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.edu-stat-label {
+  font-size: 0.8125rem;
+  line-height: 1.35;
   color: var(--ink-muted);
 }
 
@@ -1344,6 +1644,7 @@ ul, ol {
   }
 
   .ledger-case,
+  .career-grid,
   .about-grid {
     grid-template-columns: 1fr;
   }
@@ -1425,9 +1726,20 @@ ul, ol {
     flex-wrap: wrap;
   }
 
-  .timeline-row {
+  .timeline-rail {
+    padding-left: 1.4rem;
+  }
+
+  .timeline-card {
+    padding: 1.05rem 1.1rem;
+  }
+
+  .timeline-card::before {
+    left: -1.4rem;
+  }
+
+  .education-highlights {
     grid-template-columns: 1fr;
-    gap: 0.3rem;
   }
 }
 

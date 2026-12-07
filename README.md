@@ -1,14 +1,16 @@
 # Pablo García Medina · Portfolio
 
-Portfolio personal bilingüe (ES / EN) diseñado con enfoque **Product Studio** y modo **Lectura fácil** integrado (inspirado en el TFG *DyslexiAssist*).
+Portfolio personal bilingüe (ES / EN), con fondo azul petróleo, acento ámbar y proyectos de software, datos y análisis económico.
 
 ## Estructura
 
 - `index.html` — Estructura semántica y accesible (WCAG AA)
-- `css/styles.css` — Sistema visual + tema `data-reading="easy"`
-- `js/app.js` — Modo lectura fácil, regla de lectura, laboratorio interactivo de DyslexiAssist y tabla Medallion
+- `css/styles.css` — Sistema visual y diseño responsive
+- `js/app.js` — Selector de idioma ES / EN, tabla interactiva Medallion y utilidades de UI
 - `js/i18n.js` — Traducciones ES / EN
-- `assets/` — Icono y retrato (`assets/portrait.jpg` opcional)
+- `assets/` — Icono, retrato (`assets/portrait.jpg`) y captura de DyslexiAssist (`assets/dyslexiassist-preview.png`)
+
+La captura de DyslexiAssist se muestra completa, conserva sus colores originales y se puede abrir a tamaño original. Los datos de acceso a la demo están en un desplegable bajo el proyecto.
 
 ## Desarrollo local
 

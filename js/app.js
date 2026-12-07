@@ -3,24 +3,12 @@
 
   const html = document.documentElement;
   const header = document.getElementById('site-header');
-  const readingToggle = document.getElementById('reading-toggle');
-  const readingRuler = document.getElementById('reading-ruler');
-  const cardEasyBtn = document.getElementById('activate-easy-from-card');
-  const footerModeNote = document.getElementById('footer-mode-note');
   const langToggleBtn = document.getElementById('lang-toggle');
   const langIndicators = document.querySelectorAll('[data-lang-indicator]');
   const metaDescription = document.querySelector('meta[name="description"]');
   const mobileMenuBtn = document.getElementById('mobile-menu-btn');
   const mobileDrawer = document.getElementById('mobile-drawer');
   const copyEmailBtn = document.getElementById('copy-email-btn');
-
-  // DyslexiAssist interactive workbench controls
-  const workbench = document.getElementById('dyslexi-workbench');
-  const labCanvas = document.getElementById('lab-canvas');
-  const labLeading = document.getElementById('lab-leading');
-  const labLeadingVal = document.getElementById('lab-leading-val');
-  const labFontBtns = document.querySelectorAll('[data-lab-font]');
-  const labSurfaceBtns = document.querySelectorAll('[data-lab-surface]');
 
   // Medallion interactive table rows
   const medRows = document.querySelectorAll('.med-row');
@@ -37,98 +25,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     1. Easy Reading Mode + Reading Ruler
-     ------------------------------------------------------------------------ */
-  function syncReadingUI() {
-    const isEasy = html.getAttribute('data-reading') === 'easy';
-    if (readingToggle) {
-      readingToggle.checked = isEasy;
-      readingToggle.setAttribute('aria-checked', String(isEasy));
-    }
-    const dict = window.PORTFOLIO_I18N[currentLang];
-    if (cardEasyBtn && dict) {
-      cardEasyBtn.textContent = isEasy ? dict.projects.dyslexi.ctaActive : dict.projects.dyslexi.cta;
-    }
-    if (footerModeNote && dict) {
-      footerModeNote.textContent = isEasy ? dict.footer.modeEasy : dict.footer.modeNormal;
-    }
-    if (!isEasy && readingRuler) {
-      readingRuler.classList.remove('is-visible');
-    }
-  }
-
-  function setReadingMode(enabled) {
-    html.setAttribute('data-reading', enabled ? 'easy' : 'normal');
-    try {
-      localStorage.setItem('pgm_reading_mode', enabled ? 'easy' : 'normal');
-    } catch (e) {}
-    syncReadingUI();
-  }
-
-  if (readingToggle) {
-    readingToggle.addEventListener('change', function () {
-      setReadingMode(readingToggle.checked);
-    });
-  }
-
-  if (cardEasyBtn) {
-    cardEasyBtn.addEventListener('click', function () {
-      setReadingMode(html.getAttribute('data-reading') !== 'easy');
-    });
-  }
-
-  if (readingRuler) {
-    window.addEventListener('pointermove', function (e) {
-      if (html.getAttribute('data-reading') !== 'easy') return;
-      if (e.pointerType !== 'mouse') return;
-      readingRuler.style.top = e.clientY + 'px';
-      readingRuler.classList.add('is-visible');
-    }, { passive: true });
-
-    document.addEventListener('pointerleave', function () {
-      readingRuler.classList.remove('is-visible');
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     2. DyslexiAssist Interactive Reading Studio Controls
-     ------------------------------------------------------------------------ */
-  if (labLeading && labCanvas && labLeadingVal) {
-    function updateLeading() {
-      const v = Number(labLeading.value).toFixed(1);
-      labLeadingVal.textContent = v + 'x';
-      labCanvas.style.setProperty('--lab-leading', v);
-    }
-    labLeading.addEventListener('input', updateLeading);
-    updateLeading();
-  }
-
-  labFontBtns.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      const font = btn.getAttribute('data-lab-font');
-      if (workbench) workbench.setAttribute('data-font', font);
-      labFontBtns.forEach(function (b) {
-        const active = b === btn;
-        b.classList.toggle('is-active', active);
-        b.setAttribute('aria-pressed', String(active));
-      });
-    });
-  });
-
-  labSurfaceBtns.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      const surface = btn.getAttribute('data-lab-surface');
-      if (workbench) workbench.setAttribute('data-surface', surface);
-      labSurfaceBtns.forEach(function (b) {
-        const active = b === btn;
-        b.classList.toggle('is-active', active);
-        b.setAttribute('aria-pressed', String(active));
-      });
-    });
-  });
-
-  /* ------------------------------------------------------------------------
-     3. Interactive Snowflake Medallion Table
+     1. Interactive Snowflake Medallion Table
      ------------------------------------------------------------------------ */
   function updateMedallionCopy() {
     const dict = window.PORTFOLIO_I18N[currentLang];
@@ -190,11 +87,7 @@
       const key = el.getAttribute('data-i18n');
       const val = getByPath(dict, key);
       if (val === null) return;
-      if (key === 'lab.p2') {
-        el.innerHTML = val;
-      } else {
-        el.textContent = val;
-      }
+      el.textContent = val;
     });
 
     document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
@@ -203,6 +96,11 @@
       if (val !== null) {
         el.setAttribute('aria-label', val);
       }
+    });
+
+    document.querySelectorAll('[data-i18n-alt]').forEach(function (el) {
+      const val = getByPath(dict, el.getAttribute('data-i18n-alt'));
+      if (val !== null) el.setAttribute('alt', val);
     });
 
     if (langToggleBtn) {
@@ -226,7 +124,6 @@
     }
 
     updateMedallionCopy();
-    syncReadingUI();
     syncMobileMenuLabel();
   }
 
@@ -291,31 +188,6 @@
       }).catch(function () {});
     });
   });
-
-  /* ------------------------------------------------------------------------
-     6. Subtle Scroll Reveal
-     ------------------------------------------------------------------------ */
-  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const revealTargets = document.querySelectorAll('.studio-card, .ledger-case, .timeline-row, .about-grid');
-
-  if (!prefersReduced && 'IntersectionObserver' in window) {
-    revealTargets.forEach(function (el) {
-      el.classList.add('reveal');
-    });
-
-    const observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-in');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1 });
-
-    revealTargets.forEach(function (el) {
-      observer.observe(el);
-    });
-  }
 
   // Initial sync
   applyLanguage(currentLang);

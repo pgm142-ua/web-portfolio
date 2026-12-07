@@ -15,8 +15,8 @@ window.PORTFOLIO_I18N = {
       demoCredentials: 'Credenciales de acceso demo',
       copyDemoUser: 'Copiar usuario demo',
       copyDemoPass: 'Copiar contraseña demo',
-      labFontGroup: 'Tipo de fuente',
-      labSurfaceGroup: 'Color de fondo',
+      dyslexiPreview: 'Vista previa de DyslexiAssist',
+      dyslexiFullImage: 'Ver captura completa de DyslexiAssist (abre en otra pestaña)',
       medallionTable: 'Capas del pipeline Medallion en Snowflake',
       norwayChart: 'Evolución del saldo público general de Noruega (+14,1 % en 2024) frente a su saldo estructural no petrolero (-10,3 %) y Alemania (-1,7 %) entre 2015 y 2024',
       skills: 'Competencias técnicas y de negocio'
@@ -25,64 +25,53 @@ window.PORTFOLIO_I18N = {
       projects: 'Proyectos',
       experience: 'Trayectoria',
       about: 'Sobre mí',
-      contact: 'Contacto',
-      easyReading: 'Lectura fácil'
+      contact: 'Contacto'
     },
     hero: {
-      title: 'Tecnología que se entiende.',
-      subtitle: 'Ingeniero informático y graduado en ADE en Alicante. Construyo pipelines de datos y aplicaciones de IA claras para las personas.',
+      title: 'Soy Pablo. Desarrollo software y sistemas de datos.',
+      subtitle: 'Ingeniero informático y graduado en ADE, en Alicante. Trabajo con Python, SQL y aplicaciones de IA.',
       cta: 'Ver proyectos',
       cvCta: 'Descargar CV (PDF)',
       portraitNote: 'Alicante · Ingeniería Informática y ADE'
     },
-    lab: {
-      font: 'Fuente',
-      leading: 'Interlineado',
-      surface: 'Fondo',
-      white: 'Blanco',
-      cream: 'Crema',
-      p1: 'La lectura accesible reduce la fatiga visual al ajustar el espaciado entre líneas y ofrecer un contraste cálido sin deslumbramientos.',
-      p2: 'Al adaptar la tipografía y el ritmo de cada párrafo con Google Gemini Flash, <mark class="lab-focus">la comprensión mejora de forma natural</mark> tanto en estudio como en documentación técnica.',
-      p3: 'Cada ajuste se guarda en el navegador para respetar la privacidad del lector y mantener una experiencia serena y sin distracciones.'
-    },
     projects: {
       heading: 'Proyectos seleccionados',
-      intro: 'Producto real con IA, arquitectura de datos en la nube y análisis económico riguroso.',
       dyslexi: {
-        title: 'Lectura accesible impulsada por IA',
-        meta: 'DyslexiAssist · TFG Ingeniería Informática · 10/10 · Artículo de investigación en preparación',
-        desc: 'Aplicación web que integra la API de Google Gemini Flash para adaptar textos complejos a personas con dislexia. Actualmente preparando un artículo de investigación documentando el diseño y la evaluación experimental.',
-        stack: 'Python · Gemini Flash API · Accesibilidad WCAG AA · Evaluación de legibilidad',
+        title: 'DyslexiAssist',
+        meta: 'TFG de Ingeniería Informática · 10/10',
+        desc: 'Desarrollé una aplicación para adaptar textos a personas con dislexia. El lector combina sílabas por colores, lectura en voz alta y explicaciones con Gemini.',
+        stack: 'Python · Gemini Flash API · Adaptación de textos',
         demoCta: 'Abrir demo ↗',
-        demoAccess: 'Acceso a la demo',
+        demoAccess: 'Datos de acceso a la demo',
         demoUserLabel: 'Usuario:',
         demoPassLabel: 'Contraseña:',
         copy: 'Copiar',
         copied: 'Copiado',
-        cta: 'Aplicar lectura fácil a toda la web',
-        ctaActive: 'Volver al modo estándar'
+        imageAlt: 'Lector de DyslexiAssist con sílabas por colores y opciones para explicar y escuchar una palabra.',
+        caption: 'El lector en uso: sílabas por colores y ayuda sobre cada palabra.',
+        fullImage: 'Ver captura completa ↗'
       },
       dxc: {
-        title: 'Del dato en bruto a decisiones de negocio',
-        meta: 'DXC Technology · Pipeline Medallion en Snowflake · 2026',
-        desc: 'Diseño e implementación de un pipeline de datos completo siguiendo arquitectura Medallion: ingesta inmutable, limpieza y modelado en Snowflake, y cuadros de mando ejecutivos en PowerBI.',
+        title: 'Pipeline de datos en Snowflake',
+        meta: 'DXC Technology · 2026',
+        desc: 'Implementé un pipeline con arquitectura Medallion: ingesta de las fuentes originales, limpieza y modelado en Snowflake, y cuadros de mando en Power BI.',
         colLayer: 'Capa',
         colTable: 'Tabla modelo',
         colStatus: 'Estado',
         stBronze: 'Ingesta',
         stSilver: 'Validado',
-        stGold: 'PowerBI',
+        stGold: 'Power BI',
         bronzeTitle: 'Bronze: ingesta sin pérdida',
         bronzeDesc: 'Almacenamiento fiel de las fuentes originales en Snowflake con metadatos de carga y trazabilidad completa.',
         silverTitle: 'Silver: limpieza y modelado',
         silverDesc: 'Deduplicación, tipado estricto, reglas de calidad y unión de tablas operacionales en un modelo consistente.',
-        goldTitle: 'Gold: métricas listas para PowerBI',
+        goldTitle: 'Gold: métricas listas para Power BI',
         goldDesc: 'Tablas agregadas orientadas a negocio, KPIs validados y cuadros de mando ejecutivos.'
       },
       norway: {
         title: 'Resiliencia macroeconómica de Noruega',
         meta: 'TFG Administración y Dirección de Empresas · 10/10 Matrícula de Honor · 2026',
-        desc: 'Análisis estructural de la economía noruega: productividad, balanza comercial, política fiscal contracíclica y el papel estabilizador de su fondo soberano frente a ciclos energéticos.',
+        desc: 'Analicé la economía noruega y el papel de su fondo soberano frente a los ciclos energéticos. El trabajo estudia productividad, comercio exterior y política fiscal.',
         stack: 'Macroeconomía · Análisis de datos · Política económica · Estrategia',
         ruaLink: 'Leer TFG completo en RUA ↗',
         chartTitle: 'Saldo público general vs. estructural no petrolero',
@@ -98,7 +87,7 @@ window.PORTFOLIO_I18N = {
       heading: 'Trayectoria',
       dxc: {
         role: 'Data Engineering Intern, DXC Technology',
-        desc: 'Bootcamp intensivo de ingeniería de datos, desarrollo de un pipeline Medallion completo en Snowflake y visualización de negocio en PowerBI.'
+        desc: 'Bootcamp de ingeniería de datos, desarrollo de un pipeline Medallion en Snowflake y cuadros de mando en Power BI.'
       },
       mediateca: {
         role: 'Soporte técnico en Mediateca, Universidad de Alicante',
@@ -106,18 +95,18 @@ window.PORTFOLIO_I18N = {
       },
       degree: {
         role: 'Doble Grado en Ingeniería Informática y ADE, Universidad de Alicante',
-        desc: 'Formación técnica y de negocio combinada. Dos Trabajos de Fin de Grado calificados con 10/10, incluyendo Matrícula de Honor en ADE.'
+        desc: 'Dos Trabajos de Fin de Grado calificados con 10/10, con Matrícula de Honor en ADE.'
       },
       referee: {
         date: '2021-hoy',
         role: 'Árbitro de fútbol federado, FFCV',
-        desc: 'Dirección de partidos oficiales en la Comunidad Valenciana. Toma de decisiones rápidas bajo presión, aplicación del reglamento y resolución de conflictos.'
+        desc: 'Arbitro partidos oficiales en la Comunidad Valenciana desde 2021.'
       }
     },
     about: {
       heading: 'Sobre mí',
-      bio1: 'Soy de Alicante y combino ingeniería informática con visión de negocio. Me interesa construir software y sistemas de datos que reduzcan complejidad real en vez de añadirla.',
-      bio2: 'Fuera del teclado arbitro partidos federados desde 2021, donde he aprendido a mantener la calma y tomar decisiones claras bajo presión.',
+      bio1: 'Soy de Alicante y he estudiado Ingeniería Informática y ADE en la Universidad de Alicante. Mis proyectos van de la adaptación de textos a la ingeniería de datos y el análisis económico.',
+      bio2: 'También soy árbitro de fútbol federado desde 2021.',
       factLangLabel: 'Idiomas',
       factLangValue: 'Español nativo · Inglés (Cambridge C1 Advanced) · Alemán A1',
       factLocationLabel: 'Ubicación',
@@ -132,15 +121,14 @@ window.PORTFOLIO_I18N = {
     },
     contact: {
       heading: 'Hablemos.',
-      sub: 'Busco incorporarme a un equipo de datos, producto o IA aplicada donde aportar rigor técnico y criterio de negocio.',
+      sub: 'Busco trabajo en desarrollo de software, ingeniería de datos o IA aplicada. Puedes escribirme aquí.',
       copy: 'Copiar correo',
       copied: 'Correo copiado',
       cvLink: 'CV (PDF) ↓'
     },
     footer: {
-      copy: '© 2026 Pablo García Medina · Accesibilidad WCAG AA',
-      modeNormal: 'Modo estándar activo',
-      modeEasy: 'Modo lectura fácil activo'
+      copy: '© 2026 Pablo García Medina',
+      location: 'Alicante, España'
     }
   },
   en: {
@@ -159,8 +147,8 @@ window.PORTFOLIO_I18N = {
       demoCredentials: 'Demo login credentials',
       copyDemoUser: 'Copy demo email',
       copyDemoPass: 'Copy demo password',
-      labFontGroup: 'Typeface',
-      labSurfaceGroup: 'Surface color',
+      dyslexiPreview: 'DyslexiAssist preview',
+      dyslexiFullImage: 'View full DyslexiAssist screenshot (opens in a new tab)',
       medallionTable: 'Snowflake Medallion pipeline layers',
       norwayChart: 'Evolution of Norway general fiscal balance (+14.1% in 2024) vs. non-oil structural balance (-10.3%) and Germany (-1.7%) from 2015 to 2024',
       skills: 'Technical and business skills'
@@ -169,64 +157,53 @@ window.PORTFOLIO_I18N = {
       projects: 'Projects',
       experience: 'Experience',
       about: 'About',
-      contact: 'Contact',
-      easyReading: 'Easy reading'
+      contact: 'Contact'
     },
     hero: {
-      title: 'Technology made clear.',
-      subtitle: 'Computer Engineering and Business Administration graduate in Alicante. I build data pipelines and human-centered AI applications.',
+      title: "I'm Pablo. I build software and data systems.",
+      subtitle: 'Computer Engineering and Business Administration graduate, based in Alicante. I work with Python, SQL and AI applications.',
       cta: 'View projects',
       cvCta: 'Download CV (PDF)',
       portraitNote: 'Alicante · Computer Engineering & Business'
     },
-    lab: {
-      font: 'Typeface',
-      leading: 'Line height',
-      surface: 'Surface',
-      white: 'White',
-      cream: 'Cream',
-      p1: 'Accessible reading reduces visual fatigue by tuning line spacing and offering warm contrast without harsh screen glare.',
-      p2: 'By adapting typography and paragraph rhythm with Google Gemini Flash, <mark class="lab-focus">reading comprehension improves naturally</mark> across both study and technical documentation.',
-      p3: 'Every preference is stored locally in the browser to respect reader privacy and preserve a calm, distraction-free experience.'
-    },
     projects: {
       heading: 'Selected work',
-      intro: 'Applied AI software, cloud data engineering, and rigorous macroeconomic analysis.',
       dyslexi: {
-        title: 'AI-powered accessible reading',
-        meta: 'DyslexiAssist · Computer Engineering Thesis · 10/10 · Research paper in preparation',
-        desc: 'Web application integrating the Google Gemini Flash API to adapt complex texts for people with dyslexia. Currently preparing a research paper documenting system design and experimental evaluation.',
-        stack: 'Python · Gemini Flash API · WCAG AA Accessibility · Readability evaluation',
+        title: 'DyslexiAssist',
+        meta: 'Computer Engineering thesis · 10/10',
+        desc: 'I built an application that adapts texts for people with dyslexia. The reader combines colour-coded syllables, text-to-speech and explanations with Gemini.',
+        stack: 'Python · Gemini Flash API · Text adaptation',
         demoCta: 'Open live demo ↗',
-        demoAccess: 'Demo login',
+        demoAccess: 'Demo login details',
         demoUserLabel: 'Email:',
         demoPassLabel: 'Password:',
         copy: 'Copy',
         copied: 'Copied',
-        cta: 'Apply Easy Reading site-wide',
-        ctaActive: 'Return to standard mode'
+        imageAlt: 'DyslexiAssist reader with colour-coded syllables and options to explain and listen to a word.',
+        caption: 'The reader in use: colour-coded syllables and help with individual words.',
+        fullImage: 'View full screenshot ↗'
       },
       dxc: {
-        title: 'From raw records to business decisions',
-        meta: 'DXC Technology · Snowflake Medallion Pipeline · 2026',
-        desc: 'End-to-end data pipeline built on the Medallion architecture: immutable ingestion, cleaning and relational modeling in Snowflake, and executive reporting in PowerBI.',
+        title: 'Data pipeline in Snowflake',
+        meta: 'DXC Technology · 2026',
+        desc: 'I implemented a Medallion pipeline: raw source ingestion, cleaning and modelling in Snowflake, and dashboards in Power BI.',
         colLayer: 'Layer',
         colTable: 'Model table',
         colStatus: 'Status',
         stBronze: 'Ingested',
         stSilver: 'Validated',
-        stGold: 'PowerBI',
+        stGold: 'Power BI',
         bronzeTitle: 'Bronze: lossless ingestion',
         bronzeDesc: 'Faithful storage of raw source records in Snowflake with load metadata and full lineage.',
         silverTitle: 'Silver: cleaning and modeling',
         silverDesc: 'Deduplication, strict typing, data quality checks, and unified operational tables.',
-        goldTitle: 'Gold: PowerBI-ready metrics',
+        goldTitle: 'Gold: metrics ready for Power BI',
         goldDesc: 'Curated business aggregates, validated KPIs, and interactive executive dashboards.'
       },
       norway: {
         title: 'Macroeconomic resilience of Norway',
         meta: 'Business Administration Thesis · 10/10 Honors · 2026',
-        desc: 'Structural study of the Norwegian economy covering productivity, trade balance, countercyclical fiscal policy, and the stabilizing role of its sovereign wealth fund.',
+        desc: 'I analysed the Norwegian economy and the role of its sovereign wealth fund during energy cycles. The thesis covers productivity, foreign trade and fiscal policy.',
         stack: 'Macroeconomics · Data analysis · Economic policy · Strategy',
         ruaLink: 'Read full thesis on RUA ↗',
         chartTitle: 'General fiscal balance vs. non-oil structural balance',
@@ -242,7 +219,7 @@ window.PORTFOLIO_I18N = {
       heading: 'Experience',
       dxc: {
         role: 'Data Engineering Intern, DXC Technology',
-        desc: 'Completed a data department industry bootcamp, built an end-to-end Medallion pipeline in Snowflake, and created business reports in PowerBI.'
+        desc: 'Data engineering bootcamp, a Medallion pipeline in Snowflake, and dashboards in Power BI.'
       },
       mediateca: {
         role: 'Mediateca Support Intern, University of Alicante',
@@ -250,18 +227,18 @@ window.PORTFOLIO_I18N = {
       },
       degree: {
         role: 'Dual Degree in Computer Engineering and Business Administration, University of Alicante',
-        desc: 'Combined technical and business degree. Earned 10/10 on both final-year theses, including Honors in Business Administration.'
+        desc: 'Earned 10/10 on both final-year theses, including Honours in Business Administration.'
       },
       referee: {
         date: '2021-present',
         role: 'Federated Football Referee, FFCV',
-        desc: 'Officiated competitive matches across the Valencian Community. Fast decision-making under pressure, rule enforcement, and conflict resolution.'
+        desc: 'Officiating competitive matches across the Valencian Community since 2021.'
       }
     },
     about: {
       heading: 'About me',
-      bio1: 'Based in Alicante, I combine computer engineering with business judgment. I care about building software and data systems that reduce real complexity instead of adding to it.',
-      bio2: 'Away from the keyboard, I have been a federated football referee since 2021, where I learned to stay calm and make clear calls under pressure.',
+      bio1: 'I am from Alicante and studied Computer Engineering and Business Administration at the University of Alicante. My projects cover text adaptation, data engineering and economic analysis.',
+      bio2: 'I have also been a federated football referee since 2021.',
       factLangLabel: 'Languages',
       factLangValue: 'Spanish (Native) · English (Cambridge C1 Advanced) · German (A1)',
       factLocationLabel: 'Location',
@@ -276,15 +253,14 @@ window.PORTFOLIO_I18N = {
     },
     contact: {
       heading: "Let's talk.",
-      sub: 'Looking to join a data, product, or applied AI team where I can contribute technical rigor and business judgment.',
+      sub: 'I am looking for a role in software development, data engineering or applied AI. You can reach me here.',
       copy: 'Copy email',
       copied: 'Email copied',
       cvLink: 'CV (PDF) ↓'
     },
     footer: {
-      copy: '© 2026 Pablo García Medina · WCAG AA Accessibility',
-      modeNormal: 'Standard mode active',
-      modeEasy: 'Easy reading mode active'
+      copy: '© 2026 Pablo García Medina',
+      location: 'Alicante, Spain'
     }
   }
 };

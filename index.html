@@ -170,7 +170,25 @@
           </figure>
 
           <div class="studio-foot">
-            <p class="project-desc" data-i18n="projects.dyslexi.desc">Desarrollé una aplicación para adaptar textos a personas con dislexia. El lector combina sílabas por colores, lectura en voz alta y explicaciones con Gemini.</p>
+            <p class="project-desc" data-i18n="projects.dyslexi.desc">Aplicación web accesible para adaptar textos a personas con dislexia mediante sílabas por colores, lectura en voz alta y explicaciones contextuales con Gemini.</p>
+            <dl class="case-details case-details-grid">
+              <div class="case-detail-item">
+                <dt data-i18n="projects.labels.problem">Problema</dt>
+                <dd data-i18n="projects.dyslexi.problem">Los textos digitales estándar dificultan la decodificación y el ritmo de lectura en personas con dislexia por la densidad visual y la falta de ayudas integradas.</dd>
+              </div>
+              <div class="case-detail-item">
+                <dt data-i18n="projects.labels.contribution">Mi aportación</dt>
+                <dd data-i18n="projects.dyslexi.contribution">Diseñé y desarrollé la aplicación de extremo a extremo como TFG: lector adaptable, segmentación silábica por colores, lectura en voz alta y explicaciones por palabra.</dd>
+              </div>
+              <div class="case-detail-item">
+                <dt data-i18n="projects.labels.decisions">Decisiones técnicas</dt>
+                <dd data-i18n="projects.dyslexi.decisions">Backend en Python conectado a Gemini Flash API para respuestas rápidas de baja latencia, separación visual por sílabas no intrusiva y controles configurables.</dd>
+              </div>
+              <div class="case-detail-item">
+                <dt data-i18n="projects.labels.outcome">Resultado</dt>
+                <dd data-i18n="projects.dyslexi.outcome">Calificado con 10/10 en el TFG de Ingeniería Informática y desplegado como demo funcional accesible en producción.</dd>
+              </div>
+            </dl>
             <p class="project-stack" data-i18n="projects.dyslexi.stack">Python · Gemini Flash API · Adaptación de textos</p>
           </div>
 
@@ -196,11 +214,57 @@
           <div class="ledger-copy">
             <h3 id="proj-dxc" class="project-title" data-i18n="projects.dxc.title">Pipeline de datos en Snowflake</h3>
             <p class="project-meta" data-i18n="projects.dxc.meta">DXC Technology · 2026</p>
-            <p class="project-desc" data-i18n="projects.dxc.desc">Implementé un pipeline con arquitectura Medallion: ingesta de las fuentes originales, limpieza y modelado en Snowflake, y cuadros de mando en Power BI.</p>
+            <p class="project-desc" data-i18n="projects.dxc.desc">Pipeline analítico con arquitectura Medallion en Snowflake para transformar datos operacionales en cuadros de mando listos para negocio en Power BI.</p>
+            <dl class="case-details">
+              <div class="case-detail-item">
+                <dt data-i18n="projects.labels.problem">Problema</dt>
+                <dd data-i18n="projects.dxc.problem">Los datos operacionales llegaban fragmentados y sin estandarizar, dificultando la trazabilidad y obligando a limpiezas manuales antes del reporting.</dd>
+              </div>
+              <div class="case-detail-item">
+                <dt data-i18n="projects.labels.contribution">Mi aportación</dt>
+                <dd data-i18n="projects.dxc.contribution">Implementé el flujo completo en Snowflake (Bronze, Silver y Gold) y el modelo de indicadores que alimenta los paneles ejecutivos en Power BI.</dd>
+              </div>
+              <div class="case-detail-item">
+                <dt data-i18n="projects.labels.pipeline">Fuentes, transformaciones y calidad</dt>
+                <dd data-i18n="projects.dxc.decisions">Ingesta sin pérdida de ficheros operacionales (eventos y pedidos) con metadatos de carga; deduplicación, tipado estricto, cruces y controles de nulidad, claves y rangos en Silver; agregación de KPIs en Gold.</dd>
+              </div>
+              <div class="case-detail-item">
+                <dt data-i18n="projects.labels.outcome">Resultado</dt>
+                <dd data-i18n="projects.dxc.outcome">Modelo analítico reproducible y trazable de principio a fin, con métricas consistentes listas para consumo directo en Power BI.</dd>
+              </div>
+            </dl>
             <p class="project-stack">Snowflake · SQL · Power BI · Medallion Architecture</p>
           </div>
 
           <div class="ledger-artifact">
+            <div class="pipeline-diagram" aria-label="Esquema del pipeline Medallion en Snowflake" data-i18n-aria="aria.pipelineDiagram">
+              <ol class="pipeline-flow">
+                <li class="pipeline-node pipeline-node-source">
+                  <span class="pipeline-node-title" data-i18n="projects.dxc.flowSources">Fuentes</span>
+                  <span class="pipeline-node-sub" data-i18n="projects.dxc.flowSourcesSub">CSV / Ops</span>
+                </li>
+                <li class="pipeline-arrow" aria-hidden="true">→</li>
+                <li class="pipeline-node pipeline-node-bronze">
+                  <span class="pipeline-node-title">Bronze</span>
+                  <span class="pipeline-node-sub" data-i18n="projects.dxc.flowBronzeSub">Ingesta cruda</span>
+                </li>
+                <li class="pipeline-arrow" aria-hidden="true">→</li>
+                <li class="pipeline-node pipeline-node-silver">
+                  <span class="pipeline-node-title">Silver</span>
+                  <span class="pipeline-node-sub" data-i18n="projects.dxc.flowSilverSub">Calidad + SQL</span>
+                </li>
+                <li class="pipeline-arrow" aria-hidden="true">→</li>
+                <li class="pipeline-node pipeline-node-gold">
+                  <span class="pipeline-node-title">Gold</span>
+                  <span class="pipeline-node-sub" data-i18n="projects.dxc.flowGoldSub">KPIs negocio</span>
+                </li>
+                <li class="pipeline-arrow" aria-hidden="true">→</li>
+                <li class="pipeline-node pipeline-node-bi">
+                  <span class="pipeline-node-title">Power BI</span>
+                  <span class="pipeline-node-sub" data-i18n="projects.dxc.flowBiSub">Dashboards</span>
+                </li>
+              </ol>
+            </div>
             <div class="table-wrap">
               <table class="data-table" aria-label="Capas del pipeline Medallion en Snowflake" data-i18n-aria="aria.medallionTable">
                 <thead>
@@ -241,7 +305,25 @@
           <div class="ledger-copy">
             <h3 id="proj-norway" class="project-title" data-i18n="projects.norway.title">Resiliencia macroeconómica de Noruega</h3>
             <p class="project-meta" data-i18n="projects.norway.meta">TFG Administración y Dirección de Empresas · 10/10 Matrícula de Honor · 2026</p>
-            <p class="project-desc" data-i18n="projects.norway.desc">Analicé la economía noruega y el papel de su fondo soberano frente a los ciclos energéticos. El trabajo estudia productividad, comercio exterior y política fiscal.</p>
+            <p class="project-desc" data-i18n="projects.norway.desc">Estudio macroeconómico sobre la economía noruega y el papel de su fondo soberano (GPFG) para amortiguar los ciclos energéticos.</p>
+            <dl class="case-details">
+              <div class="case-detail-item">
+                <dt data-i18n="projects.labels.problem">Problema</dt>
+                <dd data-i18n="projects.norway.problem">Determinar si la fortaleza fiscal de Noruega depende solo de los ingresos petroleros o descansa en un marco institucional sostenible a largo plazo.</dd>
+              </div>
+              <div class="case-detail-item">
+                <dt data-i18n="projects.labels.contribution">Mi aportación</dt>
+                <dd data-i18n="projects.norway.contribution">Recopilé y analicé series comparadas (2015–2024) de saldo fiscal, productividad, comercio exterior y reglas fiscales frente a economías de referencia como Alemania.</dd>
+              </div>
+              <div class="case-detail-item">
+                <dt data-i18n="projects.labels.decisions">Decisiones técnicas</dt>
+                <dd data-i18n="projects.norway.decisions">Contraste entre saldo público general y saldo estructural no petrolero usando datos oficiales (Banco Mundial y Ministerio de Finanzas) para aislar el efecto energético.</dd>
+              </div>
+              <div class="case-detail-item">
+                <dt data-i18n="projects.labels.outcome">Resultado</dt>
+                <dd data-i18n="projects.norway.outcome">Calificado con 10/10 y Matrícula de Honor en ADE, publicado en abierto en el repositorio institucional RUA de la Universidad de Alicante.</dd>
+              </div>
+            </dl>
             <p class="project-stack" data-i18n="projects.norway.stack">Macroeconomía · Análisis de datos · Política económica · Estrategia</p>
             <div class="project-links">
               <a
@@ -314,7 +396,11 @@
                 <text x="438.0" y="192" text-anchor="middle">2024</text>
               </g>
             </svg>
-            <p class="artifact-note" data-i18n="projects.norway.chartFoot">Fuente: Banco Mundial (2026) y Ministerio de Finanzas de Noruega (2025). La regla fiscal del 3 % (handlingsregelen) cubre el déficit estructural continental con rendimientos del fondo soberano sin emitir deuda.</p>
+            <div class="chart-finding">
+              <strong class="chart-finding-label" data-i18n="projects.norway.findingLabel">Hallazgo principal</strong>
+              <p class="chart-finding-text" data-i18n="projects.norway.findingText">La brecha entre el saldo general (+14,1 % en 2024) y el estructural no petrolero (−10,3 %) revela que la economía continental opera con déficit estructural, pero la regla fiscal del 3 % (handlingsregelen) lo cubre de forma sostenible con rendimientos del fondo soberano sin emitir deuda.</p>
+            </div>
+            <p class="artifact-note" data-i18n="projects.norway.chartFoot">Fuente: Banco Mundial (2026) y Ministerio de Finanzas de Noruega (2025).</p>
           </div>
         </article>
       </div>
@@ -419,9 +505,6 @@
             >CV (PDF) ↓</a>
             <a href="https://linkedin.com/in/pablo-garcia-medina" target="_blank" rel="noopener noreferrer" class="ext-link">
               LinkedIn <span aria-hidden="true">↗</span>
-            </a>
-            <a href="https://github.com/pgm142-ua" target="_blank" rel="noopener noreferrer" class="ext-link">
-              GitHub <span aria-hidden="true">↗</span>
             </a>
           </div>
         </div>

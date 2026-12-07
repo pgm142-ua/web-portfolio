@@ -17,6 +17,7 @@ window.PORTFOLIO_I18N = {
       copyDemoPass: 'Copiar contraseña demo',
       dyslexiPreview: 'Vista previa de DyslexiAssist',
       dyslexiFullImage: 'Ver captura completa de DyslexiAssist (abre en otra pestaña)',
+      pipelineDiagram: 'Esquema del pipeline Medallion en Snowflake',
       medallionTable: 'Capas del pipeline Medallion en Snowflake',
       norwayChart: 'Evolución del saldo público general de Noruega (+14,1 % en 2024) frente a su saldo estructural no petrolero (-10,3 %) y Alemania (-1,7 %) entre 2015 y 2024',
       skills: 'Competencias técnicas y de negocio'
@@ -36,10 +37,21 @@ window.PORTFOLIO_I18N = {
     },
     projects: {
       heading: 'Proyectos',
+      labels: {
+        problem: 'Problema',
+        contribution: 'Mi aportación',
+        decisions: 'Decisiones técnicas',
+        pipeline: 'Fuentes, transformaciones y calidad',
+        outcome: 'Resultado'
+      },
       dyslexi: {
         title: 'DyslexiAssist',
         meta: 'TFG de Ingeniería Informática · 10/10',
-        desc: 'Desarrollé una aplicación para adaptar textos a personas con dislexia. El lector combina sílabas por colores, lectura en voz alta y explicaciones con Gemini.',
+        desc: 'Aplicación web accesible para adaptar textos a personas con dislexia mediante sílabas por colores, lectura en voz alta y explicaciones contextuales con Gemini.',
+        problem: 'Los textos digitales estándar dificultan la decodificación y el ritmo de lectura en personas con dislexia por la densidad visual y la falta de ayudas integradas.',
+        contribution: 'Diseñé y desarrollé la aplicación de extremo a extremo como TFG: lector adaptable, segmentación silábica por colores, lectura en voz alta y explicaciones por palabra.',
+        decisions: 'Backend en Python conectado a Gemini Flash API para respuestas rápidas de baja latencia, separación visual por sílabas no intrusiva y controles configurables.',
+        outcome: 'Calificado con 10/10 en el TFG de Ingeniería Informática y desplegado como demo funcional accesible en producción.',
         stack: 'Python · Gemini Flash API · Adaptación de textos',
         demoCta: 'Abrir demo ↗',
         demoAccess: 'Datos de acceso a la demo',
@@ -54,7 +66,17 @@ window.PORTFOLIO_I18N = {
       dxc: {
         title: 'Pipeline de datos en Snowflake',
         meta: 'DXC Technology · 2026',
-        desc: 'Implementé un pipeline con arquitectura Medallion: ingesta de las fuentes originales, limpieza y modelado en Snowflake, y cuadros de mando en Power BI.',
+        desc: 'Pipeline analítico con arquitectura Medallion en Snowflake para transformar datos operacionales en cuadros de mando listos para negocio en Power BI.',
+        problem: 'Los datos operacionales llegaban fragmentados y sin estandarizar, dificultando la trazabilidad y obligando a limpiezas manuales antes del reporting.',
+        contribution: 'Implementé el flujo completo en Snowflake (Bronze, Silver y Gold) y el modelo de indicadores que alimenta los paneles ejecutivos en Power BI.',
+        decisions: 'Ingesta sin pérdida de ficheros operacionales (eventos y pedidos) con metadatos de carga; deduplicación, tipado estricto, cruces y controles de nulidad, claves y rangos en Silver; agregación de KPIs en Gold.',
+        outcome: 'Modelo analítico reproducible y trazable de principio a fin, con métricas consistentes listas para consumo directo en Power BI.',
+        flowSources: 'Fuentes',
+        flowSourcesSub: 'CSV / Ops',
+        flowBronzeSub: 'Ingesta cruda',
+        flowSilverSub: 'Calidad + SQL',
+        flowGoldSub: 'KPIs negocio',
+        flowBiSub: 'Dashboards',
         colLayer: 'Capa',
         colTable: 'Tabla modelo',
         colStatus: 'Estado',
@@ -71,7 +93,11 @@ window.PORTFOLIO_I18N = {
       norway: {
         title: 'Resiliencia macroeconómica de Noruega',
         meta: 'TFG Administración y Dirección de Empresas · 10/10 Matrícula de Honor · 2026',
-        desc: 'Analicé la economía noruega y el papel de su fondo soberano frente a los ciclos energéticos. El trabajo estudia productividad, comercio exterior y política fiscal.',
+        desc: 'Estudio macroeconómico sobre la economía noruega y el papel de su fondo soberano (GPFG) para amortiguar los ciclos energéticos.',
+        problem: 'Determinar si la fortaleza fiscal de Noruega depende solo de los ingresos petroleros o descansa en un marco institucional sostenible a largo plazo.',
+        contribution: 'Recopilé y analicé series comparadas (2015–2024) de saldo fiscal, productividad, comercio exterior y reglas fiscales frente a economías de referencia como Alemania.',
+        decisions: 'Contraste entre saldo público general y saldo estructural no petrolero usando datos oficiales (Banco Mundial y Ministerio de Finanzas) para aislar el efecto energético.',
+        outcome: 'Calificado con 10/10 y Matrícula de Honor en ADE, publicado en abierto en el repositorio institucional RUA de la Universidad de Alicante.',
         stack: 'Macroeconomía · Análisis de datos · Política económica · Estrategia',
         ruaLink: 'Leer TFG completo en RUA ↗',
         chartTitle: 'Saldo público general vs. estructural no petrolero',
@@ -80,7 +106,9 @@ window.PORTFOLIO_I18N = {
         legendNonOil: 'Noruega (estructural no petrolero)',
         legendRef: 'Alemania (ref.)',
         chartPeak: '+26,3%',
-        chartFoot: 'Fuente: Banco Mundial (2026) y Ministerio de Finanzas de Noruega (2025). La regla fiscal del 3 % (handlingsregelen) cubre el déficit estructural continental con rendimientos del fondo soberano sin emitir deuda.'
+        findingLabel: 'Hallazgo principal',
+        findingText: 'La brecha entre el saldo general (+14,1 % en 2024) y el estructural no petrolero (−10,3 %) revela que la economía continental opera con déficit estructural, pero la regla fiscal del 3 % (handlingsregelen) lo cubre de forma sostenible con rendimientos del fondo soberano sin emitir deuda.',
+        chartFoot: 'Fuente: Banco Mundial (2026) y Ministerio de Finanzas de Noruega (2025).'
       }
     },
     timeline: {
@@ -149,6 +177,7 @@ window.PORTFOLIO_I18N = {
       copyDemoPass: 'Copy demo password',
       dyslexiPreview: 'DyslexiAssist preview',
       dyslexiFullImage: 'View full DyslexiAssist screenshot (opens in a new tab)',
+      pipelineDiagram: 'Snowflake Medallion pipeline diagram',
       medallionTable: 'Snowflake Medallion pipeline layers',
       norwayChart: 'Evolution of Norway general fiscal balance (+14.1% in 2024) vs. non-oil structural balance (-10.3%) and Germany (-1.7%) from 2015 to 2024',
       skills: 'Technical and business skills'
@@ -168,10 +197,21 @@ window.PORTFOLIO_I18N = {
     },
     projects: {
       heading: 'Projects',
+      labels: {
+        problem: 'Problem',
+        contribution: 'My contribution',
+        decisions: 'Key technical decisions',
+        pipeline: 'Sources, transformations & quality',
+        outcome: 'Outcome'
+      },
       dyslexi: {
         title: 'DyslexiAssist',
         meta: 'Computer Engineering thesis · 10/10',
-        desc: 'I built an application that adapts texts for people with dyslexia. The reader combines colour-coded syllables, text-to-speech and explanations with Gemini.',
+        desc: 'Accessible web application that adapts texts for people with dyslexia using colour-coded syllables, text-to-speech and contextual Gemini explanations.',
+        problem: 'Standard digital texts hinder decoding and reading rhythm for people with dyslexia due to visual density and the lack of built-in reading aids.',
+        contribution: 'Designed and built the application end-to-end as my thesis: adaptive reader, colour-coded syllable segmentation, text-to-speech and per-word explanations.',
+        decisions: 'Python backend integrated with Gemini Flash API for low-latency explanations, non-intrusive syllable colour separation and user-configurable accessibility controls.',
+        outcome: 'Awarded 10/10 on the Computer Engineering thesis and deployed as a live, accessible production demo.',
         stack: 'Python · Gemini Flash API · Text adaptation',
         demoCta: 'Open live demo ↗',
         demoAccess: 'Demo login details',
@@ -186,7 +226,17 @@ window.PORTFOLIO_I18N = {
       dxc: {
         title: 'Data pipeline in Snowflake',
         meta: 'DXC Technology · 2026',
-        desc: 'I implemented a Medallion pipeline: raw source ingestion, cleaning and modelling in Snowflake, and dashboards in Power BI.',
+        desc: 'Medallion analytics pipeline in Snowflake transforming raw operational data into business-ready dashboards in Power BI.',
+        problem: 'Operational data arrived fragmented and unstandardised, breaking lineage and requiring repetitive manual cleaning before reporting.',
+        contribution: 'Implemented the full Snowflake Medallion flow (Bronze, Silver and Gold) and the KPI data model feeding executive Power BI dashboards.',
+        decisions: 'Lossless ingestion of operational files (events and orders) with load metadata; deduplication, strict typing, joins and null, key and range quality checks in Silver; business KPI aggregations in Gold.',
+        outcome: 'Reproducible, traceable analytics model delivering consistent metrics directly into Power BI without manual rework.',
+        flowSources: 'Sources',
+        flowSourcesSub: 'CSV / Ops',
+        flowBronzeSub: 'Raw ingest',
+        flowSilverSub: 'Quality + SQL',
+        flowGoldSub: 'Business KPIs',
+        flowBiSub: 'Dashboards',
         colLayer: 'Layer',
         colTable: 'Model table',
         colStatus: 'Status',
@@ -203,7 +253,11 @@ window.PORTFOLIO_I18N = {
       norway: {
         title: 'Macroeconomic resilience of Norway',
         meta: 'Business Administration Thesis · 10/10 Honors · 2026',
-        desc: 'I analysed the Norwegian economy and the role of its sovereign wealth fund during energy cycles. The thesis covers productivity, foreign trade and fiscal policy.',
+        desc: 'Macroeconomic study of the Norwegian economy and the role of its sovereign wealth fund (GPFG) in buffering energy cycles.',
+        problem: 'Assess whether Norway’s fiscal strength relies solely on oil and gas revenues or rests on an institutional framework resilient to energy cycles.',
+        contribution: 'Compiled and analysed comparative macroeconomic series (2015–2024) covering fiscal balance, productivity, foreign trade and fiscal rules against benchmark economies like Germany.',
+        decisions: 'Contrasted general fiscal balance against non-oil structural balance using official World Bank and Norwegian Ministry of Finance data to isolate energy revenues.',
+        outcome: 'Awarded 10/10 with Honours in Business Administration and published open-access in the University of Alicante RUA repository.',
         stack: 'Macroeconomics · Data analysis · Economic policy · Strategy',
         ruaLink: 'Read full thesis on RUA ↗',
         chartTitle: 'General fiscal balance vs. non-oil structural balance',
@@ -212,7 +266,9 @@ window.PORTFOLIO_I18N = {
         legendNonOil: 'Norway (non-oil structural)',
         legendRef: 'Germany (ref.)',
         chartPeak: '+26.3%',
-        chartFoot: 'Source: World Bank (2026) & Norwegian Ministry of Finance (2025). The 3% fiscal rule (handlingsregelen) covers the mainland structural deficit using sovereign fund returns without issuing debt.'
+        findingLabel: 'Key finding',
+        findingText: 'The gap between the general balance (+14.1% in 2024) and the non-oil structural balance (−10.3%) reveals that mainland Norway runs a structural deficit, yet the 3% fiscal rule (handlingsregelen) sustainably covers it using sovereign fund returns without issuing debt.',
+        chartFoot: 'Source: World Bank (2026) & Norwegian Ministry of Finance (2025).'
       }
     },
     timeline: {

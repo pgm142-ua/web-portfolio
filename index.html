@@ -20,7 +20,11 @@
         if (localStorage.getItem('pgm_reading_mode') === 'easy') {
           document.documentElement.setAttribute('data-reading', 'easy');
         }
-        var savedLang = localStorage.getItem('pgm_lang');
+        var params = new URLSearchParams(window.location.search);
+        var queryLang = params.get('lang');
+        var savedLang = (queryLang === 'en' || queryLang === 'es')
+          ? queryLang
+          : localStorage.getItem('pgm_lang');
         if (savedLang === 'en' || savedLang === 'es') {
           document.documentElement.setAttribute('lang', savedLang);
         }
@@ -37,11 +41,11 @@
   <!-- Single-line sticky navigation -->
   <header class="site-header" id="site-header">
     <div class="container header-inner">
-      <a href="#top" class="brand-wordmark" aria-label="Pablo García Medina, inicio">
+      <a href="#top" class="brand-wordmark" aria-label="Pablo García Medina, inicio" data-i18n-aria="aria.brandHome">
         Pablo García Medina
       </a>
 
-      <nav class="primary-nav" aria-label="Navegación principal">
+      <nav class="primary-nav" aria-label="Navegación principal" data-i18n-aria="aria.primaryNav">
         <a href="#proyectos" data-i18n="nav.projects">Proyectos</a>
         <a href="#trayectoria" data-i18n="nav.experience">Trayectoria</a>
         <a href="#sobre-mi" data-i18n="nav.about">Sobre mí</a>
@@ -57,10 +61,22 @@
           <span class="switch-label" data-i18n="nav.easyReading">Lectura fácil</span>
         </label>
 
-        <div class="lang-segmented" role="group" aria-label="Idioma">
-          <button type="button" class="lang-option is-active" data-lang="es" aria-pressed="true">ES</button>
-          <button type="button" class="lang-option" data-lang="en" aria-pressed="false">EN</button>
-        </div>
+        <button
+          type="button"
+          class="lang-toggle"
+          id="lang-toggle"
+          aria-label="Cambiar idioma a inglés"
+          title="Cambiar idioma a inglés"
+          data-current-lang="es"
+        >
+          <svg class="lang-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M2 12h20"></path>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <span class="lang-pill is-active" data-lang-indicator="es">ES</span>
+          <span class="lang-pill" data-lang-indicator="en">EN</span>
+        </button>
 
         <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Abrir menú">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -94,10 +110,16 @@
             </p>
             <div class="hero-action">
               <a href="#proyectos" class="btn-primary" data-i18n="hero.cta">Ver proyectos</a>
+              <a
+                href="assets/CV_Pablo_Garcia_Medina.pdf"
+                download="CV_Pablo_Garcia_Medina.pdf"
+                class="btn-secondary"
+                data-i18n="hero.cvCta"
+              >Descargar CV (PDF)</a>
             </div>
           </div>
 
-          <figure class="hero-portrait" aria-label="Retrato de Pablo García Medina">
+          <figure class="hero-portrait" aria-label="Retrato de Pablo García Medina" data-i18n-aria="aria.portrait">
             <img
               src="assets/portrait.jpg"
               alt="Pablo García Medina"
@@ -136,9 +158,37 @@
                 DyslexiAssist · TFG Ingeniería Informática · 10/10 · Artículo de investigación en preparación
               </p>
             </div>
-            <button type="button" class="btn-secondary-action" id="activate-easy-from-card" data-i18n="projects.dyslexi.cta">
-              Aplicar lectura fácil a toda la web
-            </button>
+            <div class="studio-head-actions">
+              <a
+                href="https://dislexiassist.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary btn-sm"
+                data-i18n="projects.dyslexi.demoCta"
+              >
+                Abrir demo ↗
+              </a>
+              <button type="button" class="btn-secondary-action" id="activate-easy-from-card" data-i18n="projects.dyslexi.cta">
+                Aplicar lectura fácil a toda la web
+              </button>
+            </div>
+          </div>
+
+          <!-- Demo access credentials -->
+          <div class="demo-credentials" aria-label="Credenciales de acceso demo" data-i18n-aria="aria.demoCredentials">
+            <span class="demo-cred-label" data-i18n="projects.dyslexi.demoAccess">Acceso a la demo</span>
+            <div class="demo-cred-items">
+              <span class="demo-cred-pair">
+                <span class="demo-cred-key" data-i18n="projects.dyslexi.demoUserLabel">Usuario:</span>
+                <code class="demo-cred-val">demo@dislexiassist.com</code>
+                <button type="button" class="cred-copy-btn" data-copy="demo@dislexiassist.com" data-i18n="projects.dyslexi.copy" aria-label="Copiar usuario demo" data-i18n-aria="aria.copyDemoUser">Copiar</button>
+              </span>
+              <span class="demo-cred-pair">
+                <span class="demo-cred-key" data-i18n="projects.dyslexi.demoPassLabel">Contraseña:</span>
+                <code class="demo-cred-val">demo_dislexiassist</code>
+                <button type="button" class="cred-copy-btn" data-copy="demo_dislexiassist" data-i18n="projects.dyslexi.copy" aria-label="Copiar contraseña demo" data-i18n-aria="aria.copyDemoPass">Copiar</button>
+              </span>
+            </div>
           </div>
 
           <!-- Realistic interactive desktop reading window -->
@@ -146,7 +196,7 @@
             <div class="workbench-bar">
               <div class="workbench-control">
                 <span class="control-label" data-i18n="lab.font">Fuente</span>
-                <div class="segmented" role="group" aria-label="Tipo de fuente">
+                <div class="segmented" role="group" aria-label="Tipo de fuente" data-i18n-aria="aria.labFontGroup">
                   <button type="button" class="seg-btn" data-lab-font="sans" aria-pressed="false">Sans</button>
                   <button type="button" class="seg-btn is-active" data-lab-font="lexend" aria-pressed="true">Lexend</button>
                 </div>
@@ -162,7 +212,7 @@
 
               <div class="workbench-control">
                 <span class="control-label" data-i18n="lab.surface">Fondo</span>
-                <div class="segmented" role="group" aria-label="Color de fondo">
+                <div class="segmented" role="group" aria-label="Color de fondo" data-i18n-aria="aria.labSurfaceGroup">
                   <button type="button" class="seg-btn" data-lab-surface="white" aria-pressed="false" data-i18n="lab.white">Blanco</button>
                   <button type="button" class="seg-btn is-active" data-lab-surface="cream" aria-pressed="true" data-i18n="lab.cream">Crema</button>
                 </div>
@@ -209,7 +259,7 @@
 
           <div class="ledger-artifact">
             <div class="table-wrap">
-              <table class="data-table" aria-label="Capas del pipeline Medallion en Snowflake">
+              <table class="data-table" aria-label="Capas del pipeline Medallion en Snowflake" data-i18n-aria="aria.medallionTable">
                 <thead>
                   <tr>
                     <th scope="col" data-i18n="projects.dxc.colLayer">Capa</th>
@@ -260,38 +310,81 @@
             <p class="project-stack" data-i18n="projects.norway.stack">
               Macroeconomía · Análisis de datos · Política económica · Estrategia
             </p>
+            <div class="project-links">
+              <a
+                href="https://hdl.handle.net/10045/168010"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-ext-link"
+                data-i18n="projects.norway.ruaLink"
+              >
+                Leer TFG completo en RUA ↗
+              </a>
+            </div>
           </div>
 
           <div class="ledger-artifact chart-box">
             <div class="chart-top">
-              <span class="chart-heading" data-i18n="projects.norway.chartTitle">Balanza exterior y estabilidad estructural</span>
-              <span class="chart-sub" data-i18n="projects.norway.chartUnit">Serie ilustrativa 2016 a 2024</span>
+              <span class="chart-heading" data-i18n="projects.norway.chartTitle">Saldo público general vs. estructural no petrolero</span>
+              <span class="chart-sub" data-i18n="projects.norway.chartUnit">% del PIB · 2015–2024 · Gráfico 33 del TFG</span>
             </div>
-            <svg viewBox="0 0 460 170" class="macro-svg" role="img" aria-label="Gráfico de evolución macroeconómica de Noruega 2016 a 2024">
+            <div class="chart-legend" aria-hidden="true">
+              <span class="legend-item">
+                <span class="legend-swatch legend-primary"></span>
+                <span data-i18n="projects.norway.legendGeneral">Noruega (saldo general)</span>
+              </span>
+              <span class="legend-item">
+                <span class="legend-swatch legend-deficit"></span>
+                <span data-i18n="projects.norway.legendNonOil">Noruega (estructural no petrolero)</span>
+              </span>
+              <span class="legend-item">
+                <span class="legend-swatch legend-ref"></span>
+                <span data-i18n="projects.norway.legendRef">Alemania (ref.)</span>
+              </span>
+            </div>
+            <svg viewBox="0 0 460 202" class="macro-svg" role="img" aria-label="Evolución del saldo público general de Noruega (+14,1 % en 2024) frente a su saldo estructural no petrolero (-10,3 %) y Alemania (-1,7 %) entre 2015 y 2024" data-i18n-aria="aria.norwayChart">
               <g class="macro-grid">
-                <line x1="20" y1="28" x2="440" y2="28"></line>
-                <line x1="20" y1="68" x2="440" y2="68"></line>
-                <line x1="20" y1="108" x2="440" y2="108"></line>
-                <line x1="20" y1="142" x2="440" y2="142"></line>
+                <line x1="46" y1="46.1" x2="442" y2="46.1"></line>
+                <line x1="46" y1="83.8" x2="442" y2="83.8"></line>
+                <line x1="46" y1="121.5" x2="442" y2="121.5" class="macro-zero-line"></line>
+                <line x1="46" y1="159.2" x2="442" y2="159.2"></line>
               </g>
-              <!-- Secondary baseline series (EU reference) -->
-              <path
-                d="M 28 122 C 95 115, 165 104, 225 96 C 260 92, 280 120, 315 106 C 360 94, 405 90, 434 86"
+              <g class="macro-y-labels">
+                <text x="38" y="50" text-anchor="end">+20%</text>
+                <text x="38" y="88" text-anchor="end">+10%</text>
+                <text x="38" y="125" text-anchor="end">0%</text>
+                <text x="38" y="163" text-anchor="end">-10%</text>
+              </g>
+              <!-- Germany reference series -->
+              <polyline
+                points="46.0,118.9 89.6,118.5 133.1,118.9 176.7,117.3 220.2,118.5 263.8,135.1 307.3,134.7 350.9,130.9 394.4,129.0 438.0,127.9"
                 class="macro-line-secondary"
-              ></path>
-              <!-- Primary series (Norway) -->
-              <path
-                d="M 28 118 C 95 108, 165 92, 225 84 C 258 80, 282 114, 315 92 C 355 66, 398 52, 434 32"
+              ></polyline>
+              <!-- Norway non-oil structural balance -->
+              <polyline
+                points="46.0,146.0 89.6,149.4 133.1,150.1 176.7,148.6 220.2,150.9 263.8,165.2 307.3,161.0 350.9,157.3 394.4,158.8 438.0,160.3"
+                class="macro-line-deficit"
+              ></polyline>
+              <!-- Norway general fiscal balance -->
+              <polyline
+                points="46.0,97.8 89.6,104.5 133.1,101.5 176.7,89.8 220.2,93.2 263.8,128.3 307.3,83.8 350.9,22.4 394.4,55.9 438.0,68.4"
                 class="macro-line-primary"
-              ></path>
+              ></polyline>
+              <!-- Key data callouts -->
+              <circle cx="350.9" cy="22.4" r="3.5" class="macro-dot-primary"></circle>
+              <text x="350.9" y="14" text-anchor="middle" class="macro-callout-primary" data-i18n="projects.norway.chartPeak">+26,3%</text>
+              <circle cx="438.0" cy="68.4" r="3.5" class="macro-dot-primary"></circle>
+              <circle cx="438.0" cy="160.3" r="3.5" class="macro-dot-deficit"></circle>
               <g class="macro-labels">
-                <text x="48" y="162" text-anchor="middle">2016</text>
-                <text x="230" y="162" text-anchor="middle">2020</text>
-                <text x="412" y="162" text-anchor="middle">2024</text>
+                <text x="46.0" y="192" text-anchor="middle">2015</text>
+                <text x="176.7" y="192" text-anchor="middle">2018</text>
+                <text x="263.8" y="192" text-anchor="middle">2020</text>
+                <text x="350.9" y="192" text-anchor="middle">2022</text>
+                <text x="438.0" y="192" text-anchor="middle">2024</text>
               </g>
             </svg>
             <p class="artifact-note" data-i18n="projects.norway.chartFoot">
-              Regla fiscal del 3 % sobre el fondo soberano: estabilidad incluso en episodios de alta volatilidad energética.
+              Fuente: Banco Mundial (2026) y Ministerio de Finanzas de Noruega (2025). La regla fiscal del 3 % (handlingsregelen) cubre el déficit estructural continental con rendimientos del fondo soberano sin emitir deuda.
             </p>
           </div>
         </article>
@@ -362,7 +455,7 @@
           <dl class="about-facts">
             <div class="fact-item">
               <dt data-i18n="about.factLangLabel">Idiomas</dt>
-              <dd data-i18n="about.factLangValue">Español nativo · Inglés C1 · Alemán A1</dd>
+              <dd data-i18n="about.factLangValue">Español nativo · Inglés (Cambridge C1 Advanced) · Alemán A1</dd>
             </div>
             <div class="fact-item">
               <dt data-i18n="about.factLocationLabel">Ubicación</dt>
@@ -371,7 +464,7 @@
           </dl>
         </div>
 
-        <div class="about-skills" aria-label="Competencias técnicas y de negocio">
+        <div class="about-skills" aria-label="Competencias técnicas y de negocio" data-i18n-aria="aria.skills">
           <div class="skill-group">
             <h3 class="skill-group-title" data-i18n="skills.dataTitle">Datos e ingeniería</h3>
             <p class="skill-group-body">Python · SQL · Snowflake · PowerBI · Medallion Architecture · Data Pipelines · Machine Learning · LLM APIs · Git · DevOps</p>
@@ -403,6 +496,14 @@
           </div>
 
           <div class="contact-links">
+            <a
+              href="assets/CV_Pablo_Garcia_Medina.pdf"
+              download="CV_Pablo_Garcia_Medina.pdf"
+              class="ext-link"
+              data-i18n="contact.cvLink"
+            >
+              CV (PDF) <span aria-hidden="true">↓</span>
+            </a>
             <a href="https://linkedin.com/in/pablo-garcia-medina" target="_blank" rel="noopener noreferrer" class="ext-link">
               LinkedIn <span aria-hidden="true">↗</span>
             </a>

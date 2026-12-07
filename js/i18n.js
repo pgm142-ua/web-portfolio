@@ -1,6 +1,26 @@
 window.PORTFOLIO_I18N = {
   es: {
+    meta: {
+      title: 'Pablo García Medina · Ingeniería Informática, Datos e IA',
+      description: 'Portfolio de Pablo García Medina. Doble grado en Ingeniería Informática y ADE en Alicante. Pipelines de datos en Snowflake y aplicaciones de IA accesibles como DyslexiAssist.'
+    },
     skip: 'Saltar al contenido principal',
+    aria: {
+      brandHome: 'Pablo García Medina, inicio',
+      primaryNav: 'Navegación principal',
+      langToggle: 'Cambiar idioma a inglés',
+      openMenu: 'Abrir menú',
+      closeMenu: 'Cerrar menú',
+      portrait: 'Retrato de Pablo García Medina',
+      demoCredentials: 'Credenciales de acceso demo',
+      copyDemoUser: 'Copiar usuario demo',
+      copyDemoPass: 'Copiar contraseña demo',
+      labFontGroup: 'Tipo de fuente',
+      labSurfaceGroup: 'Color de fondo',
+      medallionTable: 'Capas del pipeline Medallion en Snowflake',
+      norwayChart: 'Evolución del saldo público general de Noruega (+14,1 % en 2024) frente a su saldo estructural no petrolero (-10,3 %) y Alemania (-1,7 %) entre 2015 y 2024',
+      skills: 'Competencias técnicas y de negocio'
+    },
     nav: {
       projects: 'Proyectos',
       experience: 'Trayectoria',
@@ -12,6 +32,7 @@ window.PORTFOLIO_I18N = {
       title: 'Tecnología que se entiende.',
       subtitle: 'Ingeniero informático y graduado en ADE en Alicante. Construyo pipelines de datos y aplicaciones de IA claras para las personas.',
       cta: 'Ver proyectos',
+      cvCta: 'Descargar CV (PDF)',
       portraitNote: 'Alicante · Ingeniería Informática y ADE'
     },
     lab: {
@@ -32,6 +53,12 @@ window.PORTFOLIO_I18N = {
         meta: 'DyslexiAssist · TFG Ingeniería Informática · 10/10 · Artículo de investigación en preparación',
         desc: 'Aplicación web que integra la API de Google Gemini Flash para adaptar textos complejos a personas con dislexia. Actualmente preparando un artículo de investigación documentando el diseño y la evaluación experimental.',
         stack: 'Python · Gemini Flash API · Accesibilidad WCAG AA · Evaluación de legibilidad',
+        demoCta: 'Abrir demo ↗',
+        demoAccess: 'Acceso a la demo',
+        demoUserLabel: 'Usuario:',
+        demoPassLabel: 'Contraseña:',
+        copy: 'Copiar',
+        copied: 'Copiado',
         cta: 'Aplicar lectura fácil a toda la web',
         ctaActive: 'Volver al modo estándar'
       },
@@ -57,9 +84,14 @@ window.PORTFOLIO_I18N = {
         meta: 'TFG Administración y Dirección de Empresas · 10/10 Matrícula de Honor · 2026',
         desc: 'Análisis estructural de la economía noruega: productividad, balanza comercial, política fiscal contracíclica y el papel estabilizador de su fondo soberano frente a ciclos energéticos.',
         stack: 'Macroeconomía · Análisis de datos · Política económica · Estrategia',
-        chartTitle: 'Balanza exterior y estabilidad estructural',
-        chartUnit: 'Serie ilustrativa 2016 a 2024',
-        chartFoot: 'Regla fiscal del 3 % sobre el fondo soberano: estabilidad incluso en episodios de alta volatilidad energética.'
+        ruaLink: 'Leer TFG completo en RUA ↗',
+        chartTitle: 'Saldo público general vs. estructural no petrolero',
+        chartUnit: '% del PIB · 2015–2024 · Gráfico 33 del TFG',
+        legendGeneral: 'Noruega (saldo general)',
+        legendNonOil: 'Noruega (estructural no petrolero)',
+        legendRef: 'Alemania (ref.)',
+        chartPeak: '+26,3%',
+        chartFoot: 'Fuente: Banco Mundial (2026) y Ministerio de Finanzas de Noruega (2025). La regla fiscal del 3 % (handlingsregelen) cubre el déficit estructural continental con rendimientos del fondo soberano sin emitir deuda.'
       }
     },
     timeline: {
@@ -87,7 +119,7 @@ window.PORTFOLIO_I18N = {
       bio1: 'Soy de Alicante y combino ingeniería informática con visión de negocio. Me interesa construir software y sistemas de datos que reduzcan complejidad real en vez de añadirla.',
       bio2: 'Fuera del teclado arbitro partidos federados desde 2021, donde he aprendido a mantener la calma y tomar decisiones claras bajo presión.',
       factLangLabel: 'Idiomas',
-      factLangValue: 'Español nativo · Inglés C1 · Alemán A1',
+      factLangValue: 'Español nativo · Inglés (Cambridge C1 Advanced) · Alemán A1',
       factLocationLabel: 'Ubicación',
       factLocationValue: 'Alicante, España · Abierto a oportunidades'
     },
@@ -102,7 +134,8 @@ window.PORTFOLIO_I18N = {
       heading: 'Hablemos.',
       sub: 'Busco incorporarme a un equipo de datos, producto o IA aplicada donde aportar rigor técnico y criterio de negocio.',
       copy: 'Copiar correo',
-      copied: 'Correo copiado'
+      copied: 'Correo copiado',
+      cvLink: 'CV (PDF) ↓'
     },
     footer: {
       copy: '© 2026 Pablo García Medina · Accesibilidad WCAG AA',
@@ -111,7 +144,27 @@ window.PORTFOLIO_I18N = {
     }
   },
   en: {
+    meta: {
+      title: 'Pablo García Medina · Computer Engineering, Data & AI',
+      description: 'Portfolio of Pablo García Medina. Dual degree in Computer Engineering and Business Administration in Alicante. Snowflake data pipelines and accessible AI apps like DyslexiAssist.'
+    },
     skip: 'Skip to main content',
+    aria: {
+      brandHome: 'Pablo García Medina, home',
+      primaryNav: 'Main navigation',
+      langToggle: 'Switch language to Spanish',
+      openMenu: 'Open menu',
+      closeMenu: 'Close menu',
+      portrait: 'Portrait of Pablo García Medina',
+      demoCredentials: 'Demo login credentials',
+      copyDemoUser: 'Copy demo email',
+      copyDemoPass: 'Copy demo password',
+      labFontGroup: 'Typeface',
+      labSurfaceGroup: 'Surface color',
+      medallionTable: 'Snowflake Medallion pipeline layers',
+      norwayChart: 'Evolution of Norway general fiscal balance (+14.1% in 2024) vs. non-oil structural balance (-10.3%) and Germany (-1.7%) from 2015 to 2024',
+      skills: 'Technical and business skills'
+    },
     nav: {
       projects: 'Projects',
       experience: 'Experience',
@@ -123,6 +176,7 @@ window.PORTFOLIO_I18N = {
       title: 'Technology made clear.',
       subtitle: 'Computer Engineering and Business Administration graduate in Alicante. I build data pipelines and human-centered AI applications.',
       cta: 'View projects',
+      cvCta: 'Download CV (PDF)',
       portraitNote: 'Alicante · Computer Engineering & Business'
     },
     lab: {
@@ -143,6 +197,12 @@ window.PORTFOLIO_I18N = {
         meta: 'DyslexiAssist · Computer Engineering Thesis · 10/10 · Research paper in preparation',
         desc: 'Web application integrating the Google Gemini Flash API to adapt complex texts for people with dyslexia. Currently preparing a research paper documenting system design and experimental evaluation.',
         stack: 'Python · Gemini Flash API · WCAG AA Accessibility · Readability evaluation',
+        demoCta: 'Open live demo ↗',
+        demoAccess: 'Demo login',
+        demoUserLabel: 'Email:',
+        demoPassLabel: 'Password:',
+        copy: 'Copy',
+        copied: 'Copied',
         cta: 'Apply Easy Reading site-wide',
         ctaActive: 'Return to standard mode'
       },
@@ -168,9 +228,14 @@ window.PORTFOLIO_I18N = {
         meta: 'Business Administration Thesis · 10/10 Honors · 2026',
         desc: 'Structural study of the Norwegian economy covering productivity, trade balance, countercyclical fiscal policy, and the stabilizing role of its sovereign wealth fund.',
         stack: 'Macroeconomics · Data analysis · Economic policy · Strategy',
-        chartTitle: 'External balance and structural stability',
-        chartUnit: 'Illustrative series 2016 to 2024',
-        chartFoot: '3% fiscal rule on the sovereign wealth fund: macroeconomic stability across volatile energy cycles.'
+        ruaLink: 'Read full thesis on RUA ↗',
+        chartTitle: 'General fiscal balance vs. non-oil structural balance',
+        chartUnit: '% of GDP · 2015–2024 · Thesis Figure 33',
+        legendGeneral: 'Norway (general balance)',
+        legendNonOil: 'Norway (non-oil structural)',
+        legendRef: 'Germany (ref.)',
+        chartPeak: '+26.3%',
+        chartFoot: 'Source: World Bank (2026) & Norwegian Ministry of Finance (2025). The 3% fiscal rule (handlingsregelen) covers the mainland structural deficit using sovereign fund returns without issuing debt.'
       }
     },
     timeline: {
@@ -198,7 +263,7 @@ window.PORTFOLIO_I18N = {
       bio1: 'Based in Alicante, I combine computer engineering with business judgment. I care about building software and data systems that reduce real complexity instead of adding to it.',
       bio2: 'Away from the keyboard, I have been a federated football referee since 2021, where I learned to stay calm and make clear calls under pressure.',
       factLangLabel: 'Languages',
-      factLangValue: 'Spanish (Native) · English (C1) · German (A1)',
+      factLangValue: 'Spanish (Native) · English (Cambridge C1 Advanced) · German (A1)',
       factLocationLabel: 'Location',
       factLocationValue: 'Alicante, Spain · Open to opportunities'
     },
@@ -210,10 +275,11 @@ window.PORTFOLIO_I18N = {
       bizBody: 'Strategic management · Economic policy · Macroeconomic analysis · Financial accounting'
     },
     contact: {
-      heading: 'Let us talk.',
+      heading: "Let's talk.",
       sub: 'Looking to join a data, product, or applied AI team where I can contribute technical rigor and business judgment.',
       copy: 'Copy email',
-      copied: 'Email copied'
+      copied: 'Email copied',
+      cvLink: 'CV (PDF) ↓'
     },
     footer: {
       copy: '© 2026 Pablo García Medina · WCAG AA Accessibility',

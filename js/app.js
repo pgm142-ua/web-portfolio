@@ -7,7 +7,9 @@
   const readingRuler = document.getElementById('reading-ruler');
   const cardEasyBtn = document.getElementById('activate-easy-from-card');
   const footerModeNote = document.getElementById('footer-mode-note');
-  const langButtons = document.querySelectorAll('.lang-option');
+  const langToggleBtn = document.getElementById('lang-toggle');
+  const langIndicators = document.querySelectorAll('[data-lang-indicator]');
+  const metaDescription = document.querySelector('meta[name="description"]');
   const mobileMenuBtn = document.getElementById('mobile-menu-btn');
   const mobileDrawer = document.getElementById('mobile-drawer');
   const copyEmailBtn = document.getElementById('copy-email-btn');
@@ -167,6 +169,14 @@
   /* ------------------------------------------------------------------------
      4. Bilingual ES / EN Switcher
      ------------------------------------------------------------------------ */
+  function syncMobileMenuLabel() {
+    if (!mobileMenuBtn) return;
+    const dict = window.PORTFOLIO_I18N[currentLang];
+    if (!dict || !dict.aria) return;
+    const isOpen = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+    mobileMenuBtn.setAttribute('aria-label', isOpen ? dict.aria.closeMenu : dict.aria.openMenu);
+  }
+
   function applyLanguage(lang) {
     const dict = window.PORTFOLIO_I18N[lang];
     if (!dict) return;
@@ -187,25 +197,44 @@
       }
     });
 
-    langButtons.forEach(function (btn) {
-      const active = btn.getAttribute('data-lang') === lang;
-      btn.classList.toggle('is-active', active);
-      btn.setAttribute('aria-pressed', String(active));
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+      const key = el.getAttribute('data-i18n-aria');
+      const val = getByPath(dict, key);
+      if (val !== null) {
+        el.setAttribute('aria-label', val);
+      }
     });
 
-    document.title = lang === 'en'
-      ? 'Pablo García Medina · Computer Engineering, Data & AI'
-      : 'Pablo García Medina · Ingeniería Informática, Datos e IA';
+    if (langToggleBtn) {
+      langToggleBtn.setAttribute('data-current-lang', lang);
+      if (dict.aria && dict.aria.langToggle) {
+        langToggleBtn.setAttribute('aria-label', dict.aria.langToggle);
+        langToggleBtn.setAttribute('title', dict.aria.langToggle);
+      }
+    }
+
+    langIndicators.forEach(function (pill) {
+      const active = pill.getAttribute('data-lang-indicator') === lang;
+      pill.classList.toggle('is-active', active);
+    });
+
+    if (dict.meta) {
+      document.title = dict.meta.title;
+      if (metaDescription) {
+        metaDescription.setAttribute('content', dict.meta.description);
+      }
+    }
 
     updateMedallionCopy();
     syncReadingUI();
+    syncMobileMenuLabel();
   }
 
-  langButtons.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      applyLanguage(btn.getAttribute('data-lang'));
+  if (langToggleBtn) {
+    langToggleBtn.addEventListener('click', function () {
+      applyLanguage(currentLang === 'es' ? 'en' : 'es');
     });
-  });
+  }
 
   /* ------------------------------------------------------------------------
      5. Sticky Header, Mobile Drawer & Copy Email
@@ -222,12 +251,14 @@
       const isOpen = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
       mobileMenuBtn.setAttribute('aria-expanded', String(!isOpen));
       mobileDrawer.hidden = isOpen;
+      syncMobileMenuLabel();
     });
 
     mobileDrawer.querySelectorAll('a').forEach(function (link) {
       link.addEventListener('click', function () {
         mobileMenuBtn.setAttribute('aria-expanded', 'false');
         mobileDrawer.hidden = true;
+        syncMobileMenuLabel();
       });
     });
   }
@@ -246,6 +277,20 @@
       }
     });
   }
+
+  document.querySelectorAll('[data-copy]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const text = btn.getAttribute('data-copy');
+      const dict = window.PORTFOLIO_I18N[currentLang];
+      if (!text || !navigator.clipboard || !navigator.clipboard.writeText) return;
+      navigator.clipboard.writeText(text).then(function () {
+        btn.textContent = dict.projects.dyslexi.copied;
+        setTimeout(function () {
+          btn.textContent = window.PORTFOLIO_I18N[currentLang].projects.dyslexi.copy;
+        }, 1600);
+      }).catch(function () {});
+    });
+  });
 
   /* ------------------------------------------------------------------------
      6. Subtle Scroll Reveal

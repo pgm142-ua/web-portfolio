@@ -12,15 +12,15 @@ window.PORTFOLIO_I18N = {
       openMenu: 'Abrir menú',
       closeMenu: 'Cerrar menú',
       portrait: 'Retrato de Pablo García Medina',
-      demoCredentials: 'Credenciales de acceso demo',
       copyDemoUser: 'Copiar usuario demo',
       copyDemoPass: 'Copiar contraseña demo',
+      copiedToClipboard: 'Copiado al portapapeles',
+      copyFailed: 'No se pudo copiar',
+      newTab: ' (abre en una nueva pestaña)',
       dyslexiPreview: 'Vista previa de DyslexiAssist',
-      dyslexiFullImage: 'Ver captura completa de DyslexiAssist (abre en otra pestaña)',
       pipelineDiagram: 'Esquema del pipeline Medallion en Snowflake',
       medallionTable: 'Capas del pipeline Medallion en Snowflake',
       norwayChart: 'Evolución del saldo público general de Noruega (+14,1 % en 2024) frente a su saldo estructural no petrolero (-10,3 %) y Alemania (-1,7 %) entre 2015 y 2024',
-      chronoChart: 'Línea temporal de trayectoria de 2021 a hoy',
       skills: 'Competencias técnicas y de negocio'
     },
     nav: {
@@ -54,7 +54,7 @@ window.PORTFOLIO_I18N = {
         decisions: 'Backend en Python conectado a Gemini Flash API para respuestas rápidas de baja latencia, separación visual por sílabas no intrusiva y controles configurables.',
         outcome: 'Calificado con 10/10 en el TFG de Ingeniería Informática y desplegado como demo funcional accesible en producción.',
         stack: 'Python · Gemini Flash API · Adaptación de textos',
-        demoCta: 'Abrir demo ↗',
+        demoCta: 'Abrir demo',
         demoAccess: 'Datos de acceso a la demo',
         demoUserLabel: 'Usuario:',
         demoPassLabel: 'Contraseña:',
@@ -62,7 +62,7 @@ window.PORTFOLIO_I18N = {
         copied: 'Copiado',
         imageAlt: 'Lector de DyslexiAssist con sílabas por colores y opciones para explicar y escuchar una palabra.',
         caption: 'El lector en uso: sílabas por colores y ayuda sobre cada palabra.',
-        fullImage: 'Ver captura completa ↗'
+        fullImage: 'Ver captura completa'
       },
       dxc: {
         title: 'Pipeline de datos en Snowflake',
@@ -100,7 +100,7 @@ window.PORTFOLIO_I18N = {
         decisions: 'Contraste entre saldo público general y saldo estructural no petrolero usando datos oficiales (Banco Mundial y Ministerio de Finanzas) para aislar el efecto energético.',
         outcome: 'Calificado con 10/10 y Matrícula de Honor en ADE, publicado en abierto en el repositorio institucional RUA de la Universidad de Alicante.',
         stack: 'Macroeconomía · Análisis de datos · Política económica · Estrategia',
-        ruaLink: 'Leer TFG completo en RUA ↗',
+        ruaLink: 'Leer TFG completo en RUA',
         chartTitle: 'Saldo público general vs. estructural no petrolero',
         chartUnit: '% del PIB · 2015–2024 · Gráfico 33 del TFG',
         legendGeneral: 'Noruega (saldo general)',
@@ -141,6 +141,7 @@ window.PORTFOLIO_I18N = {
         role: 'Doble Grado en Ingeniería Informática y ADE',
         desc: 'Formación conjunta en desarrollo de software, ingeniería de datos y administración de empresas.',
         statCs: 'TFG Ingeniería Informática',
+        statBizVal: '10/10 · MH',
         statBiz: 'TFG ADE · Matrícula de Honor'
       }
     },
@@ -165,7 +166,7 @@ window.PORTFOLIO_I18N = {
       sub: 'Busco trabajo en desarrollo de software, ingeniería de datos o IA aplicada. Puedes escribirme aquí.',
       copy: 'Copiar correo',
       copied: 'Correo copiado',
-      cvLink: 'CV (PDF) ↓'
+      cvLink: 'CV (PDF)'
     },
     footer: {
       copy: '© 2026 Pablo García Medina',
@@ -185,15 +186,15 @@ window.PORTFOLIO_I18N = {
       openMenu: 'Open menu',
       closeMenu: 'Close menu',
       portrait: 'Portrait of Pablo García Medina',
-      demoCredentials: 'Demo login credentials',
       copyDemoUser: 'Copy demo email',
       copyDemoPass: 'Copy demo password',
+      copiedToClipboard: 'Copied to clipboard',
+      copyFailed: 'Could not copy',
+      newTab: ' (opens in a new tab)',
       dyslexiPreview: 'DyslexiAssist preview',
-      dyslexiFullImage: 'View full DyslexiAssist screenshot (opens in a new tab)',
       pipelineDiagram: 'Snowflake Medallion pipeline diagram',
       medallionTable: 'Snowflake Medallion pipeline layers',
       norwayChart: 'Evolution of Norway general fiscal balance (+14.1% in 2024) vs. non-oil structural balance (-10.3%) and Germany (-1.7%) from 2015 to 2024',
-      chronoChart: 'Experience timeline from 2021 to present',
       skills: 'Technical and business skills'
     },
     nav: {
@@ -227,7 +228,7 @@ window.PORTFOLIO_I18N = {
         decisions: 'Python backend integrated with Gemini Flash API for low-latency explanations, non-intrusive syllable colour separation and user-configurable accessibility controls.',
         outcome: 'Awarded 10/10 on the Computer Engineering thesis and deployed as a live, accessible production demo.',
         stack: 'Python · Gemini Flash API · Text adaptation',
-        demoCta: 'Open live demo ↗',
+        demoCta: 'Open live demo',
         demoAccess: 'Demo login details',
         demoUserLabel: 'Email:',
         demoPassLabel: 'Password:',
@@ -235,7 +236,7 @@ window.PORTFOLIO_I18N = {
         copied: 'Copied',
         imageAlt: 'DyslexiAssist reader with colour-coded syllables and options to explain and listen to a word.',
         caption: 'The reader in use: colour-coded syllables and help with individual words.',
-        fullImage: 'View full screenshot ↗'
+        fullImage: 'View full screenshot'
       },
       dxc: {
         title: 'Data pipeline in Snowflake',
@@ -273,7 +274,7 @@ window.PORTFOLIO_I18N = {
         decisions: 'Contrasted general fiscal balance against non-oil structural balance using official World Bank and Norwegian Ministry of Finance data to isolate energy revenues.',
         outcome: 'Awarded 10/10 with Honours in Business Administration and published open-access in the University of Alicante RUA repository.',
         stack: 'Macroeconomics · Data analysis · Economic policy · Strategy',
-        ruaLink: 'Read full thesis on RUA ↗',
+        ruaLink: 'Read full thesis on RUA',
         chartTitle: 'General fiscal balance vs. non-oil structural balance',
         chartUnit: '% of GDP · 2015–2024 · Thesis Figure 33',
         legendGeneral: 'Norway (general balance)',
@@ -314,6 +315,7 @@ window.PORTFOLIO_I18N = {
         role: 'Dual Degree in Computer Engineering and Business Administration',
         desc: 'Combined training in software engineering, data systems, and business administration.',
         statCs: 'Computer Engineering Thesis',
+        statBizVal: '10/10 · Honours',
         statBiz: 'Business Thesis · Honours'
       }
     },
@@ -338,7 +340,7 @@ window.PORTFOLIO_I18N = {
       sub: 'I am looking for a role in software development, data engineering or applied AI. You can reach me here.',
       copy: 'Copy email',
       copied: 'Email copied',
-      cvLink: 'CV (PDF) ↓'
+      cvLink: 'CV (PDF)'
     },
     footer: {
       copy: '© 2026 Pablo García Medina',

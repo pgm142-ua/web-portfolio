@@ -11,14 +11,7 @@
   const copyEmailBtn = document.getElementById('copy-email-btn');
   const srStatus = document.getElementById('sr-status');
 
-  // Medallion interactive table rows & buttons
-  const medRows = document.querySelectorAll('.med-row');
-  const medButtons = document.querySelectorAll('.med-layer-btn');
-  const medallionDetailTitle = document.getElementById('medallion-detail-title');
-  const medallionDetailDesc = document.getElementById('medallion-detail-desc');
-
   let currentLang = html.getAttribute('lang') === 'en' ? 'en' : 'es';
-  let currentLayer = 'bronze';
 
   // Per-button copy state & timeout tracking
   const copyStates = new WeakMap();
@@ -39,47 +32,6 @@
     }, 20);
   }
 
-  /* ------------------------------------------------------------------------
-     1. Interactive Snowflake Medallion Table
-     ------------------------------------------------------------------------ */
-  function updateMedallionCopy() {
-    const dict = window.PORTFOLIO_I18N[currentLang];
-    if (!dict || !medallionDetailTitle || !medallionDetailDesc) return;
-    const dxc = dict.projects.dxc;
-    if (currentLayer === 'bronze') {
-      medallionDetailTitle.textContent = dxc.bronzeTitle;
-      medallionDetailDesc.textContent = dxc.bronzeDesc;
-    } else if (currentLayer === 'silver') {
-      medallionDetailTitle.textContent = dxc.silverTitle;
-      medallionDetailDesc.textContent = dxc.silverDesc;
-    } else {
-      medallionDetailTitle.textContent = dxc.goldTitle;
-      medallionDetailDesc.textContent = dxc.goldDesc;
-    }
-  }
-
-  function selectMedallionLayer(layer) {
-    currentLayer = layer;
-    medRows.forEach(function (row) {
-      const isSelected = row.getAttribute('data-layer') === layer;
-      row.classList.toggle('is-selected', isSelected);
-    });
-    medButtons.forEach(function (btn) {
-      const isSelected = btn.getAttribute('data-layer') === layer;
-      btn.setAttribute('aria-pressed', String(isSelected));
-    });
-    updateMedallionCopy();
-  }
-
-  medRows.forEach(function (row) {
-    row.addEventListener('click', function () {
-      selectMedallionLayer(row.getAttribute('data-layer'));
-    });
-  });
-
-  /* ------------------------------------------------------------------------
-     2. Bilingual ES / EN Switcher
-     ------------------------------------------------------------------------ */
   function syncMobileMenuLabel() {
     if (!mobileMenuBtn) return;
     const dict = window.PORTFOLIO_I18N[currentLang];
@@ -107,10 +59,8 @@
   function syncUrlLanguage(lang) {
     try {
       const url = new URL(window.location.href);
-      if (url.searchParams.has('lang')) {
-        url.searchParams.set('lang', lang);
-        window.history.replaceState(null, '', url.toString());
-      }
+      url.searchParams.set('lang', lang);
+      window.history.replaceState(null, '', url.toString());
     } catch (e) {}
   }
 
@@ -168,7 +118,7 @@
       }
     }
 
-    updateMedallionCopy();
+    window.updateProjects(dict.projects, lang);
     syncMobileMenuLabel();
   }
 
@@ -179,7 +129,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. Sticky Header & Mobile Drawer
+     Sticky Header & Mobile Drawer
      ------------------------------------------------------------------------ */
   function onScroll() {
     if (!header) return;
@@ -240,7 +190,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. Copy-to-Clipboard with Fallback & Accessible Feedback
+     Copy-to-Clipboard with Fallback & Accessible Feedback
      ------------------------------------------------------------------------ */
   function copyTextWithFallback(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -324,5 +274,4 @@
 
   // Initial sync
   applyLanguage(currentLang, false);
-  selectMedallionLayer('bronze');
 })();

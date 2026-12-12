@@ -6,11 +6,16 @@ Portfolio personal bilingüe (ES / EN), con fondo azul petróleo, acento ámbar 
 
 - `index.html` — Estructura semántica y accesible (WCAG AA)
 - `css/styles.css` — Sistema visual y diseño responsive
-- `js/app.js` — Selector de idioma ES / EN, tabla interactiva Medallion y utilidades de UI
+- `js/app.js` — Selector de idioma ES / EN, navegación y utilidades de copia
+- `js/projects.js` — Muestra de lectura, pipeline de ventas y gráfico de Noruega
 - `js/i18n.js` — Traducciones ES / EN
-- `assets/` — Icono, retrato (`assets/portrait.jpg`) y captura de DyslexiAssist (`assets/dyslexiassist-preview.png`)
+- `assets/` — Icono, retrato (`assets/portrait-web.jpg`) y captura de DyslexiAssist (`assets/dyslexiassist-preview.png`)
 
-La captura de DyslexiAssist se muestra completa, conserva sus colores originales y se puede abrir a tamaño original. Los datos de acceso a la demo están en un desplegable bajo el proyecto.
+La captura de DyslexiAssist se muestra completa, conserva sus colores originales y se puede abrir a tamaño original. Los datos de acceso están junto al botón de la demo. La muestra interactiva utiliza una frase segmentada de antemano en cada idioma y se ejecuta en el navegador.
+
+El ejemplo de Snowflake transforma cinco registros ficticios en tres pedidos válidos y un informe de ventas por canal. No necesita conexión a Snowflake ni a Power BI.
+
+El gráfico de Noruega permite seleccionar el año con el ratón, el tacto o las flechas del teclado y ocultar series desde la leyenda. Los porcentajes son aproximaciones calculadas a partir de las coordenadas del gráfico original del portfolio. El enlace al TFG permite consultar el estudio.
 
 ## Desarrollo local
 

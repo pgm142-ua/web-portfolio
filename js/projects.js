@@ -26,41 +26,59 @@
     return node;
   }
 
+  let selectedTerm = 0;
   const renderReader = segments('.reader .segments', adapted => {
     const sample = document.getElementById('reading-sample');
-    const text = copy.dyslexi.sample;
-    sample.classList.toggle('adapted', Boolean(adapted));
-    sample.textContent = text.replaceAll('-', '');
-    if (adapted) {
-      // Keep the entire sentence intact for assistive technology.
-      const sentence = element('span', sample.textContent);
-      sentence.className = 'sr-only';
-      sample.replaceChildren(sentence);
-      text.split(' ').forEach((word, index) => {
-        const token = document.createElement('span');
-        token.setAttribute('aria-hidden', 'true');
-        word.split('-').forEach(part => token.append(element('span', part)));
-        if (index) sample.append(' ');
-        sample.append(token);
-      });
+    const { terms, sample: sentence } = copy.dyslexi;
+    const words = Object.keys(terms);
+    const buttons = [];
+    function explain(index) {
+      selectedTerm = index;
+      buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+      document.getElementById('word').textContent = words[index];
+      document.getElementById('definition').textContent = terms[words[index]];
     }
+
+    sample.classList.toggle('adapted', Boolean(adapted));
+    sample.replaceChildren();
+    sentence.split(' ').forEach((part, index) => {
+      const term = part.replaceAll('-', '').replace(/[.,]$/, '');
+      const position = words.indexOf(term);
+      const token = document.createElement(position === -1 ? 'span' : 'button');
+      if (position !== -1) {
+        token.type = 'button';
+        token.setAttribute('aria-label', term);
+        token.addEventListener('click', () => explain(position));
+        buttons[position] = token;
+      }
+      if (adapted) {
+        part.split('-').forEach(syllable => token.append(element('span', syllable)));
+      } else {
+        token.textContent = part.replaceAll('-', '');
+      }
+      if (index) sample.append(' ');
+      sample.append(token);
+    });
+    explain(selectedTerm);
     sample.parentElement.hidden = false;
   });
 
   // One fictional dataset drives all four views.
+  const duplicate = document.getElementById('duplicate');
   const orders = [
     { id: 101, channel: 0, amount: 120 },
-    { id: 102, channel: 1, amount: 120 },
     { id: 102, channel: 1, amount: 120 },
     { id: 103, channel: 0, amount: null },
     { id: 104, channel: 0, amount: 60 }
   ];
-  const valid = orders.filter((order, index) =>
-    order.amount !== null && orders.findIndex(row => row.id === order.id) === index
-  );
 
   const renderPipeline = segments('.pipeline .segments', stage => {
     const data = copy.dxc;
+    const raw = orders.slice();
+    if (duplicate.checked) raw.splice(2, 0, { ...orders[1] });
+    const valid = raw.filter((order, index) =>
+      order.amount !== null && raw.findIndex(row => row.id === order.id) === index
+    );
     const currency = new Intl.NumberFormat(locale, {
       style: 'currency', currency: 'EUR', maximumFractionDigits: 0
     });
@@ -71,7 +89,17 @@
     const total = sales.reduce((sum, row) => sum + row[2], 0);
     const [title, description] = data.stages[stage];
     document.getElementById('stage-title').textContent = title;
-    document.getElementById('stage-desc').textContent = description;
+    document.getElementById('stage-desc').textContent = stage < 2 && !duplicate.checked
+      ? data.unique : description;
+    const sum = raw.reduce((acc, order) => acc + (order.amount ?? 0), 0);
+    document.getElementById('amount-label').textContent = stage ? data.clean : data.raw;
+    document.getElementById('amount').textContent = currency.format(stage ? total : sum);
+    const difference = sum - total;
+    const deduction = difference > 0
+      ? '−' + currency.format(difference) + ' ' + data.deduction
+      : data.noDuplicate;
+    document.getElementById('deduction').textContent = stage ? deduction : '';
+    duplicate.closest('.sales-check').classList.toggle('has-duplicate', !stage && duplicate.checked);
     const panel = document.getElementById('stage-data');
     panel.replaceChildren();
     if (stage === 3) {
@@ -95,7 +123,7 @@
       header.append(th);
     });
     const body = table.createTBody();
-    const rows = stage === 2 ? sales : (stage === 0 ? orders : valid).map(order =>
+    const rows = stage === 2 ? sales : (stage === 0 ? raw : valid).map(order =>
       ['#' + order.id, data.channels[order.channel], order.amount]
     );
     rows.forEach(([first, second, amount], index) => {
@@ -103,10 +131,12 @@
       row.insertCell().textContent = first;
       row.insertCell().textContent = second;
       row.insertCell().textContent = amount === null ? 'NULL' : currency.format(amount);
-      if (stage === 0 && !valid.includes(orders[index])) row.className = 'flagged';
+      if (stage === 0 && !valid.includes(raw[index])) row.className = 'flagged';
     });
     panel.append(table);
   });
+
+  duplicate.addEventListener('change', renderPipeline);
 
   const chart = document.querySelector('.macro-svg');
   const year = document.getElementById('year');

@@ -29,8 +29,8 @@ window.PORTFOLIO_I18N = {
       contact: 'Contacto'
     },
     hero: {
-      title: 'Ingeniería de datos y software con visión de negocio.',
-      subtitle: 'Soy Pablo García Medina, doble graduado en Ingeniería Informática y ADE. Desarrollo software y soluciones de datos e IA en Alicante.',
+      title: 'Hola, soy',
+      subtitle: 'Ingeniero informático y graduado en ADE. He creado un lector para personas con dislexia y un pipeline de datos en Snowflake.',
       cta: 'Ver proyectos',
       cvCta: 'Descargar CV (PDF)',
       portraitNote: 'Alicante · Ingeniería Informática y ADE'
@@ -45,13 +45,21 @@ window.PORTFOLIO_I18N = {
         pipeline: 'Fuentes, transformaciones y calidad'
       },
       dyslexi: {
+        tip: 'Elige una palabra subrayada para ver qué significa.',
+        fullSize: 'Ampliar captura',
+        terms: {
+          Noruega: 'País del norte de Europa. Es el protagonista de mi TFG de ADE.',
+          ingresos: 'Dinero que recibe una persona, una empresa o un país.',
+          petróleo: 'Recurso natural del que se obtienen combustibles como la gasolina.',
+          generaciones: 'Grupos de personas que nacen en una misma época.'
+        },
         original: 'Original',
         adapted: 'Por sílabas',
         mode: 'Modo de lectura',
-        sample: 'Ca-da per-so-na tie-ne su pro-pio rit-mo de lec-tu-ra.',
-        title: 'DyslexiAssist',
-        meta: 'TFG de Ingeniería Informática · 10/10',
-        desc: 'Desarrollé un lector para personas con dislexia que separa las sílabas por colores, lee en voz alta y explica palabras con IA.',
+        sample: 'No-rue-ga a-ho-rra par-te de sus in-gre-sos del pe-tró-le-o pa-ra las fu-tu-ras ge-ne-ra-cio-nes.',
+        title: 'Leer sin perder el hilo',
+        meta: 'DyslexiAssist · TFG de Informática · 10/10',
+        desc: '¿Qué pasa cuando una sola palabra te frena? Creé DyslexiAssist para que una persona con dislexia pueda escucharla, verla por sílabas o pedir una explicación sin salir del texto.',
         problem: 'Los textos digitales estándar dificultan la decodificación y el ritmo de lectura en personas con dislexia por la densidad visual y la falta de ayudas integradas.',
         contribution: 'Diseñé y desarrollé la aplicación de extremo a extremo como TFG: lector adaptable, segmentación silábica por colores, lectura en voz alta y explicaciones por palabra.',
         decisions: 'Conecté el backend en Python con APIs de IA para explicar palabras en contexto. Cada lector puede ajustar las ayudas visuales.',
@@ -63,13 +71,19 @@ window.PORTFOLIO_I18N = {
         copy: 'Copiar',
         copied: 'Copiado',
         imageAlt: 'Lector de DyslexiAssist con sílabas por colores y opciones para explicar y escuchar una palabra.',
-        caption: 'Lector de DyslexiAssist',
-        fullImage: 'Ver captura completa'
+        caption: 'Ejemplo de lectura adaptada',
+        fullImage: 'Ver captura de la aplicación'
       },
       dxc: {
-        title: 'Pipeline de datos en Snowflake',
-        meta: 'DXC Technology · 2026',
-        desc: 'Construí un pipeline en Snowflake que convierte pedidos y eventos dispersos en indicadores de negocio trazables para Power BI.',
+        duplicate: 'Duplicar el pedido 102',
+        deduction: 'en duplicados',
+        noDuplicate: 'Sin duplicados',
+        raw: 'Suma sin validar',
+        clean: 'Ventas verificadas',
+        unique: 'El pedido 102 aparece una sola vez. El 103 sigue sin importe y queda fuera de las ventas verificadas.',
+        title: '¿Hemos vendido 420 € o 300 €?',
+        meta: 'Snowflake · DXC Technology · 2026',
+        desc: 'Un pedido duplicado puede cambiar lo que decide un equipo. En DXC construí un pipeline que valida los datos antes de que lleguen a Power BI. Prueba qué ocurre con este ejemplo ficticio.',
         problem: 'Los datos operacionales llegaban fragmentados y sin estandarizar, dificultando la trazabilidad y obligando a limpiezas manuales antes del reporting.',
         contribution: 'Implementé el flujo completo en Snowflake (Bronze, Silver y Gold) y el modelo de indicadores que alimenta los paneles ejecutivos en Power BI.',
         decisions: 'Ingesta sin pérdida de ficheros operacionales (eventos y pedidos) con metadatos de carga; deduplicación, tipado estricto, cruces y controles de nulidad, claves y rangos en Silver; agregación de KPIs en Gold.',
@@ -88,9 +102,9 @@ window.PORTFOLIO_I18N = {
       norway: {
         short: 'Noruega',
         year: 'Año',
-        title: 'Resiliencia macroeconómica de Noruega',
-        meta: 'TFG Administración y Dirección de Empresas · 10/10 Matrícula de Honor · 2026',
-        desc: 'Analicé diez años de datos fiscales para entender cómo el fondo soberano de Noruega amortigua los cambios en los ingresos del petróleo.',
+        title: '¿Y si dejamos fuera el petróleo?',
+        meta: 'Noruega · TFG de ADE · 10/10 con Matrícula de Honor',
+        desc: 'Noruega cerró 2024 con superávit. Quise saber cuánto dependía del petróleo. Comparé diez años de cuentas públicas y estudié el papel de su fondo soberano.',
         problem: 'Determinar si la fortaleza fiscal de Noruega depende solo de los ingresos petroleros o descansa en un marco institucional sostenible a largo plazo.',
         contribution: 'Recopilé y analicé series comparadas (2015–2024) de saldo fiscal, productividad, comercio exterior y reglas fiscales frente a economías de referencia como Alemania.',
         decisions: 'Contraste entre saldo público general y saldo estructural no petrolero usando datos oficiales (Banco Mundial y Ministerio de Finanzas) para aislar el efecto energético.',
@@ -142,7 +156,7 @@ window.PORTFOLIO_I18N = {
     },
     about: {
       heading: 'Sobre mí',
-      bio1: 'Estudié Ingeniería Informática y ADE en la Universidad de Alicante. Me gusta entender qué decisión hay detrás de un dato y construir las herramientas para tomarla.',
+      bio1: 'Estudié Informática y ADE en la Universidad de Alicante. Para enseñar cómo funciona el lector que programé en un TFG, elegí un texto sobre el país que investigué en el otro, Noruega.',
       bio2: 'Desde 2021 también arbitro partidos de fútbol federado. En el campo he aprendido a decidir bajo presión, explicar mis decisiones y resolver desacuerdos.',
       factLangLabel: 'Idiomas',
       factLangValue: 'Español nativo · Inglés (Cambridge C1 Advanced) · Alemán A1',
@@ -158,7 +172,7 @@ window.PORTFOLIO_I18N = {
     },
     contact: {
       heading: 'Hablemos.',
-      sub: 'Busco trabajo en desarrollo de software, ingeniería de datos o IA aplicada. Puedes escribirme aquí.',
+      sub: 'Busco un equipo donde trabajar en desarrollo de software, ingeniería de datos o IA aplicada. Si tienes un proyecto en mente, me encantará conocerlo.',
       copy: 'Copiar correo',
       copied: 'Correo copiado',
       cvLink: 'CV (PDF)'
@@ -198,8 +212,8 @@ window.PORTFOLIO_I18N = {
       contact: 'Contact'
     },
     hero: {
-      title: 'Data and software engineering with a business mindset.',
-      subtitle: 'I’m Pablo García Medina, a Computer Engineering and Business graduate based in Alicante. I build software, data pipelines and AI applications.',
+      title: 'Hi, I’m',
+      subtitle: 'I’m a software engineer and business graduate. I built a reading tool for people with dyslexia and a data pipeline in Snowflake.',
       cta: 'View projects',
       cvCta: 'Download CV (PDF)',
       portraitNote: 'Alicante · Computer Engineering & Business'
@@ -214,13 +228,21 @@ window.PORTFOLIO_I18N = {
         pipeline: 'Sources, transformations & quality'
       },
       dyslexi: {
+        tip: 'Select an underlined word to see its meaning.',
+        fullSize: 'Enlarge screenshot',
+        terms: {
+          Norway: 'A northern European country and the subject of my business thesis.',
+          income: 'Money that a person, business or country receives.',
+          oil: 'A natural resource used to make fuels such as petrol.',
+          generations: 'Groups of people born around the same time.'
+        },
         original: 'Original',
         adapted: 'Syllables',
         mode: 'Reading mode',
-        sample: 'Each per-son reads at a dif-fer-ent pace.',
-        title: 'DyslexiAssist',
-        meta: 'Computer Engineering thesis · 10/10',
-        desc: 'I built a reader for people with dyslexia that colours syllables, reads aloud and explains words with AI.',
+        sample: 'Nor-way saves part of its oil in-come for fu-ture gen-er-a-tions.',
+        title: 'Reading without losing your place',
+        meta: 'DyslexiAssist · Computer Engineering thesis · 10/10',
+        desc: 'What happens when a single word stops you mid-sentence? I built DyslexiAssist so readers with dyslexia can hear it, break it into syllables or ask for an explanation without leaving the page.',
         problem: 'Standard digital texts hinder decoding and reading rhythm for people with dyslexia due to visual density and the lack of built-in reading aids.',
         contribution: 'Designed and built the application end-to-end as my thesis: adaptive reader, colour-coded syllable segmentation, text-to-speech and per-word explanations.',
         decisions: 'I connected the Python backend to AI APIs for word explanations in context. Readers can adjust the visual aids.',
@@ -232,13 +254,19 @@ window.PORTFOLIO_I18N = {
         copy: 'Copy',
         copied: 'Copied',
         imageAlt: 'DyslexiAssist reader with colour-coded syllables and options to explain and listen to a word.',
-        caption: 'DyslexiAssist reader',
-        fullImage: 'View full screenshot'
+        caption: 'Example of adapted reading',
+        fullImage: 'View app screenshot'
       },
       dxc: {
-        title: 'Data pipeline in Snowflake',
-        meta: 'DXC Technology · 2026',
-        desc: 'I built a Snowflake pipeline that turns scattered orders and events into traceable business metrics for Power BI.',
+        duplicate: 'Duplicate order 102',
+        deduction: 'in duplicates',
+        noDuplicate: 'No duplicates',
+        raw: 'Unverified sum',
+        clean: 'Verified sales',
+        unique: 'Order 102 appears once. Order 103 still has no amount and is excluded from verified sales.',
+        title: 'Did we sell €420 or €300?',
+        meta: 'Snowflake · DXC Technology · 2026',
+        desc: 'A duplicate order can change a team’s decisions. At DXC I built a pipeline to validate data before it reached Power BI. Try it with these fictional orders.',
         problem: 'Operational data arrived fragmented and unstandardised, breaking lineage and requiring repetitive manual cleaning before reporting.',
         contribution: 'Implemented the full Snowflake Medallion flow (Bronze, Silver and Gold) and the KPI data model feeding executive Power BI dashboards.',
         decisions: 'Lossless ingestion of operational files (events and orders) with load metadata; deduplication, strict typing, joins and null, key and range quality checks in Silver; business KPI aggregations in Gold.',
@@ -257,9 +285,9 @@ window.PORTFOLIO_I18N = {
       norway: {
         short: 'Norway',
         year: 'Year',
-        title: 'Macroeconomic resilience of Norway',
-        meta: 'Business Administration Thesis · 10/10 Honors · 2026',
-        desc: 'I analysed ten years of fiscal data to understand how Norway’s sovereign wealth fund cushions fluctuations in oil revenue.',
+        title: 'What if we leave oil out?',
+        meta: 'Norway · Business thesis · 10/10 with Honours',
+        desc: 'Norway ended 2024 with a surplus. I wanted to know how much depended on oil. I compared ten years of public accounts and studied the role of Norway’s sovereign wealth fund.',
         problem: 'Assess whether Norway’s fiscal strength relies solely on oil and gas revenues or rests on an institutional framework resilient to energy cycles.',
         contribution: 'Compiled and analysed comparative macroeconomic series (2015–2024) covering fiscal balance, productivity, foreign trade and fiscal rules against benchmark economies like Germany.',
         decisions: 'Contrasted general fiscal balance against non-oil structural balance using official World Bank and Norwegian Ministry of Finance data to isolate energy revenues.',
@@ -311,7 +339,7 @@ window.PORTFOLIO_I18N = {
     },
     about: {
       heading: 'About me',
-      bio1: 'I studied Computer Engineering and Business Administration at the University of Alicante. I like understanding the decisions behind the data and building tools to support them.',
+      bio1: 'I studied Computer Engineering and Business at the University of Alicante. The reader I built for one thesis uses an example about Norway, the country I studied for the other.',
       bio2: 'I’ve also refereed competitive football since 2021. On the pitch I’ve learned to make decisions under pressure, explain them and resolve disagreements.',
       factLangLabel: 'Languages',
       factLangValue: 'Spanish (Native) · English (Cambridge C1 Advanced) · German (A1)',
@@ -327,7 +355,7 @@ window.PORTFOLIO_I18N = {
     },
     contact: {
       heading: "Let's talk.",
-      sub: 'I am looking for a role in software development, data engineering or applied AI. You can reach me here.',
+      sub: 'I’m looking for a team working on software, data engineering or applied AI. If you have a project in mind, I’d love to hear about it.',
       copy: 'Copy email',
       copied: 'Email copied',
       cvLink: 'CV (PDF)'

@@ -87,13 +87,12 @@
     <!-- Introduction -->
     <section class="hero" id="top">
       <div class="container">
-        <h1 class="hero-title" data-i18n="hero.title">Ingeniería de datos y software con visión de negocio.</h1>
-
         <div class="hero-band">
           <div class="hero-copy">
-            <p class="hero-subtitle" data-i18n="hero.subtitle">Soy Pablo García Medina, doble graduado en Ingeniería Informática y ADE. Desarrollo software y soluciones de datos e IA en Alicante.</p>
+            <h1 class="hero-title"><span data-i18n="hero.title">Hola, soy</span> <em>Pablo.</em></h1>
+            <p class="hero-subtitle" data-i18n="hero.subtitle">Ingeniero informático y graduado en ADE. He creado un lector para personas con dislexia y un pipeline de datos en Snowflake.</p>
             <div class="hero-action">
-              <a href="#proyectos" class="btn-primary" data-i18n="hero.cta">Ver proyectos</a>
+              <a href="#proyectos" class="btn-primary"><span data-i18n="hero.cta">Ver proyectos</span><span aria-hidden="true">↓</span></a>
               <a
                 href="assets/CV_Pablo_Garcia_Medina.pdf"
                 download="CV_Pablo_Garcia_Medina.pdf"
@@ -104,6 +103,23 @@
           </div>
 
           <figure class="hero-portrait" aria-label="Retrato de Pablo García Medina" data-i18n-aria="aria.portrait">
+            <svg class="portrait-art" viewBox="0 0 540 560" aria-hidden="true">
+              <defs>
+                <filter id="paper-cut" color-interpolation-filters="sRGB">
+                  <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -2 -2 -2 0 5.57"/>
+                  <feComposite in2="SourceGraphic" operator="in"/>
+                </filter>
+                <pattern id="halftone" width="9" height="9" patternUnits="userSpaceOnUse">
+                  <circle cx="2" cy="2" r="1.25" fill="#75cec2"/>
+                </pattern>
+              </defs>
+              <circle cx="270" cy="292" r="234" fill="#efb44b"/>
+              <circle cx="270" cy="292" r="251" fill="none" stroke="#efb44b" stroke-opacity=".48"/>
+              <path d="M32 272h118v174H32zM379 44h109v95H379z" fill="url(#halftone)"/>
+              <g fill="none" stroke="#f8dfa2" stroke-width="4" stroke-linecap="round">
+                <path d="M83 106 54 84M99 81 86 48M66 128 37 121"/>
+              </g>
+            </svg>
             <img
               src="assets/portrait-web.jpg"
               alt="Pablo García Medina"
@@ -140,9 +156,9 @@
         <!-- DyslexiAssist -->
         <article class="ledger-case" aria-labelledby="proj-dyslexiassist">
           <div class="ledger-copy">
-            <h3 id="proj-dyslexiassist" class="project-title" data-i18n="projects.dyslexi.title">DyslexiAssist</h3>
-            <p class="project-meta" data-i18n="projects.dyslexi.meta">TFG de Ingeniería Informática · 10/10</p>
-            <p class="project-desc" data-i18n="projects.dyslexi.desc">Desarrollé un lector para personas con dislexia que separa las sílabas por colores, lee en voz alta y explica palabras con IA.</p>
+            <h3 id="proj-dyslexiassist" class="project-title" data-i18n="projects.dyslexi.title">Leer sin perder el hilo</h3>
+            <p class="project-meta" data-i18n="projects.dyslexi.meta">DyslexiAssist · TFG de Informática · 10/10</p>
+            <p class="project-desc" data-i18n="projects.dyslexi.desc">¿Qué pasa cuando una sola palabra te frena? Creé DyslexiAssist para que una persona con dislexia pueda escucharla, verla por sílabas o pedir una explicación sin salir del texto.</p>
             <p class="project-stack" data-i18n="projects.dyslexi.stack">Python · APIs de IA · Adaptación de textos</p>
             <div class="demo-actions">
               <a
@@ -197,36 +213,44 @@
                 <button type="button" aria-pressed="true" data-i18n="projects.dyslexi.adapted">Por sílabas</button>
               </div>
               <p id="reading-sample"></p>
+              <p class="reading-tip" data-i18n="projects.dyslexi.tip">Elige una palabra subrayada para ver qué significa.</p>
+              <div class="word-help" aria-live="polite">
+                <strong id="word"></strong>
+                <span id="definition"></span>
+              </div>
             </div>
-            <div class="project-showcase-frame">
-              <img
-                src="assets/dyslexiassist-preview.png"
-                alt="Lector de DyslexiAssist con sílabas por colores y opciones para explicar y escuchar una palabra."
-                data-i18n-alt="projects.dyslexi.imageAlt"
-                class="project-showcase-img"
-                width="1789"
-                height="801"
-                loading="lazy"
-                decoding="async"
-              >
-            </div>
-            <figcaption>
-              <span data-i18n="projects.dyslexi.caption">Lector de DyslexiAssist</span>
-              <a href="assets/dyslexiassist-preview.png" target="_blank" rel="noopener noreferrer" class="showcase-full-link">
-                <span data-i18n="projects.dyslexi.fullImage">Ver captura completa</span>
-                <span aria-hidden="true">↗</span>
-                <span class="sr-only" data-i18n="aria.newTab"> (abre en una nueva pestaña)</span>
-              </a>
-            </figcaption>
+            <details class="capture">
+              <summary data-i18n="projects.dyslexi.fullImage">Ver captura de la aplicación</summary>
+              <div class="project-showcase-frame">
+                <img
+                  src="assets/dyslexiassist-preview.png"
+                  alt="Lector de DyslexiAssist con sílabas por colores y opciones para explicar y escuchar una palabra."
+                  data-i18n-alt="projects.dyslexi.imageAlt"
+                  class="project-showcase-img"
+                  width="1789"
+                  height="801"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+              <div class="capture-caption">
+                <span data-i18n="projects.dyslexi.caption">Ejemplo de lectura adaptada</span>
+                <a href="assets/dyslexiassist-preview.png" target="_blank" rel="noopener noreferrer" class="showcase-full-link">
+                  <span data-i18n="projects.dyslexi.fullSize">Ampliar captura</span>
+                  <span aria-hidden="true">↗</span>
+                  <span class="sr-only" data-i18n="aria.newTab"> (abre en una nueva pestaña)</span>
+                </a>
+              </div>
+            </details>
           </figure>
         </article>
 
         <!-- Snowflake pipeline -->
         <article class="ledger-case" aria-labelledby="proj-dxc">
           <div class="ledger-copy">
-            <h3 id="proj-dxc" class="project-title" data-i18n="projects.dxc.title">Pipeline de datos en Snowflake</h3>
-            <p class="project-meta" data-i18n="projects.dxc.meta">DXC Technology · 2026</p>
-            <p class="project-desc" data-i18n="projects.dxc.desc">Construí un pipeline en Snowflake que convierte pedidos y eventos dispersos en indicadores de negocio trazables para Power BI.</p>
+            <h3 id="proj-dxc" class="project-title" data-i18n="projects.dxc.title">¿Hemos vendido 420 € o 300 €?</h3>
+            <p class="project-meta" data-i18n="projects.dxc.meta">Snowflake · DXC Technology · 2026</p>
+            <p class="project-desc" data-i18n="projects.dxc.desc">Un pedido duplicado puede cambiar lo que decide un equipo. En DXC construí un pipeline que valida los datos antes de que lleguen a Power BI. Prueba qué ocurre con este ejemplo ficticio.</p>
             <p class="project-stack">Snowflake · SQL · Power BI · Medallion Architecture</p>
             <details class="case-more">
               <summary data-i18n="projects.labels.more">Detalles del proyecto</summary>
@@ -248,6 +272,16 @@
           </div>
 
           <div class="ledger-artifact pipeline">
+            <div class="sales-check">
+              <div aria-live="polite" aria-atomic="true">
+                <span id="amount-label"></span>
+                <strong id="amount"></strong>
+                <span id="deduction"></span>
+              </div>
+              <label><input id="duplicate" type="checkbox" checked>
+                <span data-i18n="projects.dxc.duplicate">Duplicar el pedido 102</span>
+              </label>
+            </div>
             <div class="segments" role="group" aria-label="Etapa del pipeline" data-i18n-aria="aria.pipelineDiagram" hidden>
               <button type="button" aria-pressed="true">Bronze</button>
               <button type="button" aria-pressed="false">Silver</button>
@@ -266,9 +300,9 @@
         <!-- Norway economic analysis -->
         <article class="ledger-case" aria-labelledby="proj-norway">
           <div class="ledger-copy">
-            <h3 id="proj-norway" class="project-title" data-i18n="projects.norway.title">Resiliencia macroeconómica de Noruega</h3>
-            <p class="project-meta" data-i18n="projects.norway.meta">TFG Administración y Dirección de Empresas · 10/10 Matrícula de Honor · 2026</p>
-            <p class="project-desc" data-i18n="projects.norway.desc">Analicé diez años de datos fiscales para entender cómo el fondo soberano de Noruega amortigua los cambios en los ingresos del petróleo.</p>
+            <h3 id="proj-norway" class="project-title" data-i18n="projects.norway.title">¿Y si dejamos fuera el petróleo?</h3>
+            <p class="project-meta" data-i18n="projects.norway.meta">Noruega · TFG de ADE · 10/10 con Matrícula de Honor</p>
+            <p class="project-desc" data-i18n="projects.norway.desc">Noruega cerró 2024 con superávit. Quise saber cuánto dependía del petróleo. Comparé diez años de cuentas públicas y estudié el papel de su fondo soberano.</p>
             <p class="project-stack" data-i18n="projects.norway.stack">Macroeconomía · Análisis de datos · Política económica · Estrategia</p>
             <div class="project-links">
               <a
@@ -495,7 +529,7 @@
       <div class="container about-grid">
         <div class="about-lead">
           <h2 class="section-title" data-i18n="about.heading">Sobre mí</h2>
-          <p class="about-bio" data-i18n="about.bio1">Estudié Ingeniería Informática y ADE en la Universidad de Alicante. Me gusta entender qué decisión hay detrás de un dato y construir las herramientas para tomarla.</p>
+          <p class="about-bio" data-i18n="about.bio1">Estudié Informática y ADE en la Universidad de Alicante. Para enseñar cómo funciona el lector que programé en un TFG, elegí un texto sobre el país que investigué en el otro, Noruega.</p>
           <p class="about-bio" data-i18n="about.bio2">Desde 2021 también arbitro partidos de fútbol federado. En el campo he aprendido a decidir bajo presión, explicar mis decisiones y resolver desacuerdos.</p>
 
           <dl class="about-facts">
@@ -531,7 +565,7 @@
     <section class="contact-section" id="contacto">
       <div class="container">
         <h2 class="contact-heading" data-i18n="contact.heading">Hablemos.</h2>
-        <p class="contact-sub" data-i18n="contact.sub">Busco trabajo en desarrollo de software, ingeniería de datos o IA aplicada. Puedes escribirme aquí.</p>
+        <p class="contact-sub" data-i18n="contact.sub">Busco un equipo donde trabajar en desarrollo de software, ingeniería de datos o IA aplicada. Si tienes un proyecto en mente, me encantará conocerlo.</p>
 
         <div class="contact-bar">
           <div class="contact-email-wrap">

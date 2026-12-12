@@ -11,9 +11,9 @@ Portfolio personal bilingüe (ES / EN), con fondo azul petróleo, acento ámbar 
 - `js/i18n.js` — Traducciones ES / EN
 - `assets/` — Icono, retrato (`assets/portrait-web.jpg`) y captura de DyslexiAssist (`assets/dyslexiassist-preview.png`)
 
-La captura de DyslexiAssist se muestra completa, conserva sus colores originales y se puede abrir a tamaño original. Los datos de acceso están junto al botón de la demo. La muestra interactiva utiliza una frase segmentada de antemano en cada idioma y se ejecuta en el navegador.
+La captura de DyslexiAssist se muestra completa, conserva sus colores originales y se puede abrir a tamaño original. Los datos de acceso están junto al botón de la demo. La muestra interactiva utiliza una frase sobre Noruega segmentada de antemano en cada idioma, con definiciones locales para las palabras subrayadas.
 
-El ejemplo de Snowflake transforma cinco registros ficticios en tres pedidos válidos y un informe de ventas por canal. No necesita conexión a Snowflake ni a Power BI.
+El ejemplo de Snowflake permite duplicar un pedido ficticio y comparar la suma inicial (420 € con el duplicado) con el total validado (300 €). No necesita conexión a Snowflake ni a Power BI.
 
 El gráfico de Noruega permite seleccionar el año con el ratón, el tacto o las flechas del teclado y ocultar series desde la leyenda. Los porcentajes son aproximaciones calculadas a partir de las coordenadas del gráfico original del portfolio. El enlace al TFG permite consultar el estudio.
 

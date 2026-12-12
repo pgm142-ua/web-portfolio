@@ -26,6 +26,13 @@
     return node;
   }
 
+  const readerPanel = document.getElementById('dyslexi-panel-reader');
+  const capturePanel = document.getElementById('dyslexi-panel-capture');
+  const renderShowcaseTab = segments('.showcase-tabs', tab => {
+    readerPanel.hidden = tab !== 0;
+    capturePanel.hidden = tab !== 1;
+  });
+
   let selectedTerm = 0;
   const renderReader = segments('.reader .segments', adapted => {
     const sample = document.getElementById('reading-sample');
@@ -65,6 +72,7 @@
 
   // One fictional dataset drives all four views.
   const duplicate = document.getElementById('duplicate');
+  const salesCheck = duplicate.closest('.sales-check');
   const orders = [
     { id: 101, channel: 0, amount: 120 },
     { id: 102, channel: 1, amount: 120 },
@@ -72,12 +80,36 @@
     { id: 104, channel: 0, amount: 60 }
   ];
 
+  // The example uses load_seq to preserve the input order of the Bronze rows.
+  const stageSql = [
+    `COPY INTO bronze.raw_orders
+  (order_id, channel, amount)
+FROM @ops_stage;`,
+    `CREATE VIEW silver.orders AS
+SELECT order_id, channel, amount
+FROM bronze.raw_orders
+WHERE amount IS NOT NULL
+QUALIFY ROW_NUMBER() OVER (
+  PARTITION BY order_id
+  ORDER BY load_seq
+) = 1;`,
+    `CREATE VIEW gold.sales_by_channel AS
+SELECT channel, COUNT(*) AS orders,
+       SUM(amount) AS sales
+FROM silver.orders
+GROUP BY channel;`,
+    `SELECT channel, sales
+FROM gold.sales_by_channel
+ORDER BY sales DESC;`
+  ];
+
   const renderPipeline = segments('.pipeline .segments', stage => {
     const data = copy.dxc;
     const raw = orders.slice();
     if (duplicate.checked) raw.splice(2, 0, { ...orders[1] });
-    const valid = raw.filter((order, index) =>
-      order.amount !== null && raw.findIndex(row => row.id === order.id) === index
+    const priced = raw.filter(order => order.amount !== null);
+    const valid = priced.filter((order, index) =>
+      priced.findIndex(row => row.id === order.id) === index
     );
     const currency = new Intl.NumberFormat(locale, {
       style: 'currency', currency: 'EUR', maximumFractionDigits: 0
@@ -91,6 +123,7 @@
     document.getElementById('stage-title').textContent = title;
     document.getElementById('stage-desc').textContent = stage < 2 && !duplicate.checked
       ? data.unique : description;
+    document.getElementById('stage-sql').textContent = stageSql[stage];
     const sum = raw.reduce((acc, order) => acc + (order.amount ?? 0), 0);
     document.getElementById('amount-label').textContent = stage ? data.clean : data.raw;
     document.getElementById('amount').textContent = currency.format(stage ? total : sum);
@@ -99,7 +132,8 @@
       ? '−' + currency.format(difference) + ' ' + data.deduction
       : data.noDuplicate;
     document.getElementById('deduction').textContent = stage ? deduction : '';
-    duplicate.closest('.sales-check').classList.toggle('has-duplicate', !stage && duplicate.checked);
+    salesCheck.hidden = false;
+    salesCheck.classList.toggle('has-duplicate', !stage && duplicate.checked);
     const panel = document.getElementById('stage-data');
     panel.replaceChildren();
     if (stage === 3) {
@@ -206,6 +240,7 @@
   window.updateProjects = function (projects, lang) {
     copy = projects;
     locale = lang === 'es' ? 'es-ES' : 'en-GB';
+    renderShowcaseTab();
     renderReader();
     renderPipeline();
     renderChart();

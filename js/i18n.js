@@ -29,8 +29,8 @@ window.PORTFOLIO_I18N = {
       contact: 'Contacto'
     },
     hero: {
-      title: 'Hola, soy',
-      subtitle: 'Ingeniero informático y graduado en ADE. He creado un lector para personas con dislexia y un pipeline de datos en Snowflake.',
+      title: 'Ingeniería de datos y software con visión de negocio.',
+      subtitle: 'Soy Pablo García Medina, ingeniero informático y graduado en ADE. Desarrollo aplicaciones con inteligencia artificial y construyo pipelines de datos en Snowflake.',
       cta: 'Ver proyectos',
       cvCta: 'Descargar CV (PDF)',
       portraitNote: 'Alicante · Ingeniería Informática y ADE'
@@ -45,6 +45,9 @@ window.PORTFOLIO_I18N = {
         pipeline: 'Fuentes, transformaciones y calidad'
       },
       dyslexi: {
+        viewMode: 'Vista de DyslexiAssist',
+        tabReader: 'Probar lector',
+        tabCapture: 'Captura real',
         tip: 'Elige una palabra subrayada para ver qué significa.',
         fullSize: 'Ampliar captura',
         terms: {
@@ -57,9 +60,10 @@ window.PORTFOLIO_I18N = {
         adapted: 'Por sílabas',
         mode: 'Modo de lectura',
         sample: 'No-rue-ga a-ho-rra par-te de sus in-gre-sos del pe-tró-le-o pa-ra las fu-tu-ras ge-ne-ra-cio-nes.',
-        title: 'Leer sin perder el hilo',
-        meta: 'DyslexiAssist · TFG de Informática · 10/10',
-        desc: '¿Qué pasa cuando una sola palabra te frena? Creé DyslexiAssist para que una persona con dislexia pueda escucharla, verla por sílabas o pedir una explicación sin salir del texto.',
+        title: 'DyslexiAssist',
+        hook: 'Leer sin perder el hilo: ¿qué pasa cuando una sola palabra te frena?',
+        meta: 'TFG de Ingeniería Informática · 10/10',
+        desc: 'Aplicación web accesible para que una persona con dislexia pueda escuchar una palabra, verla por sílabas con colores o pedir una explicación contextual con IA sin salir del texto.',
         problem: 'Los textos digitales estándar dificultan la decodificación y el ritmo de lectura en personas con dislexia por la densidad visual y la falta de ayudas integradas.',
         contribution: 'Diseñé y desarrollé la aplicación de extremo a extremo como TFG: lector adaptable, segmentación silábica por colores, lectura en voz alta y explicaciones por palabra.',
         decisions: 'Conecté el backend en Python con APIs de IA para explicar palabras en contexto. Cada lector puede ajustar las ayudas visuales.',
@@ -71,8 +75,7 @@ window.PORTFOLIO_I18N = {
         copy: 'Copiar',
         copied: 'Copiado',
         imageAlt: 'Lector de DyslexiAssist con sílabas por colores y opciones para explicar y escuchar una palabra.',
-        caption: 'Ejemplo de lectura adaptada',
-        fullImage: 'Ver captura de la aplicación'
+        caption: 'Interfaz real de DyslexiAssist en producción'
       },
       dxc: {
         duplicate: 'Duplicar el pedido 102',
@@ -81,20 +84,21 @@ window.PORTFOLIO_I18N = {
         raw: 'Suma sin validar',
         clean: 'Ventas verificadas',
         unique: 'El pedido 102 aparece una sola vez. El 103 sigue sin importe y queda fuera de las ventas verificadas.',
-        title: '¿Hemos vendido 420 € o 300 €?',
-        meta: 'Snowflake · DXC Technology · 2026',
-        desc: 'Un pedido duplicado puede cambiar lo que decide un equipo. En DXC construí un pipeline que valida los datos antes de que lleguen a Power BI. Prueba qué ocurre con este ejemplo ficticio.',
+        title: 'Pipeline de datos en Snowflake',
+        hook: '¿Hemos vendido 420 € o 300 €?',
+        meta: 'DXC Technology · 2026',
+        desc: 'Un pedido duplicado puede distorsionar un informe ejecutivo. En DXC construí un flujo Medallion en Snowflake que valida los datos antes de llegar a Power BI. Pruébalo con este ejemplo.',
         problem: 'Los datos operacionales llegaban fragmentados y sin estandarizar, dificultando la trazabilidad y obligando a limpiezas manuales antes del reporting.',
         contribution: 'Implementé el flujo completo en Snowflake (Bronze, Silver y Gold) y el modelo de indicadores que alimenta los paneles ejecutivos en Power BI.',
         decisions: 'Ingesta sin pérdida de ficheros operacionales (eventos y pedidos) con metadatos de carga; deduplicación, tipado estricto, cruces y controles de nulidad, claves y rangos en Silver; agregación de KPIs en Gold.',
-        example: 'Ejemplo con pedidos ficticios.',
+        example: 'Ejemplo ilustrativo con pedidos ficticios.',
         columns: ['Pedido', 'Canal', 'Importe'],
         metrics: ['Canal', 'Pedidos', 'Ventas'],
         channels: ['Web', 'Tienda'],
         total: 'Ventas totales',
         stages: [
           ['Pedidos originales', 'Se conservan los cinco registros, incluso el pedido repetido y el que llegó sin importe.'],
-          ['Pedidos validados', 'Se elimina el duplicado y se aparta el pedido sin importe para revisarlo.'],
+          ['Pedidos validados', 'Se conserva el primer registro con importe de cada pedido. El 103 queda pendiente de revisión.'],
           ['Ventas por canal', 'Se agrupan los tres pedidos válidos por canal y se suman sus importes.'],
           ['Informe de ventas', 'La web aporta el 60 % de las ventas y la tienda física, el 40 %.']
         ]
@@ -102,9 +106,10 @@ window.PORTFOLIO_I18N = {
       norway: {
         short: 'Noruega',
         year: 'Año',
-        title: '¿Y si dejamos fuera el petróleo?',
-        meta: 'Noruega · TFG de ADE · 10/10 con Matrícula de Honor',
-        desc: 'Noruega cerró 2024 con superávit. Quise saber cuánto dependía del petróleo. Comparé diez años de cuentas públicas y estudié el papel de su fondo soberano.',
+        title: 'Análisis fiscal de Noruega',
+        hook: '¿Y si dejamos fuera el petróleo?',
+        meta: 'TFG de ADE · 10/10 con Matrícula de Honor',
+        desc: 'Noruega cerró 2024 con superávit. Quise medir cuánto dependía realmente del petróleo comparando diez años de cuentas públicas y el papel de su fondo soberano.',
         problem: 'Determinar si la fortaleza fiscal de Noruega depende solo de los ingresos petroleros o descansa en un marco institucional sostenible a largo plazo.',
         contribution: 'Recopilé y analicé series comparadas (2015–2024) de saldo fiscal, productividad, comercio exterior y reglas fiscales frente a economías de referencia como Alemania.',
         decisions: 'Contraste entre saldo público general y saldo estructural no petrolero usando datos oficiales (Banco Mundial y Ministerio de Finanzas) para aislar el efecto energético.',
@@ -212,8 +217,8 @@ window.PORTFOLIO_I18N = {
       contact: 'Contact'
     },
     hero: {
-      title: 'Hi, I’m',
-      subtitle: 'I’m a software engineer and business graduate. I built a reading tool for people with dyslexia and a data pipeline in Snowflake.',
+      title: 'Data & software engineering with a business mindset.',
+      subtitle: 'I’m Pablo García Medina, a computer engineer and business graduate. I develop AI applications and build data pipelines in Snowflake.',
       cta: 'View projects',
       cvCta: 'Download CV (PDF)',
       portraitNote: 'Alicante · Computer Engineering & Business'
@@ -228,6 +233,9 @@ window.PORTFOLIO_I18N = {
         pipeline: 'Sources, transformations & quality'
       },
       dyslexi: {
+        viewMode: 'DyslexiAssist view',
+        tabReader: 'Try reader',
+        tabCapture: 'App screenshot',
         tip: 'Select an underlined word to see its meaning.',
         fullSize: 'Enlarge screenshot',
         terms: {
@@ -240,9 +248,10 @@ window.PORTFOLIO_I18N = {
         adapted: 'Syllables',
         mode: 'Reading mode',
         sample: 'Nor-way saves part of its oil in-come for fu-ture gen-er-a-tions.',
-        title: 'Reading without losing your place',
-        meta: 'DyslexiAssist · Computer Engineering thesis · 10/10',
-        desc: 'What happens when a single word stops you mid-sentence? I built DyslexiAssist so readers with dyslexia can hear it, break it into syllables or ask for an explanation without leaving the page.',
+        title: 'DyslexiAssist',
+        hook: 'Reading without losing your place: what happens when a single word stops you?',
+        meta: 'Computer Engineering thesis · 10/10',
+        desc: 'Accessible web app that lets readers with dyslexia hear any word, break it into colour-coded syllables, or get an AI explanation in context without leaving the text.',
         problem: 'Standard digital texts hinder decoding and reading rhythm for people with dyslexia due to visual density and the lack of built-in reading aids.',
         contribution: 'Designed and built the application end-to-end as my thesis: adaptive reader, colour-coded syllable segmentation, text-to-speech and per-word explanations.',
         decisions: 'I connected the Python backend to AI APIs for word explanations in context. Readers can adjust the visual aids.',
@@ -254,8 +263,7 @@ window.PORTFOLIO_I18N = {
         copy: 'Copy',
         copied: 'Copied',
         imageAlt: 'DyslexiAssist reader with colour-coded syllables and options to explain and listen to a word.',
-        caption: 'Example of adapted reading',
-        fullImage: 'View app screenshot'
+        caption: 'Live DyslexiAssist interface in production'
       },
       dxc: {
         duplicate: 'Duplicate order 102',
@@ -264,9 +272,10 @@ window.PORTFOLIO_I18N = {
         raw: 'Unverified sum',
         clean: 'Verified sales',
         unique: 'Order 102 appears once. Order 103 still has no amount and is excluded from verified sales.',
-        title: 'Did we sell €420 or €300?',
-        meta: 'Snowflake · DXC Technology · 2026',
-        desc: 'A duplicate order can change a team’s decisions. At DXC I built a pipeline to validate data before it reached Power BI. Try it with these fictional orders.',
+        title: 'Snowflake Data Pipeline',
+        hook: 'Did we sell €420 or €300?',
+        meta: 'DXC Technology · 2026',
+        desc: 'A single duplicate order can skew an executive dashboard. At DXC I built a Medallion pipeline in Snowflake to validate operational data before it reaches Power BI. Try it below.',
         problem: 'Operational data arrived fragmented and unstandardised, breaking lineage and requiring repetitive manual cleaning before reporting.',
         contribution: 'Implemented the full Snowflake Medallion flow (Bronze, Silver and Gold) and the KPI data model feeding executive Power BI dashboards.',
         decisions: 'Lossless ingestion of operational files (events and orders) with load metadata; deduplication, strict typing, joins and null, key and range quality checks in Silver; business KPI aggregations in Gold.',
@@ -277,7 +286,7 @@ window.PORTFOLIO_I18N = {
         total: 'Total sales',
         stages: [
           ['Raw orders', 'All five records are kept, including a duplicate and an order with a missing amount.'],
-          ['Validated orders', 'The duplicate is removed and the order without an amount is set aside for review.'],
+          ['Validated orders', 'The first record with an amount is kept for each order. Order 103 is set aside for review.'],
           ['Sales by channel', 'The three valid orders are grouped by channel and their amounts added up.'],
           ['Sales report', 'Online orders account for 60% of sales and the physical store for 40%.']
         ]
@@ -285,9 +294,10 @@ window.PORTFOLIO_I18N = {
       norway: {
         short: 'Norway',
         year: 'Year',
-        title: 'What if we leave oil out?',
-        meta: 'Norway · Business thesis · 10/10 with Honours',
-        desc: 'Norway ended 2024 with a surplus. I wanted to know how much depended on oil. I compared ten years of public accounts and studied the role of Norway’s sovereign wealth fund.',
+        title: 'Norway Fiscal Analysis',
+        hook: 'What if we leave oil out?',
+        meta: 'Business thesis · 10/10 with Honours',
+        desc: 'Norway ended 2024 with a surplus. I measured how much truly depended on oil by comparing ten years of public accounts and the role of its sovereign wealth fund.',
         problem: 'Assess whether Norway’s fiscal strength relies solely on oil and gas revenues or rests on an institutional framework resilient to energy cycles.',
         contribution: 'Compiled and analysed comparative macroeconomic series (2015–2024) covering fiscal balance, productivity, foreign trade and fiscal rules against benchmark economies like Germany.',
         decisions: 'Contrasted general fiscal balance against non-oil structural balance using official World Bank and Norwegian Ministry of Finance data to isolate energy revenues.',

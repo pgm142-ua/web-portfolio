@@ -108,6 +108,10 @@
                 data-i18n="hero.cvCta"
               >Descargar CV (PDF)</a>
             </div>
+            <p class="hero-now">
+              <span class="hero-now-dot" aria-hidden="true"></span>
+              <span><span data-i18n="projects.veilrag.current">Estoy trabajando en</span> <a href="#proj-veilrag">VeilRAG</a> · <span data-i18n="projects.veilrag.tagline">escáner de datos personales sin conexión en Rust</span></span>
+            </p>
           </div>
 
           <figure class="hero-portrait" aria-label="Retrato de Pablo García Medina" data-i18n-aria="aria.portrait">
@@ -141,6 +145,7 @@
             <a href="#proj-dyslexiassist">DyslexiAssist</a>
             <a href="#proj-dxc">Snowflake</a>
             <a href="#proj-norway" data-i18n="projects.norway.short">Noruega</a>
+            <a href="#proj-veilrag">VeilRAG</a>
           </nav>
         </div>
 
@@ -414,6 +419,91 @@
               <p class="chart-finding-text" data-i18n="projects.norway.findingText">En 2024, Noruega registró un superávit del 14,1 % del PIB. Sin contar el petróleo y tras ajustar por el ciclo económico, el saldo estructural fue del −10,3 %.</p>
             </div>
             <p class="artifact-note" data-i18n="projects.norway.chartFoot">Fuente: Banco Mundial (2026) y Ministerio de Finanzas de Noruega (2025).</p>
+          </div>
+        </article>
+
+        <!-- VeilRAG -->
+        <article class="ledger-case" aria-labelledby="title-veilrag">
+          <div class="ledger-copy" id="proj-veilrag">
+            <p class="project-meta"><span data-i18n="projects.veilrag.meta">Proyecto de código abierto</span> <span class="project-status" data-i18n="projects.veilrag.status">En desarrollo · v0.1</span></p>
+            <h3 id="title-veilrag" class="project-title">VeilRAG</h3>
+            <p class="project-hook" data-i18n="projects.veilrag.hook">¿Qué datos personales acaban dentro de tu IA?</p>
+            <p class="project-desc" data-i18n="projects.veilrag.desc">Estoy desarrollando una herramienta en Rust para revisar documentos sin conexión antes de enviarlos a una IA. La v1.0 permitirá detectar y sustituir datos personales y claves de API, y verificar qué archivos recibió cada sistema.</p>
+            <p class="project-stack" data-i18n="projects.veilrag.stack">Rust · Privacidad · RGPD · RAG · Seguridad</p>
+            <div class="project-links">
+              <a href="https://github.com/veilRAG/veilrag" target="_blank" rel="noopener noreferrer" class="project-ext-link">
+                <span data-i18n="projects.veilrag.repo">Ver repositorio en GitHub</span>
+                <span aria-hidden="true">↗</span>
+                <span class="sr-only" data-i18n="aria.newTab"> (abre en una nueva pestaña)</span>
+              </a>
+            </div>
+            <details class="case-more">
+              <summary data-i18n="projects.labels.more">Detalles del proyecto</summary>
+              <dl class="case-details">
+                <div class="case-detail-item">
+                  <dt data-i18n="projects.labels.problem">Problema</dt>
+                  <dd data-i18n="projects.veilrag.problem">Los documentos que alimentan un sistema RAG suelen contener datos personales y secretos que nadie ha revisado. Una vez indexados, pueden aparecer en las respuestas del modelo y es difícil demostrar qué información recibió cada IA.</dd>
+                </div>
+                <div class="case-detail-item">
+                  <dt data-i18n="projects.veilrag.goals">Qué hará la v1.0</dt>
+                  <dd>
+                    <ul>
+                      <li data-i18n="projects.veilrag.detect">Detectar DNI/NIE, CIF, IBAN, NUSS, tarjetas, teléfonos y correos con validación real, además de indicios de datos de salud o afiliación sindical (art. 9 RGPD) y claves de API, tokens y contraseñas.</li>
+                      <li data-i18n="projects.veilrag.sanitize">Sanear los documentos sustituyendo cada dato por un marcador como [DNI_1].</li>
+                      <li data-i18n="projects.veilrag.verify">Verificar con un manifiesto SHA-256, opcionalmente firmado, que lo que llegó a la IA es exactamente lo que se revisó.</li>
+                      <li data-i18n="projects.veilrag.formats">Leer PDF, Word, Excel y ZIP de forma segura, avisando de los archivos que no ha podido analizar.</li>
+                      <li data-i18n="projects.veilrag.reports">Informar desde un panel web local e informes imprimibles.</li>
+                      <li data-i18n="projects.veilrag.release">Distribuirse como un único binario para Linux, Windows y macOS, con SBOM y builds verificables.</li>
+                    </ul>
+                  </dd>
+                </div>
+                <div class="case-detail-item">
+                  <dt data-i18n="projects.labels.decisions">Decisiones técnicas</dt>
+                  <dd data-i18n="projects.veilrag.decisions">Núcleo en Rust sin código unsafe, extractores aislados en un proceso aparte con límites de memoria y tiempo, protección contra ZIP bombs, fuzzing, benchmarks públicos de precisión y rendimiento y una política estricta de dependencias.</dd>
+                </div>
+                <div class="case-detail-item">
+                  <dt data-i18n="projects.veilrag.futureTitle">Más allá de la v1</dt>
+                  <dd data-i18n="projects.veilrag.future">Conectores opcionales con Google Drive, SharePoint, Notion y S3 para comprobar qué documentos están indexados de verdad en cada RAG, y un proxy para LLMs y servidores MCP que registre en tiempo real qué datos consulta cada agente.</dd>
+                </div>
+              </dl>
+            </details>
+          </div>
+
+          <div class="vr-artifact">
+            <div class="segments" role="group" hidden aria-label="Vista de VeilRAG" data-i18n-aria="projects.veilrag.view">
+              <button type="button" aria-pressed="true" aria-controls="vr-demo" data-i18n="projects.veilrag.demo">Cómo funciona</button>
+              <button type="button" aria-pressed="false" aria-controls="vr-roadmap" data-i18n="projects.veilrag.roadmap">Hoja de ruta</button>
+            </div>
+            <figure id="vr-demo" class="ledger-artifact terminal" aria-label="Ejemplo de uso de VeilRAG en la terminal" data-i18n-aria="projects.veilrag.example">
+              <div class="terminal-bar" aria-hidden="true"><i></i><i></i><i></i><span>veilrag</span></div>
+<pre><span class="t-cmd">$ veilrag scan ./documentos --target-ai soporte-rag --output manifest.json</span>
+<span data-i18n="projects.veilrag.results">  Archivos analizados      124   .pdf .docx .xlsx .zip .csv
+  Datos personales         426
+  Financieros               38
+  Categorías art. 9          3
+  Secretos técnicos          7</span>
+
+<span class="t-cmd">$ veilrag sanitize ./documentos --output-dir ./saneados</span>
+  <span class="t-mute" data-i18n="projects.veilrag.before">antes  </span> DNI <span class="t-pii">12345678Z</span> · IBAN <span class="t-pii">ES91 2100 0418 4502 0005 1332</span>
+  <span class="t-mute" data-i18n="projects.veilrag.after">después</span> DNI <span class="t-ok">[DNI_1]</span>   · IBAN <span class="t-ok">[IBAN_1]</span>
+
+<span class="t-cmd">$ veilrag verify manifest.json --source ./saneados</span>
+  <span class="t-good" data-i18n="projects.veilrag.verified">✓ 124/124 archivos coinciden (SHA-256)</span></pre>
+              <p class="artifact-note" data-i18n="projects.veilrag.note">Ejemplo ilustrativo de la v1.0 con datos ficticios.</p>
+            </figure>
+
+            <div id="vr-roadmap" class="ledger-artifact roadmap" hidden>
+              <p class="roadmap-title" data-i18n="projects.veilrag.roadmapTitle">Hoja de ruta hacia la v1.0</p>
+              <ol>
+                <li class="is-now"><b>v0.1</b><span><span data-i18n="projects.veilrag.engine">Motor de detección de DNI, IBAN y tarjetas en texto</span> <span class="roadmap-now" data-i18n="projects.veilrag.now">Ahora</span></span></li>
+                <li><b>v0.2</b><span data-i18n="projects.veilrag.secrets">Secretos, saneado y manifiestos verificables</span></li>
+                <li><b>v0.3</b><span data-i18n="projects.veilrag.docs">PDF, Word, Excel y ZIP</span></li>
+                <li><b>v0.4</b><span data-i18n="projects.veilrag.isolation">Aislamiento, fuzzing y benchmarks</span></li>
+                <li><b>v0.5</b><span data-i18n="projects.veilrag.panel">Panel local e informes imprimibles</span></li>
+                <li class="is-goal"><b>v1.0</b><span data-i18n="projects.veilrag.stable">Versión estable, firmada y multiplataforma</span></li>
+              </ol>
+              <p class="roadmap-after" data-i18n="projects.veilrag.next">Después de la v1.0 se prevén conectores en la nube y seguimiento en tiempo real de agentes y MCP.</p>
+            </div>
           </div>
         </article>
       </div>

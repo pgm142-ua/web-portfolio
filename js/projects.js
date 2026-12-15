@@ -33,6 +33,11 @@
     capturePanel.hidden = tab !== 1;
   });
 
+  const renderVeilrag = segments('.vr-artifact .segments', tab => {
+    document.getElementById('vr-demo').hidden = tab !== 0;
+    document.getElementById('vr-roadmap').hidden = tab !== 1;
+  });
+
   let selectedTerm = 0;
   const renderReader = segments('.reader .segments', adapted => {
     const sample = document.getElementById('reading-sample');
@@ -241,6 +246,7 @@ ORDER BY sales DESC;`
     copy = projects;
     locale = lang === 'es' ? 'es-ES' : 'en-GB';
     renderShowcaseTab();
+    renderVeilrag();
     renderReader();
     renderPipeline();
     renderChart();

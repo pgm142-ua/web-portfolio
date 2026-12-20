@@ -33,6 +33,11 @@
     capturePanel.hidden = tab !== 1;
   });
 
+  // Keep the summary in sync with the full terminal output in the project dialog.
+  const scanSummary = document.querySelector('#vr-demo pre').cloneNode(true);
+  scanSummary.querySelector('.scan-breakdown').replaceWith('…\n');
+  document.querySelector('.cover-veilrag').prepend(scanSummary);
+
   const renderVeilrag = segments('.vr-artifact .segments', tab => {
     document.getElementById('vr-demo').hidden = tab !== 0;
     document.getElementById('vr-roadmap').hidden = tab !== 1;
@@ -75,109 +80,14 @@
     sample.parentElement.hidden = false;
   });
 
-  // One fictional dataset drives all four views.
-  const duplicate = document.getElementById('duplicate');
-  const salesCheck = duplicate.closest('.sales-check');
-  const orders = [
-    { id: 101, channel: 0, amount: 120 },
-    { id: 102, channel: 1, amount: 120 },
-    { id: 103, channel: 0, amount: null },
-    { id: 104, channel: 0, amount: 60 }
-  ];
-
-  // The example uses load_seq to preserve the input order of the Bronze rows.
-  const stageSql = [
-    `COPY INTO bronze.raw_orders
-  (order_id, channel, amount)
-FROM @ops_stage;`,
-    `CREATE VIEW silver.orders AS
-SELECT order_id, channel, amount
-FROM bronze.raw_orders
-WHERE amount IS NOT NULL
-QUALIFY ROW_NUMBER() OVER (
-  PARTITION BY order_id
-  ORDER BY load_seq
-) = 1;`,
-    `CREATE VIEW gold.sales_by_channel AS
-SELECT channel, COUNT(*) AS orders,
-       SUM(amount) AS sales
-FROM silver.orders
-GROUP BY channel;`,
-    `SELECT channel, sales
-FROM gold.sales_by_channel
-ORDER BY sales DESC;`
-  ];
-
-  const renderPipeline = segments('.pipeline .segments', stage => {
-    const data = copy.dxc;
-    const raw = orders.slice();
-    if (duplicate.checked) raw.splice(2, 0, { ...orders[1] });
-    const priced = raw.filter(order => order.amount !== null);
-    const valid = priced.filter((order, index) =>
-      priced.findIndex(row => row.id === order.id) === index
-    );
-    const currency = new Intl.NumberFormat(locale, {
-      style: 'currency', currency: 'EUR', maximumFractionDigits: 0
-    });
-    const sales = data.channels.map((name, index) => {
-      const rows = valid.filter(order => order.channel === index);
-      return [name, rows.length, rows.reduce((sum, order) => sum + order.amount, 0)];
-    });
-    const total = sales.reduce((sum, row) => sum + row[2], 0);
-    const [title, description] = data.stages[stage];
-    document.getElementById('stage-title').textContent = title;
-    document.getElementById('stage-desc').textContent = stage < 2 && !duplicate.checked
-      ? data.unique : description;
-    document.getElementById('stage-sql').textContent = stageSql[stage];
-    const sum = raw.reduce((acc, order) => acc + (order.amount ?? 0), 0);
-    document.getElementById('amount-label').textContent = stage ? data.clean : data.raw;
-    document.getElementById('amount').textContent = currency.format(stage ? total : sum);
-    const difference = sum - total;
-    const deduction = difference > 0
-      ? '−' + currency.format(difference) + ' ' + data.deduction
-      : data.noDuplicate;
-    document.getElementById('deduction').textContent = stage ? deduction : '';
-    salesCheck.hidden = false;
-    salesCheck.classList.toggle('has-duplicate', !stage && duplicate.checked);
-    const panel = document.getElementById('stage-data');
-    panel.replaceChildren();
-    if (stage === 3) {
-      panel.append(element('strong', data.total + ' · ' + currency.format(total)));
-      sales.forEach(([name, , amount]) => {
-        const bar = document.createElement('div');
-        bar.className = 'sales-bar';
-        bar.style.setProperty('--share', amount / total * 100 + '%');
-        bar.append(element('span', name), element('strong', currency.format(amount)));
-        panel.append(bar);
-      });
-      return;
-    }
-
-    const table = document.createElement('table');
-    table.setAttribute('aria-labelledby', 'stage-title');
-    const header = table.createTHead().insertRow();
-    (stage === 2 ? data.metrics : data.columns).forEach(label => {
-      const th = element('th', label);
-      th.scope = 'col';
-      header.append(th);
-    });
-    const body = table.createTBody();
-    const rows = stage === 2 ? sales : (stage === 0 ? raw : valid).map(order =>
-      ['#' + order.id, data.channels[order.channel], order.amount]
-    );
-    rows.forEach(([first, second, amount], index) => {
-      const row = body.insertRow();
-      row.insertCell().textContent = first;
-      row.insertCell().textContent = second;
-      row.insertCell().textContent = amount === null ? 'NULL' : currency.format(amount);
-      if (stage === 0 && !valid.includes(raw[index])) row.className = 'flagged';
-    });
-    panel.append(table);
-  });
-
-  duplicate.addEventListener('change', renderPipeline);
-
-  const chart = document.querySelector('.macro-svg');
+  const chart = document.querySelector('.chart-box .macro-svg');
+  const chartPreview = chart.cloneNode(true);
+  chartPreview.querySelector('.macro-line-secondary').remove();
+  chartPreview.removeAttribute('data-i18n-aria');
+  chartPreview.removeAttribute('aria-label');
+  chartPreview.setAttribute('viewBox', '-14 -6 485 214');
+  chartPreview.setAttribute('aria-hidden', 'true');
+  document.querySelector('.cover-norway .balance-key').before(chartPreview);
   const year = document.getElementById('year');
   const legend = Array.from(document.querySelectorAll('.legend-item'));
   const series = ['primary', 'deficit', 'secondary'].map((name, index) => {
@@ -248,7 +158,7 @@ ORDER BY sales DESC;`
     renderShowcaseTab();
     renderVeilrag();
     renderReader();
-    renderPipeline();
     renderChart();
+    window.updateCarousel?.(projects.carousel);
   };
 })();

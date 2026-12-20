@@ -139,23 +139,180 @@
     <!-- Projects -->
     <section class="projects-section" id="proyectos">
       <div class="container">
-        <div class="section-header">
-          <h2 class="section-title" data-i18n="projects.heading">Proyectos</h2>
-          <nav class="project-index" aria-label="Proyectos" data-i18n-aria="projects.heading">
-            <a href="#proj-dyslexiassist">DyslexiAssist</a>
-            <a href="#proj-dxc">Snowflake</a>
-            <a href="#proj-norway" data-i18n="projects.norway.short">Noruega</a>
-            <a href="#proj-veilrag">VeilRAG</a>
-          </nav>
-        </div>
+        <div
+          class="projects-carousel"
+          id="projects-carousel"
+          data-projects-carousel
+          role="region"
+          aria-roledescription="carrusel"
+          aria-label="Carrusel de proyectos"
+          data-i18n-aria="aria.projectsCarousel"
+        >
+          <div class="section-header">
+            <h2 class="section-title" data-i18n="projects.heading">Proyectos</h2>
+            <div class="carousel-controls">
+              <div class="carousel-meta">
+                <p class="carousel-count" aria-hidden="true">
+                  <strong data-carousel-current>01</strong> / <span data-carousel-total>04</span>
+                </p>
+                <button
+                  type="button"
+                  class="carousel-autoplay-btn"
+                  data-carousel-autoplay
+                  aria-label="Pausar cambio automático"
+                  title="Pausar cambio automático"
+                >
+                  <svg class="icon-pause" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <rect x="6" y="5" width="4" height="14" rx="1.2"></rect>
+                    <rect x="14" y="5" width="4" height="14" rx="1.2"></rect>
+                  </svg>
+                  <svg class="icon-play" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M7 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8a.8.8 0 0 0-1.2.7Z"></path>
+                  </svg>
+                </button>
+              </div>
+              <div class="carousel-arrows">
+                <button
+                  type="button"
+                  class="carousel-arrow"
+                  data-carousel-prev
+                  aria-label="Proyecto anterior"
+                  data-i18n-aria="aria.prevProject"
+                >
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 12H4m7-7-7 7 7 7"/>
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  class="carousel-arrow"
+                  data-carousel-next
+                  aria-label="Proyecto siguiente"
+                  data-i18n-aria="aria.nextProject"
+                >
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 12h16m-7-7 7 7-7 7"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-viewport" data-carousel-viewport>
+            <div class="carousel-track" data-carousel-track>
+
+        <!-- VeilRAG -->
+        <article class="ledger-case carousel-slide" data-project="veilrag" aria-labelledby="title-veilrag">
+          <figure class="project-cover cover-veilrag">
+            <figcaption data-i18n="projects.veilrag.summary">Salida de prueba en local (v0.1)</figcaption>
+          </figure>
+          <div class="ledger-copy" id="proj-veilrag">
+            <p class="project-meta"><span data-i18n="projects.veilrag.meta">Código abierto</span> <span class="project-status" data-i18n="projects.veilrag.status">En desarrollo · v0.1</span></p>
+            <h3 id="title-veilrag" class="project-title">VeilRAG</h3>
+            <p class="project-hook" data-i18n="projects.veilrag.hook">¿Qué datos personales acaban dentro de tu IA?</p>
+            <p class="project-desc" data-i18n="projects.veilrag.desc">Desarrollo una herramienta en Rust que detecta datos personales en archivos de texto, CSV y JSON antes de enviarlos a una IA. Todo el análisis se ejecuta en local.</p>
+            <p class="project-result">
+              <strong data-i18n="projects.veilrag.resultValue">18 archivos sintéticos analizados</strong><span class="project-result-sep" aria-hidden="true">·</span><span class="project-result-context" data-i18n="projects.veilrag.resultContext">prueba local sin datos reales</span>
+            </p>
+            <p class="project-stack" data-i18n="projects.veilrag.stack">Rust · Privacidad · RGPD · RAG · Seguridad</p>
+            <div class="project-links">
+              <a href="https://github.com/veilRAG/veilrag" target="_blank" rel="noopener noreferrer" class="project-ext-link">
+                <span data-i18n="projects.veilrag.repo">GitHub</span>
+                <span aria-hidden="true">↗</span>
+                <span class="sr-only" data-i18n="aria.newTab"> (abre en una nueva pestaña)</span>
+              </a>
+            </div>
+            <details class="case-more">
+              <summary data-i18n="projects.labels.more">Detalles del proyecto</summary>
+              <dl class="case-details">
+                <div class="case-detail-item">
+                  <dt data-i18n="projects.labels.problem">Problema</dt>
+                  <dd data-i18n="projects.veilrag.problem">Los documentos que alimentan un sistema RAG suelen contener datos personales y secretos que nadie ha revisado. Una vez indexados, pueden aparecer en las respuestas del modelo y es difícil demostrar qué información recibió cada IA.</dd>
+                </div>
+                <div class="case-detail-item">
+                  <dt data-i18n="projects.veilrag.goals">Qué hará la v1.0</dt>
+                  <dd>
+                    <ul>
+                      <li data-i18n="projects.veilrag.detect">Detectar DNI/NIE, CIF, IBAN, NUSS, tarjetas, teléfonos y correos con validación real, además de indicios de datos de salud o afiliación sindical (art. 9 RGPD) y claves de API, tokens y contraseñas.</li>
+                      <li data-i18n="projects.veilrag.sanitize">Sanear los documentos sustituyendo cada dato por un marcador como [DNI_1].</li>
+                      <li data-i18n="projects.veilrag.verify">Verificar con un manifiesto SHA-256, opcionalmente firmado, que lo que llegó a la IA es exactamente lo que se revisó.</li>
+                      <li data-i18n="projects.veilrag.formats">Leer PDF, Word, Excel y ZIP de forma segura, avisando de los archivos que no ha podido analizar.</li>
+                      <li data-i18n="projects.veilrag.reports">Informar desde un panel web local e informes imprimibles.</li>
+                      <li data-i18n="projects.veilrag.release">Distribuirse como un único binario para Linux, Windows y macOS, con SBOM y builds verificables.</li>
+                    </ul>
+                  </dd>
+                </div>
+                <div class="case-detail-item">
+                  <dt data-i18n="projects.labels.decisions">Decisiones técnicas</dt>
+                  <dd data-i18n="projects.veilrag.decisions">Núcleo en Rust sin código unsafe, extractores aislados en un proceso aparte con límites de memoria y tiempo, protección contra ZIP bombs, fuzzing, benchmarks públicos de precisión y rendimiento y una política estricta de dependencias.</dd>
+                </div>
+                <div class="case-detail-item">
+                  <dt data-i18n="projects.veilrag.futureTitle">Más allá de la v1</dt>
+                  <dd data-i18n="projects.veilrag.future">Conectores opcionales con Google Drive, SharePoint, Notion y S3 para comprobar qué documentos están indexados de verdad en cada RAG, y un proxy para LLMs y servidores MCP que registre en tiempo real qué datos consulta cada agente.</dd>
+                </div>
+              </dl>
+            </details>
+          </div>
+
+          <div class="vr-artifact">
+            <div class="segments" role="group" hidden aria-label="Vista de VeilRAG" data-i18n-aria="projects.veilrag.view">
+              <button type="button" aria-pressed="true" aria-controls="vr-demo" data-i18n="projects.veilrag.demo">Cómo funciona</button>
+              <button type="button" aria-pressed="false" aria-controls="vr-roadmap" data-i18n="projects.veilrag.roadmap">Hoja de ruta</button>
+            </div>
+            <figure id="vr-demo" class="ledger-artifact terminal" aria-label="Ejemplo de uso de VeilRAG en la terminal" data-i18n-aria="projects.veilrag.example">
+<pre lang="en"><span class="t-cmd"><span aria-hidden="true">$ </span>veilrag scan evaluation-v1</span>
+Files discovered: 18
+Files analyzed: 18
+Files requiring review: 0
+<span class="scan-breakdown">Files unreadable: 0
+Files unsupported: 0
+Files truncated: 0
+DNI: 2
+Email: 2
+Spanish phone: 2
+IBAN: 2
+NIE: 2
+Payment card: 2
+CIF: 2
+NIF: 2
+NUSS: 2
+</span>Total findings: 18
+Status: <strong>COMPLETE</strong></pre>
+              <figcaption class="artifact-note" data-i18n="projects.veilrag.note">Salida de la herramienta con 18 archivos sintéticos.</figcaption>
+            </figure>
+
+            <div id="vr-roadmap" class="ledger-artifact roadmap" hidden>
+              <p class="roadmap-title" data-i18n="projects.veilrag.roadmapTitle">Hoja de ruta hacia la v1.0</p>
+              <ol>
+                <li class="is-now"><b>v0.1</b><span><span data-i18n="projects.veilrag.engine">Motor de detección de DNI, IBAN y tarjetas en texto</span> <span class="roadmap-now" data-i18n="projects.veilrag.now">Ahora</span></span></li>
+                <li><b>v0.2</b><span data-i18n="projects.veilrag.secrets">Secretos, saneado y manifiestos verificables</span></li>
+                <li><b>v0.3</b><span data-i18n="projects.veilrag.docs">PDF, Word, Excel y ZIP</span></li>
+                <li><b>v0.4</b><span data-i18n="projects.veilrag.isolation">Aislamiento, fuzzing y benchmarks</span></li>
+                <li><b>v0.5</b><span data-i18n="projects.veilrag.panel">Panel local e informes imprimibles</span></li>
+                <li class="is-goal"><b>v1.0</b><span data-i18n="projects.veilrag.stable">Versión estable, firmada y multiplataforma</span></li>
+              </ol>
+              <p class="roadmap-after" data-i18n="projects.veilrag.next">Después de la v1.0 se prevén conectores en la nube y seguimiento en tiempo real de agentes y MCP.</p>
+            </div>
+          </div>
+        </article>
 
         <!-- DyslexiAssist -->
-        <article class="ledger-case" aria-labelledby="title-dyslexiassist">
+        <article class="ledger-case carousel-slide" data-project="dyslexi" aria-labelledby="title-dyslexiassist">
+          <figure class="project-cover cover-dyslexi">
+            <div class="reader-window">
+              <img src="assets/dyslexiassist-preview.png" width="1789" height="801" draggable="false"
+                alt="Lector de DyslexiAssist con sílabas por colores y opciones para explicar y escuchar una palabra."
+                data-i18n-alt="projects.dyslexi.imageAlt">
+            </div>
+            <figcaption data-i18n="projects.dyslexi.caption">Interfaz real de DyslexiAssist en producción</figcaption>
+          </figure>
           <div class="ledger-copy" id="proj-dyslexiassist">
-            <p class="project-meta" data-i18n="projects.dyslexi.meta">TFG de Ingeniería Informática · 10/10</p>
+            <p class="project-meta" data-i18n="projects.dyslexi.meta">TFG de Ingeniería Informática</p>
             <h3 id="title-dyslexiassist" class="project-title" data-i18n="projects.dyslexi.title">DyslexiAssist</h3>
             <p class="project-hook" data-i18n="projects.dyslexi.hook">Leer sin perder el hilo: ¿qué pasa cuando una sola palabra te frena?</p>
-            <p class="project-desc" data-i18n="projects.dyslexi.desc">Aplicación web accesible para que una persona con dislexia pueda escuchar una palabra, verla por sílabas con colores o pedir una explicación contextual con IA sin salir del texto.</p>
+            <p class="project-desc" data-i18n="projects.dyslexi.desc">Creé un lector para personas con dislexia que permite escuchar una palabra, verla por sílabas o pedir una explicación sin perder el hilo del texto.</p>
+            <p class="project-result">
+              <strong data-i18n="projects.dyslexi.resultValue">10/10 en el TFG</strong><span class="project-result-sep" aria-hidden="true">·</span><span class="project-result-context" data-i18n="projects.dyslexi.resultContext">aplicación real desplegada en producción</span>
+            </p>
             <p class="project-stack" data-i18n="projects.dyslexi.stack">Python · APIs de IA · Adaptación de textos</p>
             <div class="demo-actions">
               <a
@@ -254,68 +411,27 @@
           </figure>
         </article>
 
-        <!-- Snowflake pipeline -->
-        <article class="ledger-case" aria-labelledby="title-dxc">
-          <div class="ledger-copy" id="proj-dxc">
-            <p class="project-meta" data-i18n="projects.dxc.meta">DXC Technology · 2026</p>
-            <h3 id="title-dxc" class="project-title" data-i18n="projects.dxc.title">Pipeline de datos en Snowflake</h3>
-            <p class="project-hook" data-i18n="projects.dxc.hook">¿Hemos vendido 420 € o 300 €?</p>
-            <p class="project-desc" data-i18n="projects.dxc.desc">Un pedido duplicado puede distorsionar un informe ejecutivo. En DXC construí un flujo Medallion en Snowflake que valida los datos antes de llegar a Power BI. Pruébalo con este ejemplo.</p>
-            <p class="project-stack">Snowflake · SQL · Power BI · Medallion Architecture</p>
-            <details class="case-more">
-              <summary data-i18n="projects.labels.more">Detalles del proyecto</summary>
-              <dl class="case-details">
-                <div class="case-detail-item">
-                  <dt data-i18n="projects.labels.problem">Problema</dt>
-                  <dd data-i18n="projects.dxc.problem">Los datos operacionales llegaban fragmentados y sin estandarizar, dificultando la trazabilidad y obligando a limpiezas manuales antes del reporting.</dd>
-                </div>
-                <div class="case-detail-item">
-                  <dt data-i18n="projects.labels.contribution">Mi aportación</dt>
-                  <dd data-i18n="projects.dxc.contribution">Implementé el flujo completo en Snowflake (Bronze, Silver y Gold) y el modelo de indicadores que alimenta los paneles ejecutivos en Power BI.</dd>
-                </div>
-                <div class="case-detail-item">
-                  <dt data-i18n="projects.labels.pipeline">Fuentes, transformaciones y calidad</dt>
-                  <dd data-i18n="projects.dxc.decisions">Ingesta sin pérdida de ficheros operacionales (eventos y pedidos) con metadatos de carga; deduplicación, tipado estricto, cruces y controles de nulidad, claves y rangos en Silver; agregación de KPIs en Gold.</dd>
-                </div>
-              </dl>
-            </details>
-          </div>
-
-          <div class="ledger-artifact pipeline">
-            <div class="sales-check" hidden>
-              <div aria-live="polite" aria-atomic="true">
-                <span id="amount-label"></span>
-                <strong id="amount"></strong>
-                <span id="deduction"></span>
-              </div>
-              <label><input id="duplicate" type="checkbox" checked>
-                <span data-i18n="projects.dxc.duplicate">Duplicar el pedido 102</span>
-              </label>
-            </div>
-            <div class="segments" role="group" aria-label="Etapa del pipeline" data-i18n-aria="aria.pipelineDiagram" hidden>
-              <button type="button" aria-pressed="true">Bronze</button>
-              <button type="button" aria-pressed="false">Silver</button>
-              <button type="button" aria-pressed="false">Gold</button>
-              <button type="button" aria-pressed="false">Power BI</button>
-            </div>
-            <div aria-live="polite" aria-atomic="true">
-              <h4 id="stage-title">Bronze → Silver → Gold → Power BI</h4>
-              <p id="stage-desc">Un pedido duplicado eleva la suma de 300 € a 420 €. Al validarlo, quedan 180 € de ventas web y 120 € en tienda.</p>
-              <code id="stage-sql" class="stage-sql"></code>
-              <div id="stage-data"></div>
-            </div>
-            <p class="artifact-note" data-i18n="projects.dxc.example">Ejemplo ilustrativo con pedidos ficticios.</p>
-          </div>
-        </article>
-
         <!-- Norway economic analysis -->
-        <article class="ledger-case" aria-labelledby="title-norway">
+        <article class="ledger-case carousel-slide" data-project="norway" aria-labelledby="title-norway">
+          <figure class="project-cover cover-norway">
+            <figcaption>
+              <strong data-i18n="projects.norway.balance">Saldo fiscal de Noruega</strong>
+              <span data-i18n="projects.norway.unit">% del PIB · Valores aproximados</span>
+            </figcaption>
+            <div class="balance-key">
+              <span><i class="legend-swatch legend-primary"></i><span data-i18n="projects.norway.general">General</span></span>
+              <span><i class="legend-swatch legend-deficit"></i><span data-i18n="projects.norway.nonOil">Estructural sin petróleo</span></span>
+            </div>
+          </figure>
           <div class="ledger-copy" id="proj-norway">
-            <p class="project-meta" data-i18n="projects.norway.meta">TFG de ADE · 10/10 con Matrícula de Honor</p>
+            <p class="project-meta" data-i18n="projects.norway.meta">TFG de ADE</p>
             <h3 id="title-norway" class="project-title" data-i18n="projects.norway.title">Análisis fiscal de Noruega</h3>
             <p class="project-hook" data-i18n="projects.norway.hook">¿Y si dejamos fuera el petróleo?</p>
-            <p class="project-desc" data-i18n="projects.norway.desc">Noruega cerró 2024 con superávit. Quise medir cuánto dependía realmente del petróleo comparando diez años de cuentas públicas y el papel de su fondo soberano.</p>
-            <p class="project-stack" data-i18n="projects.norway.stack">Macroeconomía · Análisis de datos · Política económica · Estrategia</p>
+            <p class="project-desc" data-i18n="projects.norway.desc">Comparé diez años de cuentas públicas para medir cuánto depende el superávit de Noruega del petróleo y qué papel juega su fondo soberano.</p>
+            <p class="project-result">
+              <strong data-i18n="projects.norway.resultValue">10/10 con Matrícula de Honor</strong><span class="project-result-sep" aria-hidden="true">·</span><span class="project-result-context" data-i18n="projects.norway.resultContext">contraste 2024 aprox.: +14,1 % general frente a −10,3 % sin petróleo</span>
+            </p>
+            <p class="project-stack" data-i18n="projects.norway.stack">Macroeconomía · Datos · Política económica</p>
             <div class="project-links">
               <a
                 href="https://hdl.handle.net/10045/168010"
@@ -323,7 +439,7 @@
                 rel="noopener noreferrer"
                 class="project-ext-link"
               >
-                <span data-i18n="projects.norway.ruaLink">Leer TFG completo en RUA</span>
+                <span data-i18n="projects.norway.ruaLink">Leer TFG</span>
                 <span aria-hidden="true">↗</span>
                 <span class="sr-only" data-i18n="aria.newTab"> (abre en una nueva pestaña)</span>
               </a>
@@ -422,90 +538,77 @@
           </div>
         </article>
 
-        <!-- VeilRAG -->
-        <article class="ledger-case" aria-labelledby="title-veilrag">
-          <div class="ledger-copy" id="proj-veilrag">
-            <p class="project-meta"><span data-i18n="projects.veilrag.meta">Proyecto de código abierto</span> <span class="project-status" data-i18n="projects.veilrag.status">En desarrollo · v0.1</span></p>
-            <h3 id="title-veilrag" class="project-title">VeilRAG</h3>
-            <p class="project-hook" data-i18n="projects.veilrag.hook">¿Qué datos personales acaban dentro de tu IA?</p>
-            <p class="project-desc" data-i18n="projects.veilrag.desc">Estoy desarrollando una herramienta en Rust para revisar documentos sin conexión antes de enviarlos a una IA. La v1.0 permitirá detectar y sustituir datos personales y claves de API, y verificar qué archivos recibió cada sistema.</p>
-            <p class="project-stack" data-i18n="projects.veilrag.stack">Rust · Privacidad · RGPD · RAG · Seguridad</p>
-            <div class="project-links">
-              <a href="https://github.com/veilRAG/veilrag" target="_blank" rel="noopener noreferrer" class="project-ext-link">
-                <span data-i18n="projects.veilrag.repo">Ver repositorio en GitHub</span>
-                <span aria-hidden="true">↗</span>
-                <span class="sr-only" data-i18n="aria.newTab"> (abre en una nueva pestaña)</span>
-              </a>
-            </div>
-            <details class="case-more">
-              <summary data-i18n="projects.labels.more">Detalles del proyecto</summary>
-              <dl class="case-details">
-                <div class="case-detail-item">
-                  <dt data-i18n="projects.labels.problem">Problema</dt>
-                  <dd data-i18n="projects.veilrag.problem">Los documentos que alimentan un sistema RAG suelen contener datos personales y secretos que nadie ha revisado. Una vez indexados, pueden aparecer en las respuestas del modelo y es difícil demostrar qué información recibió cada IA.</dd>
-                </div>
-                <div class="case-detail-item">
-                  <dt data-i18n="projects.veilrag.goals">Qué hará la v1.0</dt>
-                  <dd>
-                    <ul>
-                      <li data-i18n="projects.veilrag.detect">Detectar DNI/NIE, CIF, IBAN, NUSS, tarjetas, teléfonos y correos con validación real, además de indicios de datos de salud o afiliación sindical (art. 9 RGPD) y claves de API, tokens y contraseñas.</li>
-                      <li data-i18n="projects.veilrag.sanitize">Sanear los documentos sustituyendo cada dato por un marcador como [DNI_1].</li>
-                      <li data-i18n="projects.veilrag.verify">Verificar con un manifiesto SHA-256, opcionalmente firmado, que lo que llegó a la IA es exactamente lo que se revisó.</li>
-                      <li data-i18n="projects.veilrag.formats">Leer PDF, Word, Excel y ZIP de forma segura, avisando de los archivos que no ha podido analizar.</li>
-                      <li data-i18n="projects.veilrag.reports">Informar desde un panel web local e informes imprimibles.</li>
-                      <li data-i18n="projects.veilrag.release">Distribuirse como un único binario para Linux, Windows y macOS, con SBOM y builds verificables.</li>
-                    </ul>
-                  </dd>
-                </div>
-                <div class="case-detail-item">
-                  <dt data-i18n="projects.labels.decisions">Decisiones técnicas</dt>
-                  <dd data-i18n="projects.veilrag.decisions">Núcleo en Rust sin código unsafe, extractores aislados en un proceso aparte con límites de memoria y tiempo, protección contra ZIP bombs, fuzzing, benchmarks públicos de precisión y rendimiento y una política estricta de dependencias.</dd>
-                </div>
-                <div class="case-detail-item">
-                  <dt data-i18n="projects.veilrag.futureTitle">Más allá de la v1</dt>
-                  <dd data-i18n="projects.veilrag.future">Conectores opcionales con Google Drive, SharePoint, Notion y S3 para comprobar qué documentos están indexados de verdad en cada RAG, y un proxy para LLMs y servidores MCP que registre en tiempo real qué datos consulta cada agente.</dd>
-                </div>
-              </dl>
-            </details>
-          </div>
-
-          <div class="vr-artifact">
-            <div class="segments" role="group" hidden aria-label="Vista de VeilRAG" data-i18n-aria="projects.veilrag.view">
-              <button type="button" aria-pressed="true" aria-controls="vr-demo" data-i18n="projects.veilrag.demo">Cómo funciona</button>
-              <button type="button" aria-pressed="false" aria-controls="vr-roadmap" data-i18n="projects.veilrag.roadmap">Hoja de ruta</button>
-            </div>
-            <figure id="vr-demo" class="ledger-artifact terminal" aria-label="Ejemplo de uso de VeilRAG en la terminal" data-i18n-aria="projects.veilrag.example">
-              <div class="terminal-bar" aria-hidden="true"><i></i><i></i><i></i><span>veilrag</span></div>
-<pre><span class="t-cmd">$ veilrag scan ./documentos --target-ai soporte-rag --output manifest.json</span>
-<span data-i18n="projects.veilrag.results">  Archivos analizados      124   .pdf .docx .xlsx .zip .csv
-  Datos personales         426
-  Financieros               38
-  Categorías art. 9          3
-  Secretos técnicos          7</span>
-
-<span class="t-cmd">$ veilrag sanitize ./documentos --output-dir ./saneados</span>
-  <span class="t-mute" data-i18n="projects.veilrag.before">antes  </span> DNI <span class="t-pii">12345678Z</span> · IBAN <span class="t-pii">ES91 2100 0418 4502 0005 1332</span>
-  <span class="t-mute" data-i18n="projects.veilrag.after">después</span> DNI <span class="t-ok">[DNI_1]</span>   · IBAN <span class="t-ok">[IBAN_1]</span>
-
-<span class="t-cmd">$ veilrag verify manifest.json --source ./saneados</span>
-  <span class="t-good" data-i18n="projects.veilrag.verified">✓ 124/124 archivos coinciden (SHA-256)</span></pre>
-              <p class="artifact-note" data-i18n="projects.veilrag.note">Ejemplo ilustrativo de la v1.0 con datos ficticios.</p>
-            </figure>
-
-            <div id="vr-roadmap" class="ledger-artifact roadmap" hidden>
-              <p class="roadmap-title" data-i18n="projects.veilrag.roadmapTitle">Hoja de ruta hacia la v1.0</p>
-              <ol>
-                <li class="is-now"><b>v0.1</b><span><span data-i18n="projects.veilrag.engine">Motor de detección de DNI, IBAN y tarjetas en texto</span> <span class="roadmap-now" data-i18n="projects.veilrag.now">Ahora</span></span></li>
-                <li><b>v0.2</b><span data-i18n="projects.veilrag.secrets">Secretos, saneado y manifiestos verificables</span></li>
-                <li><b>v0.3</b><span data-i18n="projects.veilrag.docs">PDF, Word, Excel y ZIP</span></li>
-                <li><b>v0.4</b><span data-i18n="projects.veilrag.isolation">Aislamiento, fuzzing y benchmarks</span></li>
-                <li><b>v0.5</b><span data-i18n="projects.veilrag.panel">Panel local e informes imprimibles</span></li>
-                <li class="is-goal"><b>v1.0</b><span data-i18n="projects.veilrag.stable">Versión estable, firmada y multiplataforma</span></li>
-              </ol>
-              <p class="roadmap-after" data-i18n="projects.veilrag.next">Después de la v1.0 se prevén conectores en la nube y seguimiento en tiempo real de agentes y MCP.</p>
-            </div>
+        <!-- Snowflake pipeline -->
+        <article class="ledger-case carousel-slide" data-project="dxc" aria-labelledby="title-dxc">
+          <figure class="project-cover cover-dxc">
+            <figcaption>
+              <strong data-i18n="projects.dxc.flowTitle">Arquitectura Medallion</strong>
+              <span data-i18n="projects.dxc.flowSubtitle">Flujo de datos en Snowflake y Power BI</span>
+            </figcaption>
+            <ol class="medallion-flow">
+              <li class="stage-bronze">
+                <strong>Bronze</strong>
+                <span data-i18n="projects.dxc.stageBronze">Ingesta sin pérdida de eventos y pedidos con metadatos de carga y trazabilidad.</span>
+              </li>
+              <li class="stage-silver">
+                <strong>Silver</strong>
+                <span data-i18n="projects.dxc.stageSilver">Deduplicación, tipado estricto, cruces y controles de nulidad, claves y rangos.</span>
+              </li>
+              <li class="stage-gold">
+                <strong>Gold</strong>
+                <span data-i18n="projects.dxc.stageGold">Modelo de indicadores de negocio y agregación de KPIs listos para consulta.</span>
+              </li>
+              <li class="stage-bi">
+                <strong>Power BI</strong>
+                <span data-i18n="projects.dxc.stageBi">Paneles ejecutivos alimentados desde Gold, sin limpiezas manuales previas.</span>
+              </li>
+            </ol>
+          </figure>
+          <div class="ledger-copy" id="proj-dxc">
+            <p class="project-meta" data-i18n="projects.dxc.meta">DXC Technology · 2026</p>
+            <h3 id="title-dxc" class="project-title" data-i18n="projects.dxc.title">Pipeline en Snowflake</h3>
+            <p class="project-desc" data-i18n="projects.dxc.desc">Implementé un pipeline completo en Snowflake (Bronze, Silver y Gold) y el modelo de indicadores que alimenta paneles ejecutivos en Power BI, sustituyendo limpiezas manuales sobre datos operacionales fragmentados.</p>
+            <p class="project-stack">Snowflake · SQL · Power BI · Medallion</p>
           </div>
         </article>
+
+            </div>
+          </div>
+
+          <nav class="project-index" aria-label="Proyectos" data-i18n-aria="projects.heading">
+            <a href="#proj-veilrag">VeilRAG</a>
+            <a href="#proj-dyslexiassist">DyslexiAssist</a>
+            <a href="#proj-norway"><span data-i18n="projects.norway.short">Noruega</span></a>
+            <a href="#proj-dxc">Snowflake</a>
+          </nav>
+
+          <p class="sr-only carousel-status" role="status" aria-live="polite" aria-atomic="true" data-carousel-status></p>
+        </div>
+
+        <dialog class="project-dialog" id="project-dialog" aria-labelledby="project-dialog-title">
+          <div class="project-dialog-inner">
+            <div class="project-dialog-head">
+              <div>
+                <div class="project-meta" id="project-dialog-meta"></div>
+                <h2 class="project-dialog-title" id="project-dialog-title"></h2>
+              </div>
+              <button
+                type="button"
+                class="dialog-close"
+                data-dialog-close
+                autofocus
+                aria-label="Cerrar detalles del proyecto"
+                data-i18n-aria="aria.closeDetails"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+            </div>
+            <div class="project-dialog-body" id="project-dialog-body"></div>
+          </div>
+        </dialog>
       </div>
     </section>
 
@@ -700,6 +803,7 @@
 
   <script src="js/i18n.js"></script>
   <script src="js/projects.js"></script>
+  <script src="js/carousel.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

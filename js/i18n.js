@@ -36,7 +36,7 @@ window.PORTFOLIO_I18N = {
       subtitle: 'Soy Pablo García Medina, ingeniero informático y graduado en ADE. Desarrollo aplicaciones con inteligencia artificial y construyo pipelines de datos en Snowflake.',
       cta: 'Ver proyectos',
       cvCta: 'Descargar CV (PDF)',
-      portraitNote: 'Alicante · Ingeniería Informática y ADE'
+      portraitNote: 'Ingeniería Informática y ADE en Alicante'
     },
     projects: {
       heading: 'Proyectos',
@@ -57,7 +57,7 @@ window.PORTFOLIO_I18N = {
       dyslexi: {
         cta: 'Probar lector',
         resultValue: '10/10 en el TFG',
-        resultContext: 'aplicación real desplegada en producción',
+        resultContext: ', con la aplicación real desplegada en producción.',
         viewMode: 'Vista de DyslexiAssist',
         tabReader: 'Probar lector',
         tabCapture: 'Captura real',
@@ -74,13 +74,13 @@ window.PORTFOLIO_I18N = {
         mode: 'Modo de lectura',
         sample: 'No-rue-ga a-ho-rra par-te de sus in-gre-sos del pe-tró-le-o pa-ra las fu-tu-ras ge-ne-ra-cio-nes.',
         title: 'DyslexiAssist',
-        hook: 'Leer sin perder el hilo: ¿qué pasa cuando una sola palabra te frena?',
+        hook: 'Pensado para que una palabra difícil no obligue a abandonar la frase.',
         meta: 'TFG de Ingeniería Informática',
         desc: 'Creé un lector para personas con dislexia que permite escuchar una palabra, verla por sílabas o pedir una explicación sin perder el hilo del texto.',
         problem: 'Los textos digitales estándar dificultan la decodificación y el ritmo de lectura en personas con dislexia por la densidad visual y la falta de ayudas integradas.',
         contribution: 'Diseñé y desarrollé la aplicación de extremo a extremo como TFG: lector adaptable, segmentación silábica por colores, lectura en voz alta y explicaciones por palabra.',
         decisions: 'Conecté el backend en Python con APIs de IA para explicar palabras en contexto. Cada lector puede ajustar las ayudas visuales.',
-        stack: 'Python · APIs de IA · Adaptación de textos',
+        stack: 'Python, APIs de IA y adaptación de textos.',
         demoCta: 'Abrir demo',
         demoAccess: 'Datos de acceso',
         demoUserLabel: 'Usuario:',
@@ -92,8 +92,9 @@ window.PORTFOLIO_I18N = {
       },
       dxc: {
         title: 'Pipeline en Snowflake',
-        meta: 'DXC Technology · 2026',
+        meta: 'DXC Technology, 2026',
         desc: 'Implementé un pipeline completo en Snowflake (Bronze, Silver y Gold) y el modelo de indicadores que alimenta paneles ejecutivos en Power BI, sustituyendo limpiezas manuales sobre datos operacionales fragmentados.',
+        stack: 'Snowflake, SQL, Power BI y arquitectura Medallion.',
         flowTitle: 'Arquitectura Medallion',
         flowSubtitle: 'Flujo de datos en Snowflake y Power BI',
         stageBronze: 'Ingesta sin pérdida de eventos y pedidos con metadatos de carga y trazabilidad.',
@@ -104,16 +105,16 @@ window.PORTFOLIO_I18N = {
       veilrag: {
         cta: 'Ver análisis',
         resultValue: '18 archivos sintéticos analizados',
-        resultContext: 'prueba local sin datos reales',
+        resultContext: 'en una prueba local sin datos reales.',
         current: 'Estoy trabajando en',
-        tagline: 'escáner de datos personales sin conexión en Rust',
+        tagline: 'un escáner de datos personales sin conexión en Rust',
         view: 'Vista de VeilRAG',
         example: 'Ejemplo de uso de VeilRAG en la terminal',
         meta: 'Código abierto',
-        status: 'En desarrollo · v0.1',
-        hook: '¿Qué datos personales acaban dentro de tu IA?',
+        status: 'En desarrollo (v0.1)',
+        hook: 'Los datos personales se detectan antes de indexar los documentos, no cuando la IA ya los ha leído.',
         desc: 'Desarrollo una herramienta en Rust que detecta datos personales en archivos de texto, CSV y JSON antes de enviarlos a una IA. Todo el análisis se ejecuta en local.',
-        stack: 'Rust · Privacidad · RGPD · RAG · Seguridad',
+        stack: 'Rust, privacidad, RGPD, RAG y seguridad.',
         repo: 'GitHub',
         problem: 'Los documentos que alimentan un sistema RAG suelen contener datos personales y secretos que nadie ha revisado. Una vez indexados, pueden aparecer en las respuestas del modelo y es difícil demostrar qué información recibió cada IA.',
         goals: 'Qué hará la v1.0',
@@ -143,29 +144,28 @@ window.PORTFOLIO_I18N = {
       norway: {
         cta: 'Explorar gráfico',
         resultValue: '10/10 con Matrícula de Honor',
-        resultContext: 'contraste 2024 aprox.: +14,1 % general frente a −10,3 % sin petróleo',
+        resultContext: ': en 2024, +14,1 % de saldo general frente a −10,3 % sin petróleo (valores aprox.).',
         short: 'Noruega',
         year: 'Año',
         title: 'Análisis fiscal de Noruega',
-        hook: '¿Y si dejamos fuera el petróleo?',
+        hook: 'Sin el petróleo, el superávit de Noruega se convierte en déficit.',
         meta: 'TFG de ADE',
         desc: 'Comparé diez años de cuentas públicas para medir cuánto depende el superávit de Noruega del petróleo y qué papel juega su fondo soberano.',
         problem: 'Determinar si la fortaleza fiscal de Noruega depende solo de los ingresos petroleros o descansa en un marco institucional sostenible a largo plazo.',
         contribution: 'Recopilé y analicé series comparadas (2015–2024) de saldo fiscal, productividad, comercio exterior y reglas fiscales frente a economías de referencia como Alemania.',
         decisions: 'Contraste entre saldo público general y saldo estructural no petrolero usando datos oficiales (Banco Mundial y Ministerio de Finanzas) para aislar el efecto energético.',
-        stack: 'Macroeconomía · Datos · Política económica',
+        stack: 'Macroeconomía, análisis de datos y política económica.',
         ruaLink: 'Leer TFG',
         chartTitle: 'Saldo público general vs. estructural no petrolero',
-        chartUnit: '% del PIB · 2015–2024 · Gráfico 33 del TFG · Valores aproximados',
+        chartUnit: 'Porcentaje del PIB entre 2015 y 2024 (Gráfico 33 del TFG, valores aproximados)',
         legendGeneral: 'Noruega (saldo general)',
         legendNonOil: 'Noruega (estructural no petrolero)',
         legendRef: 'Alemania (ref.)',
         chartPeak: '+26,3%',
         balance: 'Saldo fiscal de Noruega',
-        unit: '% del PIB · Valores aproximados',
+        unit: '% del PIB (valores aproximados)',
         general: 'General',
         nonOil: 'Estructural sin petróleo',
-        findingLabel: 'Hallazgo principal',
         findingText: 'En 2024, Noruega registró un superávit del 14,1 % del PIB. Sin contar el petróleo y tras ajustar por el ciclo económico, el saldo estructural fue del −10,3 %.',
         chartFoot: 'Fuente: Banco Mundial (2026) y Ministerio de Finanzas de Noruega (2025).'
       }
@@ -173,7 +173,6 @@ window.PORTFOLIO_I18N = {
     timeline: {
       heading: 'Trayectoria',
       now: 'Hoy',
-      activeBadge: 'En activo',
       dxc: {
         role: 'Data Engineering Intern',
         desc: 'Desarrollé un pipeline en Snowflake y cuadros de mando en Power BI durante un programa de formación en ingeniería de datos.'
@@ -181,15 +180,12 @@ window.PORTFOLIO_I18N = {
       mediateca: {
         org: 'Universidad de Alicante',
         role: 'Soporte técnico en Mediateca',
-        desc: '400 horas de prácticas dando soporte técnico directo a estudiantes y personal docente en equipamiento y software.',
-        tag1: '400 h',
-        tag2: 'Soporte IT'
+        desc: '400 horas de prácticas dando soporte técnico directo a estudiantes y personal docente en equipamiento y software.'
       },
       referee: {
         date: '2021–hoy',
         role: 'Árbitro de fútbol federado',
-        desc: 'Arbitro partidos oficiales en la Comunidad Valenciana desde 2021.',
-        tag1: 'Comunidad Valenciana'
+        desc: 'Arbitro partidos oficiales en la Comunidad Valenciana desde 2021.'
       }
     },
     education: {
@@ -198,9 +194,7 @@ window.PORTFOLIO_I18N = {
         org: 'Universidad de Alicante',
         role: 'Doble Grado en Ingeniería Informática y ADE',
         desc: 'Formación conjunta en desarrollo de software, ingeniería de datos y administración de empresas.',
-        statCs: 'TFG Ingeniería Informática',
-        statBizVal: '10/10 · MH',
-        statBiz: 'TFG ADE · Matrícula de Honor'
+        grades: 'Saqué un 10 en los dos TFG, y el de ADE además con Matrícula de Honor.'
       }
     },
     about: {
@@ -208,20 +202,21 @@ window.PORTFOLIO_I18N = {
       bio1: 'Estudié Informática y ADE en la Universidad de Alicante. Para enseñar cómo funciona el lector que programé en un TFG, elegí un texto sobre el país que investigué en el otro, Noruega.',
       bio2: 'Desde 2021 también arbitro partidos de fútbol federado. En el campo he aprendido a decidir bajo presión, explicar mis decisiones y resolver desacuerdos.',
       factLangLabel: 'Idiomas',
-      factLangValue: 'Español nativo · Inglés (Cambridge C1 Advanced) · Alemán A1',
+      factLangValue: 'Español nativo, inglés (Cambridge C1 Advanced) y alemán A1.',
       factLocationLabel: 'Ubicación',
-      factLocationValue: 'Alicante, España · Abierto a oportunidades'
+      factLocationValue: 'Alicante, España.'
     },
     skills: {
       dataTitle: 'Datos e ingeniería',
+      dataBody: 'Python, SQL, Snowflake, Power BI, arquitectura Medallion, pipelines de datos, Machine Learning, APIs de LLM, Git y DevOps.',
       csTitle: 'Ingeniería informática',
-      csBody: 'Sistemas inteligentes · Gestión de bases de datos · Estructuras de datos · Programación orientada a objetos',
+      csBody: 'Sistemas inteligentes, gestión de bases de datos, estructuras de datos y programación orientada a objetos.',
       bizTitle: 'Negocio y finanzas',
-      bizBody: 'Dirección estratégica · Política económica · Análisis macroeconómico · Contabilidad financiera'
+      bizBody: 'Dirección estratégica, política económica, análisis macroeconómico y contabilidad financiera.'
     },
     contact: {
-      heading: 'Hablemos.',
-      sub: 'Busco un equipo donde trabajar en desarrollo de software, ingeniería de datos o IA aplicada. Si tienes un proyecto en mente, me encantará conocerlo.',
+      heading: 'Escríbeme en español o en inglés.',
+      sub: 'Puedes escribirme si estás formando equipo o si quieres comentar algo sobre VeilRAG o cualquiera de los TFG.',
       copy: 'Copiar correo',
       copied: 'Correo copiado',
       cvLink: 'CV (PDF)'
@@ -268,7 +263,7 @@ window.PORTFOLIO_I18N = {
       subtitle: 'I’m Pablo García Medina, a computer engineer and business graduate. I develop AI applications and build data pipelines in Snowflake.',
       cta: 'View projects',
       cvCta: 'Download CV (PDF)',
-      portraitNote: 'Alicante · Computer Engineering & Business'
+      portraitNote: 'Computer Engineering & Business in Alicante'
     },
     projects: {
       heading: 'Projects',
@@ -289,7 +284,7 @@ window.PORTFOLIO_I18N = {
       dyslexi: {
         cta: 'Try reader',
         resultValue: '10/10 thesis grade',
-        resultContext: 'live app deployed in production',
+        resultContext: ', with the live app deployed in production.',
         viewMode: 'DyslexiAssist view',
         tabReader: 'Try reader',
         tabCapture: 'App screenshot',
@@ -306,13 +301,13 @@ window.PORTFOLIO_I18N = {
         mode: 'Reading mode',
         sample: 'Nor-way saves part of its oil in-come for fu-ture gen-er-a-tions.',
         title: 'DyslexiAssist',
-        hook: 'Reading without losing your place: what happens when a single word stops you?',
+        hook: 'Built so that one hard word doesn’t force you to abandon the sentence.',
         meta: 'Computer Engineering thesis',
         desc: 'I built a reader that lets people with dyslexia hear a word, see its syllables in colour or get an explanation without losing their place.',
         problem: 'Standard digital texts hinder decoding and reading rhythm for people with dyslexia due to visual density and the lack of built-in reading aids.',
         contribution: 'Designed and built the application end-to-end as my thesis: adaptive reader, colour-coded syllable segmentation, text-to-speech and per-word explanations.',
         decisions: 'I connected the Python backend to AI APIs for word explanations in context. Readers can adjust the visual aids.',
-        stack: 'Python · AI APIs · Text adaptation',
+        stack: 'Python, AI APIs, and text adaptation.',
         demoCta: 'Open live demo',
         demoAccess: 'Login details',
         demoUserLabel: 'Email:',
@@ -324,8 +319,9 @@ window.PORTFOLIO_I18N = {
       },
       dxc: {
         title: 'Snowflake Data Pipeline',
-        meta: 'DXC Technology · 2026',
+        meta: 'DXC Technology, 2026',
         desc: 'Implemented an end-to-end Snowflake pipeline (Bronze, Silver and Gold) and the KPI model feeding executive Power BI dashboards, replacing manual cleaning of fragmented operational data.',
+        stack: 'Snowflake, SQL, Power BI, and Medallion architecture.',
         flowTitle: 'Medallion architecture',
         flowSubtitle: 'Data flow across Snowflake and Power BI',
         stageBronze: 'Lossless ingestion of events and orders with load metadata and lineage.',
@@ -336,16 +332,16 @@ window.PORTFOLIO_I18N = {
       veilrag: {
         cta: 'View analysis',
         resultValue: '18 synthetic files scanned',
-        resultContext: 'local test with no real data',
+        resultContext: 'in a local test with no real data.',
         current: 'I’m working on',
         tagline: 'an offline personal data scanner in Rust',
         view: 'VeilRAG view',
         example: 'Example of using VeilRAG in the terminal',
         meta: 'Open source',
-        status: 'In development · v0.1',
-        hook: 'What personal data ends up in your AI system?',
+        status: 'In development (v0.1)',
+        hook: 'Personal data is flagged before documents are indexed, not after the AI has already read them.',
         desc: 'I’m building a Rust tool that detects personal data in text, CSV and JSON files before they reach an AI system. All scanning runs locally.',
-        stack: 'Rust · Privacy · GDPR · RAG · Security',
+        stack: 'Rust, privacy, GDPR, RAG, and security.',
         repo: 'GitHub',
         problem: 'Documents fed into a RAG system often contain personal data and secrets that nobody has reviewed. Once indexed, they can appear in model responses, and it can be hard to prove what each system received.',
         goals: 'Plans for v1.0',
@@ -375,29 +371,28 @@ window.PORTFOLIO_I18N = {
       norway: {
         cta: 'Explore chart',
         resultValue: '10/10 with Honours',
-        resultContext: 'approx. 2024 contrast: +14.1% general vs. −10.3% non-oil',
+        resultContext: ': in 2024, +14.1% general balance vs. −10.3% non-oil (approx.).',
         short: 'Norway',
         year: 'Year',
         title: 'Norway Fiscal Analysis',
-        hook: 'What if we leave oil out?',
+        hook: 'Without oil, Norway’s surplus turns into a deficit.',
         meta: 'Business thesis',
         desc: 'I compared ten years of public accounts to measure how much Norway’s surplus depends on oil and the role of its sovereign wealth fund.',
         problem: 'Assess whether Norway’s fiscal strength relies solely on oil and gas revenues or rests on an institutional framework resilient to energy cycles.',
         contribution: 'Compiled and analysed comparative macroeconomic series (2015–2024) covering fiscal balance, productivity, foreign trade and fiscal rules against benchmark economies like Germany.',
         decisions: 'Contrasted general fiscal balance against non-oil structural balance using official World Bank and Norwegian Ministry of Finance data to isolate energy revenues.',
-        stack: 'Macroeconomics · Data analysis · Economic policy',
+        stack: 'Macroeconomics, data analysis, and economic policy.',
         ruaLink: 'Read thesis',
         chartTitle: 'General fiscal balance vs. non-oil structural balance',
-        chartUnit: '% of GDP · 2015–2024 · Thesis Figure 33 · Approximate values',
+        chartUnit: 'Percentage of GDP from 2015 to 2024 (Thesis Figure 33, approximate values)',
         legendGeneral: 'Norway (general balance)',
         legendNonOil: 'Norway (non-oil structural)',
         legendRef: 'Germany (ref.)',
         chartPeak: '+26.3%',
         balance: 'Norway’s fiscal balance',
-        unit: '% of GDP · Approximate values',
+        unit: '% of GDP (approximate values)',
         general: 'General',
         nonOil: 'Non-oil structural',
-        findingLabel: 'Key finding',
         findingText: 'In 2024, Norway recorded a surplus of 14.1% of GDP. Excluding oil revenue and adjusting for the economic cycle, the structural balance was −10.3%.',
         chartFoot: 'Source: World Bank (2026) & Norwegian Ministry of Finance (2025).'
       }
@@ -405,7 +400,6 @@ window.PORTFOLIO_I18N = {
     timeline: {
       heading: 'Experience',
       now: 'Now',
-      activeBadge: 'Active',
       dxc: {
         role: 'Data Engineering Intern',
         desc: 'Built a Snowflake pipeline and Power BI dashboards during a data engineering bootcamp.'
@@ -413,15 +407,12 @@ window.PORTFOLIO_I18N = {
       mediateca: {
         org: 'University of Alicante',
         role: 'Mediateca Support Intern',
-        desc: '400-hour internship providing direct technical support for students and university staff across hardware and software workflows.',
-        tag1: '400 h',
-        tag2: 'IT Support'
+        desc: '400-hour internship providing direct technical support for students and university staff across hardware and software workflows.'
       },
       referee: {
         date: '2021–present',
         role: 'Federated Football Referee',
-        desc: 'Officiating competitive matches across the Valencian Community since 2021.',
-        tag1: 'Valencian Community'
+        desc: 'Officiating competitive matches across the Valencian Community since 2021.'
       }
     },
     education: {
@@ -430,9 +421,7 @@ window.PORTFOLIO_I18N = {
         org: 'University of Alicante',
         role: 'Dual Degree in Computer Engineering and Business Administration',
         desc: 'Combined training in software engineering, data systems, and business administration.',
-        statCs: 'Computer Engineering Thesis',
-        statBizVal: '10/10 · Honours',
-        statBiz: 'Business Thesis · Honours'
+        grades: 'Both theses scored 10/10, and the business one also earned Honours.'
       }
     },
     about: {
@@ -440,20 +429,21 @@ window.PORTFOLIO_I18N = {
       bio1: 'I studied Computer Engineering and Business at the University of Alicante. The reader I built for one thesis uses an example about Norway, the country I studied for the other.',
       bio2: 'I’ve also refereed competitive football since 2021. On the pitch I’ve learned to make decisions under pressure, explain them and resolve disagreements.',
       factLangLabel: 'Languages',
-      factLangValue: 'Spanish (Native) · English (Cambridge C1 Advanced) · German (A1)',
+      factLangValue: 'Native Spanish, English (Cambridge C1 Advanced), and German A1.',
       factLocationLabel: 'Location',
-      factLocationValue: 'Alicante, Spain · Open to opportunities'
+      factLocationValue: 'Alicante, Spain.'
     },
     skills: {
       dataTitle: 'Data and engineering',
+      dataBody: 'Python, SQL, Snowflake, Power BI, Medallion Architecture, Data Pipelines, Machine Learning, LLM APIs, Git, and DevOps.',
       csTitle: 'Computer science',
-      csBody: 'Intelligent systems · Database management · Data structures · Object-oriented programming',
+      csBody: 'Intelligent systems, database management, data structures, and object-oriented programming.',
       bizTitle: 'Business and finance',
-      bizBody: 'Strategic management · Economic policy · Macroeconomic analysis · Financial accounting'
+      bizBody: 'Strategic management, economic policy, macroeconomic analysis, and financial accounting.'
     },
     contact: {
-      heading: "Let's talk.",
-      sub: 'I’m looking for a team working on software, data engineering or applied AI. If you have a project in mind, I’d love to hear about it.',
+      heading: 'Write to me in Spanish or English.',
+      sub: 'You can write to me if you’re building a team or want to talk about VeilRAG or either thesis.',
       copy: 'Copy email',
       copied: 'Email copied',
       cvLink: 'CV (PDF)'

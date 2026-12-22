@@ -556,13 +556,14 @@ ul, ol {
   transition: color var(--dur-fast) ease;
 }
 
-.project-index a::before, .project-progress {
+.project-index a::before {
   content: "";
   position: absolute;
   inset: 0 0 auto;
   height: 4px;
   border-radius: 2px;
   background: var(--border);
+  transition: background-color var(--dur-fast) ease;
 }
 
 .project-index a:hover, .project-index a[aria-current] {
@@ -573,15 +574,7 @@ ul, ol {
   font-weight: 700;
 }
 
-.project-index a[aria-current]::before { background: #add2c9; }
-.project-progress {
-  background: var(--accent-2);
-  transform-origin: left;
-  transform: scaleX(0);
-  transition: opacity var(--dur-fast) var(--ease-out);
-}
-.projects-carousel.is-paused .project-index a[aria-current]::before { background: var(--accent-2); }
-.projects-carousel.is-paused .project-progress { opacity: 0; }
+.project-index a[aria-current]::before { background: var(--accent-2); }
 
 .project-meta {
   display: flex;
@@ -1057,19 +1050,12 @@ ul, ol {
   transition: transform var(--dur-fast), background-color var(--dur-fast), color var(--dur-fast);
 }
 
-.carousel-controls .carousel-autoplay-btn {
-  background: transparent;
-  border-color: transparent;
-}
-
 .carousel-controls button:hover {
   background: var(--ink);
   color: white;
 }
 
 .carousel-controls button:active { transform: scale(0.93); }
-.carousel-autoplay-btn:not(.is-paused) .icon-play,
-.carousel-autoplay-btn.is-paused .icon-pause { display: none; }
 
 /* Project details dialog */
 html.dialog-open {
@@ -1605,13 +1591,13 @@ html.dialog-open {
 }
 
 .chrono-bar-dxc {
-  left: 82%;
-  width: 11%;
+  left: 84.7%;
+  width: 5.6%;
 }
 
 .chrono-bar-mediateca {
-  left: 68%;
-  width: 18%;
+  left: 77.8%;
+  width: 8.3%;
 }
 
 .chrono-bar-ffcv {
@@ -1679,6 +1665,10 @@ html.dialog-open {
   margin-top: clamp(1.25rem, 2.5vw, 1.75rem);
   padding-top: 1.5rem;
   border-top: 1px solid var(--border);
+}
+
+.education-card + .education-card {
+  margin-top: 1.5rem;
 }
 
 .education-card-top {
@@ -2121,10 +2111,6 @@ html.dialog-open {
 
   .is-ready [data-carousel-prev] { justify-self: start; margin-left: -24px; }
   .is-ready [data-carousel-next] { justify-self: end; margin-right: -24px; }
-  .carousel-controls .carousel-autoplay-btn {
-    border-color: var(--border);
-    background-color: var(--surface);
-  }
 }
 
 @media (min-width: 700px) and (max-width: 980px) {
@@ -2165,7 +2151,7 @@ html.dialog-open {
   .medallion-flow li { grid-template-columns: 4.5rem minmax(0, 1fr); gap: 0.2rem 0.65rem; padding-block: 0.5rem; }
   .is-ready .ledger-copy { padding: 1.15rem 0.8rem 0.7rem; }
   .is-ready .project-links { margin-top: 1rem; gap: 0.5rem 1rem; }
-  .is-ready .ledger-copy .project-stack { display: none; }
+  .is-ready .ledger-copy .project-stack { margin-top: 0.65rem; font-size: 0.8125rem; line-height: 1.45; }
   .ledger-copy .project-desc { margin-top: 0.8rem; font-size: 1rem; line-height: 1.5; }
   .project-result { margin-top: 0.65rem; font-size: 0.8125rem; }
   .project-meta { gap: 0.25rem 0.55rem; font-size: 0.8125rem; }
@@ -2176,7 +2162,7 @@ html.dialog-open {
 @media (max-width: 510px) {
   .carousel-controls, .carousel-meta, .carousel-arrows { gap: 0.25rem; }
   .carousel-count { display: none; }
-  .project-index { grid-template-columns: 1fr 1.25fr 1fr 1.1fr; letter-spacing: -0.02em; }
+  .project-index { grid-template-columns: 1.25fr 1fr 1fr 1.1fr; letter-spacing: -0.02em; }
 }
 
 @media (max-width: 370px) {

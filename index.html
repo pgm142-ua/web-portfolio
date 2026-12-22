@@ -5,8 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pablo García Medina · Ingeniería Informática, Datos e IA</title>
   <meta name="description" content="Portfolio de Pablo García Medina. Doble grado en Ingeniería Informática y ADE en Alicante. Pipelines de datos en Snowflake y aplicaciones de IA accesibles como DyslexiAssist.">
+  <link rel="canonical" href="https://web-portfolio-dyslexi-app.vercel.app/">
+  <link rel="alternate" hreflang="es" href="https://web-portfolio-dyslexi-app.vercel.app/">
+  <link rel="alternate" hreflang="en" href="https://web-portfolio-dyslexi-app.vercel.app/en/">
+  <link rel="alternate" hreflang="x-default" href="https://web-portfolio-dyslexi-app.vercel.app/">
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
   <meta name="theme-color" content="#0D1417">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pablo García Medina">
+  <meta property="og:title" content="Pablo García Medina · Ingeniería Informática, Datos e IA">
+  <meta property="og:description" content="Portfolio de Pablo García Medina. Doble grado en Ingeniería Informática y ADE en Alicante. Pipelines de datos en Snowflake y aplicaciones de IA accesibles como DyslexiAssist.">
+  <meta property="og:url" content="https://web-portfolio-dyslexi-app.vercel.app/">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta property="og:image" content="https://web-portfolio-dyslexi-app.vercel.app/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Pablo García Medina · Ingeniería de datos y software con visión de negocio">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pablo García Medina · Ingeniería Informática, Datos e IA">
+  <meta name="twitter:description" content="Portfolio de Pablo García Medina. Doble grado en Ingeniería Informática y ADE en Alicante. Pipelines de datos en Snowflake y aplicaciones de IA accesibles como DyslexiAssist.">
+  <meta name="twitter:image" content="https://web-portfolio-dyslexi-app.vercel.app/assets/og-image.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,11 +47,8 @@
       try {
         var params = new URLSearchParams(window.location.search);
         var queryLang = params.get('lang');
-        var savedLang = (queryLang === 'en' || queryLang === 'es')
-          ? queryLang
-          : localStorage.getItem('pgm_lang');
-        if (savedLang === 'en' || savedLang === 'es') {
-          document.documentElement.setAttribute('lang', savedLang);
+        if (queryLang === 'en' || queryLang === 'es') {
+          document.documentElement.setAttribute('lang', queryLang);
         }
       } catch (e) {}
     })();
@@ -102,9 +119,10 @@
             <div class="hero-action">
               <a href="#proyectos" class="btn-primary"><span data-i18n="hero.cta">Ver proyectos</span><span aria-hidden="true">↓</span></a>
               <a
-                href="assets/CV_Pablo_Garcia_Medina.pdf"
-                download="CV_Pablo_Garcia_Medina.pdf"
+                href="assets/CV_Pablo_Garcia_Medina_ES.pdf"
+                download="CV_Pablo_Garcia_Medina_ES.pdf"
                 class="text-link"
+                data-cv-link
                 data-i18n="hero.cvCta"
               >Descargar CV (PDF)</a>
             </div>
@@ -112,18 +130,21 @@
           </div>
 
           <figure class="hero-portrait" aria-label="Retrato de Pablo García Medina" data-i18n-aria="aria.portrait">
-            <img
-              src="assets/portrait-cutout.png"
-              alt="Pablo García Medina"
-              class="portrait-img"
-              id="portrait-img"
-              width="717"
-              height="896"
-              loading="eager"
-              decoding="async"
-              fetchpriority="high"
-              onerror="this.hidden=true; document.getElementById('portrait-placeholder').hidden=false;"
-            >
+            <picture>
+              <source srcset="assets/portrait-cutout.webp" type="image/webp">
+              <img
+                src="assets/portrait-cutout.png"
+                alt="Pablo García Medina"
+                class="portrait-img"
+                id="portrait-img"
+                width="717"
+                height="896"
+                loading="eager"
+                decoding="async"
+                fetchpriority="high"
+                onerror="this.hidden=true; document.getElementById('portrait-placeholder').hidden=false;"
+              >
+            </picture>
             <div class="portrait-placeholder" id="portrait-placeholder" hidden>
               <span class="portrait-initials" aria-hidden="true">PGM</span>
               <span class="portrait-caption" data-i18n="hero.portraitNote">Ingeniería Informática y ADE en Alicante</span>
@@ -152,21 +173,6 @@
                 <p class="carousel-count" aria-hidden="true">
                   <strong data-carousel-current>01</strong> / <span data-carousel-total>04</span>
                 </p>
-                <button
-                  type="button"
-                  class="carousel-autoplay-btn"
-                  data-carousel-autoplay
-                  aria-label="Pausar cambio automático"
-                  title="Pausar cambio automático"
-                >
-                  <svg class="icon-pause" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <rect x="6" y="5" width="4" height="14" rx="1.2"></rect>
-                    <rect x="14" y="5" width="4" height="14" rx="1.2"></rect>
-                  </svg>
-                  <svg class="icon-play" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M7 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8a.8.8 0 0 0-1.2.7Z"></path>
-                  </svg>
-                </button>
               </div>
               <div class="carousel-arrows">
                 <button
@@ -197,10 +203,144 @@
           <div class="carousel-viewport" data-carousel-viewport>
             <div class="carousel-track" data-carousel-track>
 
+        <!-- DyslexiAssist -->
+        <article class="ledger-case carousel-slide" data-project="dyslexi" aria-labelledby="title-dyslexiassist">
+          <figure class="project-cover cover-dyslexi">
+            <div class="reader-window">
+              <picture>
+                <source srcset="assets/dyslexiassist-preview.webp" type="image/webp">
+                <img src="assets/dyslexiassist-preview.png" width="1789" height="801" draggable="false"
+                  alt="Lector de DyslexiAssist con sílabas por colores y opciones para explicar y escuchar una palabra."
+                  data-i18n-alt="projects.dyslexi.imageAlt">
+              </picture>
+            </div>
+            <figcaption data-i18n="projects.dyslexi.caption">Interfaz real de DyslexiAssist en producción</figcaption>
+          </figure>
+          <div class="ledger-copy" id="proj-dyslexiassist">
+            <p class="project-meta" data-i18n="projects.dyslexi.meta">TFG de Ingeniería Informática</p>
+            <h3 id="title-dyslexiassist" class="project-title" data-i18n="projects.dyslexi.title">DyslexiAssist</h3>
+            <p class="project-hook" data-i18n="projects.dyslexi.hook">Pensado para que una palabra difícil no obligue a abandonar la frase.</p>
+            <p class="project-desc" data-i18n="projects.dyslexi.desc">Creé un lector para personas con dislexia que permite escuchar una palabra, verla por sílabas o pedir una explicación sin perder el hilo del texto.</p>
+            <p class="project-result">
+              <strong data-i18n="projects.dyslexi.resultValue">10/10 en el TFG</strong><span class="project-result-context" data-i18n="projects.dyslexi.resultContext">, con la aplicación real desplegada en producción.</span>
+            </p>
+            <p class="project-stack" data-i18n="projects.dyslexi.stack">React, TypeScript, FastAPI, PostgreSQL, Docker, tests, CI y APIs de IA.</p>
+            <div class="project-links">
+              <a
+                href="https://dislexiassist.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-ext-link"
+              >
+                <span data-i18n="projects.dyslexi.demoCta">Abrir demo</span>
+                <span aria-hidden="true">↗</span>
+                <span class="sr-only" data-i18n="aria.newTab"> (abre en una nueva pestaña)</span>
+              </a>
+            </div>
+            <div class="demo-actions">
+              <a
+                href="https://dislexiassist.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary btn-sm"
+              >
+                <span data-i18n="projects.dyslexi.demoCta">Abrir demo</span>
+                <span aria-hidden="true">↗</span>
+                <span class="sr-only" data-i18n="aria.newTab"> (abre en una nueva pestaña)</span>
+              </a>
+              <details class="demo-credentials">
+                <summary class="demo-cred-label" data-i18n="projects.dyslexi.demoAccess">Datos de acceso</summary>
+                <div class="demo-cred-items">
+                  <span class="demo-cred-pair">
+                    <span class="demo-cred-key" data-i18n="projects.dyslexi.demoUserLabel">Usuario:</span>
+                    <code class="demo-cred-val">demo@dislexiassist.com</code>
+                    <button type="button" class="cred-copy-btn" data-copy="demo@dislexiassist.com" data-i18n="projects.dyslexi.copy" aria-label="Copiar usuario demo" data-i18n-aria="aria.copyDemoUser">Copiar</button>
+                  </span>
+                  <span class="demo-cred-pair">
+                    <span class="demo-cred-key" data-i18n="projects.dyslexi.demoPassLabel">Contraseña:</span>
+                    <code class="demo-cred-val">demo_dislexiassist</code>
+                    <button type="button" class="cred-copy-btn" data-copy="demo_dislexiassist" data-i18n="projects.dyslexi.copy" aria-label="Copiar contraseña demo" data-i18n-aria="aria.copyDemoPass">Copiar</button>
+                  </span>
+                </div>
+              </details>
+            </div>
+            <details class="case-more">
+              <summary data-i18n="projects.labels.more">Detalles del proyecto</summary>
+              <dl class="case-details">
+                <div class="case-detail-item">
+                  <dt data-i18n="projects.labels.problem">Problema</dt>
+                  <dd data-i18n="projects.dyslexi.problem">Los textos digitales estándar dificultan la decodificación y el ritmo de lectura en personas con dislexia por la densidad visual y la falta de ayudas integradas.</dd>
+                </div>
+                <div class="case-detail-item">
+                  <dt data-i18n="projects.labels.contribution">Mi aportación</dt>
+                  <dd data-i18n="projects.dyslexi.contribution">Diseñé y desarrollé la aplicación de extremo a extremo como TFG: lector adaptable, segmentación silábica por colores, lectura en voz alta y explicaciones por palabra.</dd>
+                </div>
+                <div class="case-detail-item">
+                  <dt data-i18n="projects.labels.decisions">Decisiones técnicas</dt>
+                  <dd data-i18n="projects.dyslexi.decisions">Frontend en React y TypeScript con backend en Python/FastAPI y PostgreSQL, conectado a APIs de IA para explicar palabras en contexto. Empaquetado con Docker, tests automatizados y CI en GitHub Actions.</dd>
+                </div>
+              </dl>
+            </details>
+          </div>
+
+          <figure class="project-showcase ledger-artifact" aria-label="Vista previa de DyslexiAssist" data-i18n-aria="aria.dyslexiPreview">
+            <div class="showcase-bar">
+              <div class="segments showcase-tabs" role="group" aria-label="Vista de DyslexiAssist" data-i18n-aria="projects.dyslexi.viewMode" hidden>
+                <button type="button" aria-pressed="true" data-i18n="projects.dyslexi.tabReader">Probar lector</button>
+                <button type="button" aria-pressed="false" data-i18n="projects.dyslexi.tabCapture">Captura real</button>
+              </div>
+            </div>
+
+            <div class="showcase-panel" id="dyslexi-panel-reader">
+              <div class="reader" hidden>
+                <div class="reader-toolbar">
+                  <span class="reader-label" data-i18n="projects.dyslexi.mode">Modo de lectura</span>
+                  <div class="segments segments-compact" role="group" data-i18n-aria="projects.dyslexi.mode" aria-label="Modo de lectura">
+                    <button type="button" aria-pressed="false" data-i18n="projects.dyslexi.original">Original</button>
+                    <button type="button" aria-pressed="true" data-i18n="projects.dyslexi.adapted">Por sílabas</button>
+                  </div>
+                </div>
+                <p id="reading-sample"></p>
+                <p class="reading-tip" data-i18n="projects.dyslexi.tip">Elige una palabra subrayada para ver qué significa.</p>
+                <div class="word-help" aria-live="polite">
+                  <strong id="word"></strong>
+                  <span id="definition"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="showcase-panel" id="dyslexi-panel-capture">
+              <div class="project-showcase-frame">
+                <picture>
+                  <source srcset="assets/dyslexiassist-preview.webp" type="image/webp">
+                  <img
+                    src="assets/dyslexiassist-preview.png"
+                    alt="Lector de DyslexiAssist con sílabas por colores y opciones para explicar y escuchar una palabra."
+                    data-i18n-alt="projects.dyslexi.imageAlt"
+                    class="project-showcase-img"
+                    width="1789"
+                    height="801"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </picture>
+              </div>
+              <div class="capture-caption">
+                <span data-i18n="projects.dyslexi.caption">Interfaz real de DyslexiAssist en producción</span>
+                <a href="assets/dyslexiassist-preview.webp" target="_blank" rel="noopener noreferrer" class="showcase-full-link">
+                  <span data-i18n="projects.dyslexi.fullSize">Ampliar captura</span>
+                  <span aria-hidden="true">↗</span>
+                  <span class="sr-only" data-i18n="aria.newTab"> (abre en una nueva pestaña)</span>
+                </a>
+              </div>
+            </div>
+          </figure>
+        </article>
+
         <!-- VeilRAG -->
         <article class="ledger-case carousel-slide" data-project="veilrag" aria-labelledby="title-veilrag">
           <figure class="project-cover cover-veilrag">
-            <figcaption data-i18n="projects.veilrag.summary">Salida de prueba en local (v0.1)</figcaption>
+            <figcaption data-i18n="projects.veilrag.summary">Salida en local (v0.1): 0 archivos con error de lectura y 18 hallazgos detectados.</figcaption>
           </figure>
           <div class="ledger-copy" id="proj-veilrag">
             <p class="project-meta"><span data-i18n="projects.veilrag.meta">Código abierto</span> <span class="project-status" data-i18n="projects.veilrag.status">En desarrollo (v0.1)</span></p>
@@ -274,7 +414,7 @@ NIF: 2
 NUSS: 2
 </span>Total findings: 18
 Status: <strong>COMPLETE</strong></pre>
-              <figcaption class="artifact-note" data-i18n="projects.veilrag.note">Salida de la herramienta con 18 archivos sintéticos.</figcaption>
+              <figcaption class="artifact-note" data-i18n="projects.veilrag.note">Prueba local con 18 archivos sintéticos. «Files requiring review: 0» indica que todos se pudieron leer por completo (0 ilegibles, no soportados o truncados), no que carezcan de datos sensibles (18 hallazgos).</figcaption>
             </figure>
 
             <div id="vr-roadmap" class="ledger-artifact roadmap" hidden>
@@ -290,122 +430,6 @@ Status: <strong>COMPLETE</strong></pre>
               <p class="roadmap-after" data-i18n="projects.veilrag.next">Después de la v1.0 se prevén conectores en la nube y seguimiento en tiempo real de agentes y MCP.</p>
             </div>
           </div>
-        </article>
-
-        <!-- DyslexiAssist -->
-        <article class="ledger-case carousel-slide" data-project="dyslexi" aria-labelledby="title-dyslexiassist">
-          <figure class="project-cover cover-dyslexi">
-            <div class="reader-window">
-              <img src="assets/dyslexiassist-preview.png" width="1789" height="801" draggable="false"
-                alt="Lector de DyslexiAssist con sílabas por colores y opciones para explicar y escuchar una palabra."
-                data-i18n-alt="projects.dyslexi.imageAlt">
-            </div>
-            <figcaption data-i18n="projects.dyslexi.caption">Interfaz real de DyslexiAssist en producción</figcaption>
-          </figure>
-          <div class="ledger-copy" id="proj-dyslexiassist">
-            <p class="project-meta" data-i18n="projects.dyslexi.meta">TFG de Ingeniería Informática</p>
-            <h3 id="title-dyslexiassist" class="project-title" data-i18n="projects.dyslexi.title">DyslexiAssist</h3>
-            <p class="project-hook" data-i18n="projects.dyslexi.hook">Pensado para que una palabra difícil no obligue a abandonar la frase.</p>
-            <p class="project-desc" data-i18n="projects.dyslexi.desc">Creé un lector para personas con dislexia que permite escuchar una palabra, verla por sílabas o pedir una explicación sin perder el hilo del texto.</p>
-            <p class="project-result">
-              <strong data-i18n="projects.dyslexi.resultValue">10/10 en el TFG</strong><span class="project-result-context" data-i18n="projects.dyslexi.resultContext">, con la aplicación real desplegada en producción.</span>
-            </p>
-            <p class="project-stack" data-i18n="projects.dyslexi.stack">Python, APIs de IA y adaptación de textos.</p>
-            <div class="demo-actions">
-              <a
-                href="https://dislexiassist.vercel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-primary btn-sm"
-              >
-                <span data-i18n="projects.dyslexi.demoCta">Abrir demo</span>
-                <span aria-hidden="true">↗</span>
-                <span class="sr-only" data-i18n="aria.newTab"> (abre en una nueva pestaña)</span>
-              </a>
-              <details class="demo-credentials">
-                <summary class="demo-cred-label" data-i18n="projects.dyslexi.demoAccess">Datos de acceso</summary>
-                <div class="demo-cred-items">
-                  <span class="demo-cred-pair">
-                    <span class="demo-cred-key" data-i18n="projects.dyslexi.demoUserLabel">Usuario:</span>
-                    <code class="demo-cred-val">demo@dislexiassist.com</code>
-                    <button type="button" class="cred-copy-btn" data-copy="demo@dislexiassist.com" data-i18n="projects.dyslexi.copy" aria-label="Copiar usuario demo" data-i18n-aria="aria.copyDemoUser">Copiar</button>
-                  </span>
-                  <span class="demo-cred-pair">
-                    <span class="demo-cred-key" data-i18n="projects.dyslexi.demoPassLabel">Contraseña:</span>
-                    <code class="demo-cred-val">demo_dislexiassist</code>
-                    <button type="button" class="cred-copy-btn" data-copy="demo_dislexiassist" data-i18n="projects.dyslexi.copy" aria-label="Copiar contraseña demo" data-i18n-aria="aria.copyDemoPass">Copiar</button>
-                  </span>
-                </div>
-              </details>
-            </div>
-            <details class="case-more">
-              <summary data-i18n="projects.labels.more">Detalles del proyecto</summary>
-              <dl class="case-details">
-                <div class="case-detail-item">
-                  <dt data-i18n="projects.labels.problem">Problema</dt>
-                  <dd data-i18n="projects.dyslexi.problem">Los textos digitales estándar dificultan la decodificación y el ritmo de lectura en personas con dislexia por la densidad visual y la falta de ayudas integradas.</dd>
-                </div>
-                <div class="case-detail-item">
-                  <dt data-i18n="projects.labels.contribution">Mi aportación</dt>
-                  <dd data-i18n="projects.dyslexi.contribution">Diseñé y desarrollé la aplicación de extremo a extremo como TFG: lector adaptable, segmentación silábica por colores, lectura en voz alta y explicaciones por palabra.</dd>
-                </div>
-                <div class="case-detail-item">
-                  <dt data-i18n="projects.labels.decisions">Decisiones técnicas</dt>
-                  <dd data-i18n="projects.dyslexi.decisions">Conecté el backend en Python con APIs de IA para explicar palabras en contexto. Cada lector puede ajustar las ayudas visuales.</dd>
-                </div>
-              </dl>
-            </details>
-          </div>
-
-          <figure class="project-showcase ledger-artifact" aria-label="Vista previa de DyslexiAssist" data-i18n-aria="aria.dyslexiPreview">
-            <div class="showcase-bar">
-              <div class="segments showcase-tabs" role="group" aria-label="Vista de DyslexiAssist" data-i18n-aria="projects.dyslexi.viewMode" hidden>
-                <button type="button" aria-pressed="true" data-i18n="projects.dyslexi.tabReader">Probar lector</button>
-                <button type="button" aria-pressed="false" data-i18n="projects.dyslexi.tabCapture">Captura real</button>
-              </div>
-            </div>
-
-            <div class="showcase-panel" id="dyslexi-panel-reader">
-              <div class="reader" hidden>
-                <div class="reader-toolbar">
-                  <span class="reader-label" data-i18n="projects.dyslexi.mode">Modo de lectura</span>
-                  <div class="segments segments-compact" role="group" data-i18n-aria="projects.dyslexi.mode" aria-label="Modo de lectura">
-                    <button type="button" aria-pressed="false" data-i18n="projects.dyslexi.original">Original</button>
-                    <button type="button" aria-pressed="true" data-i18n="projects.dyslexi.adapted">Por sílabas</button>
-                  </div>
-                </div>
-                <p id="reading-sample"></p>
-                <p class="reading-tip" data-i18n="projects.dyslexi.tip">Elige una palabra subrayada para ver qué significa.</p>
-                <div class="word-help" aria-live="polite">
-                  <strong id="word"></strong>
-                  <span id="definition"></span>
-                </div>
-              </div>
-            </div>
-
-            <div class="showcase-panel" id="dyslexi-panel-capture">
-              <div class="project-showcase-frame">
-                <img
-                  src="assets/dyslexiassist-preview.png"
-                  alt="Lector de DyslexiAssist con sílabas por colores y opciones para explicar y escuchar una palabra."
-                  data-i18n-alt="projects.dyslexi.imageAlt"
-                  class="project-showcase-img"
-                  width="1789"
-                  height="801"
-                  loading="lazy"
-                  decoding="async"
-                >
-              </div>
-              <div class="capture-caption">
-                <span data-i18n="projects.dyslexi.caption">Interfaz real de DyslexiAssist en producción</span>
-                <a href="assets/dyslexiassist-preview.png" target="_blank" rel="noopener noreferrer" class="showcase-full-link">
-                  <span data-i18n="projects.dyslexi.fullSize">Ampliar captura</span>
-                  <span aria-hidden="true">↗</span>
-                  <span class="sr-only" data-i18n="aria.newTab"> (abre en una nueva pestaña)</span>
-                </a>
-              </div>
-            </div>
-          </figure>
         </article>
 
         <!-- Norway economic analysis -->
@@ -539,7 +563,7 @@ Status: <strong>COMPLETE</strong></pre>
           <figure class="project-cover cover-dxc">
             <figcaption>
               <strong data-i18n="projects.dxc.flowTitle">Arquitectura Medallion</strong>
-              <span data-i18n="projects.dxc.flowSubtitle">Flujo de datos en Snowflake y Power BI</span>
+              <span data-i18n="projects.dxc.flowSubtitle">Flujo de datos de formación en Snowflake y Power BI</span>
             </figcaption>
             <ol class="medallion-flow">
               <li class="stage-bronze">
@@ -556,14 +580,14 @@ Status: <strong>COMPLETE</strong></pre>
               </li>
               <li class="stage-bi">
                 <strong>Power BI</strong>
-                <span data-i18n="projects.dxc.stageBi">Paneles ejecutivos alimentados desde Gold, sin limpiezas manuales previas.</span>
+                <span data-i18n="projects.dxc.stageBi">Paneles ejecutivos de ejemplo alimentados desde Gold, sin limpiezas manuales previas.</span>
               </li>
             </ol>
           </figure>
           <div class="ledger-copy" id="proj-dxc">
-            <p class="project-meta" data-i18n="projects.dxc.meta">DXC Technology, 2026</p>
+            <p class="project-meta" data-i18n="projects.dxc.meta">DXC Technology · Formación, 2026</p>
             <h3 id="title-dxc" class="project-title" data-i18n="projects.dxc.title">Pipeline en Snowflake</h3>
-            <p class="project-desc" data-i18n="projects.dxc.desc">Implementé un pipeline completo en Snowflake (Bronze, Silver y Gold) y el modelo de indicadores que alimenta paneles ejecutivos en Power BI, sustituyendo limpiezas manuales sobre datos operacionales fragmentados.</p>
+            <p class="project-desc" data-i18n="projects.dxc.desc">Implementé un pipeline completo de formación en Snowflake (Bronze, Silver y Gold) y el modelo de indicadores para paneles en Power BI durante un bootcamp de ingeniería de datos, practicando ingesta, calidad y modelado sobre datos operacionales simulados.</p>
             <p class="project-stack" data-i18n="projects.dxc.stack">Snowflake, SQL, Power BI y arquitectura Medallion.</p>
           </div>
         </article>
@@ -572,8 +596,8 @@ Status: <strong>COMPLETE</strong></pre>
           </div>
 
           <nav class="project-index" aria-label="Proyectos" data-i18n-aria="projects.heading">
-            <a href="#proj-veilrag">VeilRAG</a>
             <a href="#proj-dyslexiassist">DyslexiAssist</a>
+            <a href="#proj-veilrag">VeilRAG</a>
             <a href="#proj-norway"><span data-i18n="projects.norway.short">Noruega</span></a>
             <a href="#proj-dxc">Snowflake</a>
           </nav>
@@ -624,6 +648,7 @@ Status: <strong>COMPLETE</strong></pre>
                 <span>2023</span>
                 <span>2024</span>
                 <span>2025</span>
+                <span>2026</span>
                 <span class="chrono-now" data-i18n="timeline.now">Hoy</span>
               </div>
               <div class="chrono-tracks">
@@ -651,7 +676,7 @@ Status: <strong>COMPLETE</strong></pre>
             <ol class="timeline-rail">
               <li class="timeline-card">
                 <div class="timeline-card-top">
-                  <span class="timeline-pill">2026</span>
+                  <span class="timeline-pill" data-i18n="timeline.dxc.date">Feb–may 2026</span>
                   <span class="timeline-org">DXC Technology</span>
                 </div>
                 <h3 class="timeline-role" data-i18n="timeline.dxc.role">Data Engineering Intern</h3>
@@ -660,7 +685,7 @@ Status: <strong>COMPLETE</strong></pre>
 
               <li class="timeline-card">
                 <div class="timeline-card-top">
-                  <span class="timeline-pill">2025–2026</span>
+                  <span class="timeline-pill" data-i18n="timeline.mediateca.date">Sep 2025–feb 2026</span>
                   <span class="timeline-org" data-i18n="timeline.mediateca.org">Universidad de Alicante</span>
                 </div>
                 <h3 class="timeline-role" data-i18n="timeline.mediateca.role">Soporte técnico en Mediateca</h3>
@@ -693,6 +718,16 @@ Status: <strong>COMPLETE</strong></pre>
 
               <p class="education-grades" data-i18n="education.degree.grades">Saqué un 10 en los dos TFG, y el de ADE además con Matrícula de Honor.</p>
             </article>
+
+            <article class="education-card">
+              <div class="education-card-top">
+                <span class="education-pill" data-i18n="education.erasmus.date">Otoño 2024</span>
+                <span class="education-org" data-i18n="education.erasmus.org">NTNU · Trondheim, Noruega</span>
+              </div>
+
+              <h3 class="education-title" data-i18n="education.erasmus.role">Intercambio Erasmus</h3>
+              <p class="education-desc" data-i18n="education.erasmus.desc">Semestre de intercambio en la Norwegian University of Science and Technology (NTNU).</p>
+            </article>
           </div>
         </div>
       </div>
@@ -703,7 +738,7 @@ Status: <strong>COMPLETE</strong></pre>
       <div class="container about-grid">
         <div class="about-lead">
           <h2 class="section-title" data-i18n="about.heading">Sobre mí</h2>
-          <p class="about-bio" data-i18n="about.bio1">Estudié Informática y ADE en la Universidad de Alicante. Para enseñar cómo funciona el lector que programé en un TFG, elegí un texto sobre el país que investigué en el otro, Noruega.</p>
+          <p class="about-bio" data-i18n="about.bio1">Estudié Informática y ADE en la Universidad de Alicante, con un semestre Erasmus en la NTNU (Trondheim, Noruega). Para enseñar cómo funciona el lector que programé en un TFG, elegí un texto sobre el país que investigué en el otro.</p>
           <p class="about-bio" data-i18n="about.bio2">Desde 2021 también arbitro partidos de fútbol federado. En el campo he aprendido a decidir bajo presión, explicar mis decisiones y resolver desacuerdos.</p>
 
           <dl class="about-facts">
@@ -713,7 +748,7 @@ Status: <strong>COMPLETE</strong></pre>
             </div>
             <div class="fact-item">
               <dt data-i18n="about.factLocationLabel">Ubicación</dt>
-              <dd data-i18n="about.factLocationValue">Alicante, España.</dd>
+              <dd data-i18n="about.factLocationValue">Alicante, España · Abierto a reubicación.</dd>
             </div>
           </dl>
         </div>
@@ -721,11 +756,11 @@ Status: <strong>COMPLETE</strong></pre>
         <div class="about-skills" role="region" aria-label="Competencias técnicas y de negocio" data-i18n-aria="aria.skills">
           <div class="skill-group">
             <h3 class="skill-group-title" data-i18n="skills.dataTitle">Datos e ingeniería</h3>
-            <p class="skill-group-body" data-i18n="skills.dataBody">Python, SQL, Snowflake, Power BI, arquitectura Medallion, pipelines de datos, Machine Learning, APIs de LLM, Git y DevOps.</p>
+            <p class="skill-group-body" data-i18n="skills.dataBody">Python, SQL, Snowflake, Power BI, arquitectura Medallion, pipelines de datos, Machine Learning, APIs de LLM, Docker, Git y CI/CD.</p>
           </div>
           <div class="skill-group">
             <h3 class="skill-group-title" data-i18n="skills.csTitle">Ingeniería informática</h3>
-            <p class="skill-group-body" data-i18n="skills.csBody">Sistemas inteligentes, gestión de bases de datos, estructuras de datos y programación orientada a objetos.</p>
+            <p class="skill-group-body" data-i18n="skills.csBody">React, TypeScript, FastAPI, PostgreSQL, sistemas inteligentes, estructuras de datos y tests automatizados.</p>
           </div>
           <div class="skill-group">
             <h3 class="skill-group-title" data-i18n="skills.bizTitle">Negocio y finanzas</h3>
@@ -749,12 +784,17 @@ Status: <strong>COMPLETE</strong></pre>
 
           <div class="contact-links">
             <a
-              href="assets/CV_Pablo_Garcia_Medina.pdf"
-              download="CV_Pablo_Garcia_Medina.pdf"
+              href="assets/CV_Pablo_Garcia_Medina_ES.pdf"
+              download="CV_Pablo_Garcia_Medina_ES.pdf"
               class="ext-link"
+              data-cv-link
             >
               <span data-i18n="contact.cvLink">CV (PDF)</span>
               <span aria-hidden="true">↓</span>
+            </a>
+            <a href="https://github.com/pgm142-ua" target="_blank" rel="noopener noreferrer" class="ext-link">
+              GitHub <span aria-hidden="true">↗</span>
+              <span class="sr-only" data-i18n="aria.newTab"> (abre en una nueva pestaña)</span>
             </a>
             <a href="https://linkedin.com/in/pablo-garcia-medina" target="_blank" rel="noopener noreferrer" class="ext-link">
               LinkedIn <span aria-hidden="true">↗</span>

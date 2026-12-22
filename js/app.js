@@ -98,6 +98,14 @@
       if (val !== null) el.setAttribute('alt', val);
     });
 
+    document.querySelectorAll('[data-cv-link]').forEach(function (el) {
+      const href = el.getAttribute('href') || '';
+      const prefix = href.indexOf('../assets/') === 0 ? '../assets/' : 'assets/';
+      const file = lang === 'es' ? 'CV_Pablo_Garcia_Medina_ES.pdf' : 'CV_Pablo_Garcia_Medina.pdf';
+      el.setAttribute('href', prefix + file);
+      el.setAttribute('download', file);
+    });
+
     if (langToggleBtn) {
       langToggleBtn.setAttribute('data-current-lang', lang);
       if (dict.aria && dict.aria.langToggle) {
@@ -122,9 +130,28 @@
     syncMobileMenuLabel();
   }
 
+  function navigateLanguage(nextLang) {
+    try {
+      localStorage.setItem('pgm_lang', nextLang);
+    } catch (e) {}
+
+    if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+      const hash = window.location.hash || '';
+      const targetPath = nextLang === 'en' ? '/en/' : '/';
+      const currentPath = window.location.pathname;
+      const isEnPath = /^\/en(\/|$)/.test(currentPath);
+      if ((nextLang === 'en' && !isEnPath) || (nextLang === 'es' && isEnPath)) {
+        window.location.assign(targetPath + hash);
+        return;
+      }
+    }
+
+    applyLanguage(nextLang, true);
+  }
+
   if (langToggleBtn) {
     langToggleBtn.addEventListener('click', function () {
-      applyLanguage(currentLang === 'es' ? 'en' : 'es', true);
+      navigateLanguage(currentLang === 'es' ? 'en' : 'es');
     });
   }
 

@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pablo García Medina · Computer Engineering, Data &amp; AI</title>
+  <meta name="description" content="Portfolio of Pablo García Medina. Dual degree in Computer Engineering and Business Administration in Alicante. Snowflake data pipelines and accessible AI apps like DyslexiAssist.">
+  <link rel="canonical" href="https://web-portfolio-dyslexi-app.vercel.app/en/">
+  <link rel="alternate" hreflang="es" href="https://web-portfolio-dyslexi-app.vercel.app/">
+  <link rel="alternate" hreflang="en" href="https://web-portfolio-dyslexi-app.vercel.app/en/">
+  <link rel="alternate" hreflang="x-default" href="https://web-portfolio-dyslexi-app.vercel.app/">
+  <link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
+  <meta name="theme-color" content="#0D1417">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pablo García Medina">
+  <meta property="og:title" content="Pablo García Medina · Computer Engineering, Data &amp; AI">
+  <meta property="og:description" content="Portfolio of Pablo García Medina. Dual degree in Computer Engineering and Business Administration in Alicante. Snowflake data pipelines and accessible AI apps like DyslexiAssist.">
+  <meta property="og:url" content="https://web-portfolio-dyslexi-app.vercel.app/en/">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:image" content="https://web-portfolio-dyslexi-app.vercel.app/assets/og-image-en.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Pablo García Medina · Data &amp; software engineering with a business mindset">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pablo García Medina · Computer Engineering, Data &amp; AI">
+  <meta name="twitter:description" content="Portfolio of Pablo García Medina. Dual degree in Computer Engineering and Business Administration in Alicante. Snowflake data pipelines and accessible AI apps like DyslexiAssist.">
+  <meta name="twitter:image" content="https://web-portfolio-dyslexi-app.vercel.app/assets/og-image-en.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/styles.css">
+  <noscript>
+    <style>
+      .header-controls, .cred-copy-btn, .copy-email-btn { display: none; }
+      .header-inner { flex-wrap: wrap; gap: 0.5rem; }
+      .primary-nav { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; }
+      .site-header { position: static; }
+    </style>
+  </noscript>
+
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var queryLang = params.get('lang');
+        if (queryLang === 'en' || queryLang === 'es') {
+          document.documentElement.setAttribute('lang', queryLang);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skip">Skip to main content</a>
+
+  <!-- Single-line sticky navigation -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-wordmark" aria-label="Pablo García Medina, home" data-i18n-aria="aria.brandHome">
+        Pablo García Medina
+      </a>
+
+      <nav class="primary-nav" aria-label="Main navigation" data-i18n-aria="aria.primaryNav">
+        <a href="#proyectos" data-i18n="nav.projects">Projects</a>
+        <a href="#trayectoria" data-i18n="nav.experience">Experience</a>
+        <a href="#sobre-mi" data-i18n="nav.about">About</a>
+        <a href="#contacto" data-i18n="nav.contact">Contact</a>
+      </nav>
+
+      <div class="header-controls">
+        <button
+          type="button"
+          class="lang-toggle"
+          id="lang-toggle"
+          aria-label="Switch language to Spanish"
+          title="Switch language to Spanish"
+          data-current-lang="en"
+        >
+          <svg class="lang-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M2 12h20"></path>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <span class="lang-pill" data-lang-indicator="es">ES</span>
+          <span class="lang-pill is-active" data-lang-indicator="en">EN</span>
+        </button>
+
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line class="menu-line menu-line-top" x1="3" y1="7" x2="21" y2="7"></line>
+            <line class="menu-line menu-line-bottom" x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-drawer" id="mobile-drawer" aria-label="Main navigation" data-i18n-aria="aria.primaryNav" hidden>
+      <div class="container mobile-drawer-inner">
+        <a href="#proyectos" data-i18n="nav.projects">Projects</a>
+        <a href="#trayectoria" data-i18n="nav.experience">Experience</a>
+        <a href="#sobre-mi" data-i18n="nav.about">About</a>
+        <a href="#contacto" data-i18n="nav.contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <!-- Introduction -->
+    <section class="hero" id="top">
+      <div class="container">
+        <div class="hero-band">
+          <div class="hero-copy">
+            <h1 class="hero-title" data-i18n="hero.title">Data &amp; software engineering with a business mindset.</h1>
+            <p class="hero-subtitle" data-i18n="hero.subtitle">I’m Pablo García Medina, a computer engineer and business graduate. I develop AI applications and build data pipelines in Snowflake.</p>
+            <div class="hero-action">
+              <a href="#proyectos" class="btn-primary"><span data-i18n="hero.cta">View projects</span><span aria-hidden="true">↓</span></a>
+              <a
+                href="../assets/CV_Pablo_Garcia_Medina.pdf"
+                download="CV_Pablo_Garcia_Medina.pdf"
+                class="text-link"
+                data-cv-link
+                data-i18n="hero.cvCta"
+              >Download CV (PDF)</a>
+            </div>
+            <p class="hero-now"><span data-i18n="projects.veilrag.current">I’m working on</span> <a href="#proj-veilrag">VeilRAG</a>, <span data-i18n="projects.veilrag.tagline">an offline personal data scanner in Rust</span>.</p>
+          </div>
+
+          <figure class="hero-portrait" aria-label="Portrait of Pablo García Medina" data-i18n-aria="aria.portrait">
+            <picture>
+              <source srcset="../assets/portrait-cutout.webp" type="image/webp">
+              <img
+                src="../assets/portrait-cutout.png"
+                alt="Pablo García Medina"
+                class="portrait-img"
+                id="portrait-img"
+                width="717"
+                height="896"
+                loading="eager"
+                decoding="async"
+                fetchpriority="high"
+                onerror="this.hidden=true; document.getElementById('portrait-placeholder').hidden=false;"
+              >
+            </picture>
+            <div class="portrait-placeholder" id="portrait-placeholder" hidden>
+              <span class="portrait-initials" aria-hidden="true">PGM</span>
+              <span class="portrait-caption" data-i18n="hero.portraitNote">Computer Engineering &amp; Business in Alicante</span>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="projects-section" id="proyectos">
+      <div class="container">
+        <div
+          class="projects-carousel"
+          id="projects-carousel"
+          data-projects-carousel
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Projects carousel"
+          data-i18n-aria="aria.projectsCarousel"
+        >
+          <div class="section-header">
+            <h2 class="section-title" data-i18n="projects.heading">Projects</h2>
+            <div class="carousel-controls">
+              <div class="carousel-meta">
+                <p class="carousel-count" aria-hidden="true">
+                  <strong data-carousel-current>01</strong> / <span data-carousel-total>04</span>
+                </p>
+              </div>
+              <div class="carousel-arrows">
+                <button
+                  type="button"
+                  class="carousel-arrow"
+                  data-carousel-prev
+                  aria-label="Previous project"
+                  data-i18n-aria="aria.prevProject"
+                >
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 12H4m7-7-7 7 7 7"/>
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  class="carousel-arrow"
+                  data-carousel-next
+                  aria-label="Next project"
+                  data-i18n-aria="aria.nextProject"
+                >
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 12h16m-7-7 7 7-7 7"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-viewport" data-carousel-viewport>
+            <div class="carousel-track" data-carousel-track>
+
+        <!-- DyslexiAssist -->
+        <article class="ledger-case carousel-slide" data-project="dyslexi" aria-labelledby="title-dyslexiassist">
+          <figure class="project-cover cover-dyslexi">
+            <div class="reader-window">
+              <picture>
+                <source srcset="../assets/dyslexiassist-preview.webp" type="image/webp">
+                <img src="../assets/dyslexiassist-preview.png" width="1789" height="801" draggable="false"
+                  alt="DyslexiAssist reader with colour-coded syllables and options to explain and listen to a word."
+                  data-i18n-alt="projects.dyslexi.imageAlt">
+              </picture>
+            </div>
+            <figcaption data-i18n="projects.dyslexi.caption">Live DyslexiAssist interface in production</figcaption>
+          </figure>
+          <div class="ledger-copy" id="proj-dyslexiassist">
+            <p class="project-meta" data-i18n="projects.dyslexi.meta">Computer Engineering thesis</p>
+            <h3 id="title-dyslexiassist" class="project-title" data-i18n="projects.dyslexi.title">DyslexiAssist</h3>
+            <p class="project-hook" data-i18n="projects.dyslexi.hook">Built so that one hard word doesn’t force you to abandon the sentence.</p>
+            <p class="project-desc" data-i18n="projects.dyslexi.desc">I built a reader that lets people with dyslexia hear a word, see its syllables in colour or get an explanation without losing their place.</p>
+            <p class="project-result">
+              <strong data-i18n="projects.dyslexi.resultValue">10/10 thesis grade</strong><span class="project-result-context" data-i18n="projects.dyslexi.resultContext">, with the live app deployed in production.</span>
+            </p>
+            <p class="project-stack" data-i18n="projects.dyslexi.stack">React, TypeScript, FastAPI, PostgreSQL, Docker, tests, CI, and AI APIs.</p>
+            <div class="project-links">
+              <a
+                href="https://dislexiassist.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-ext-link"
+              >
+                <span data-i18n="projects.dyslexi.demoCta">Open live demo</span>
+                <span aria-hidden="true">↗</span>
+                <span class="sr-only" data-i18n="aria.newTab"> (opens in a new tab)</span>
+              </a>
+            </div>
+            <div class="demo-actions">
+              <a
+                href="https://dislexiassist.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary btn-sm"
+              >
+                <span data-i18n="projects.dyslexi.demoCta">Open live demo</span>
+                <span aria-hidden="true">↗</span>
+                <span class="sr-only" data-i18n="aria.newTab"> (opens in a new tab)</span>
+              </a>
+              <details class="demo-credentials">
+                <summary class="demo-cred-label" data-i18n="projects.dyslexi.demoAccess">Login details</summary>
+                <div class="demo-cred-items">
+                  <span class="demo-cred-pair">
+                    <span class="demo-cred-key" data-i18n="projects.dyslexi.demoUserLabel">Email:</span>
+                    <code class="demo-cred-val">demo@dislexiassist.com</code>
+                    <button type="button" class="cred-copy-btn" data-copy="demo@dislexiassist.com" data-i18n="projects.dyslexi.copy" aria-label="Copy demo email" data-i18n-aria="aria.copyDemoUser">Copy</button>
+                  </span>
+                  <span class="demo-cred-pair">
+                    <span class="demo-cred-key" data-i18n="projects.dyslexi.demoPassLabel">Password:</span>
+                    <code class="demo-cred-val">demo_dislexiassist</code>
+                    <button type="button" class="cred-copy-btn" data-copy="demo_dislexiassist" data-i18n="projects.dyslexi.copy" aria-label="Copy demo password" data-i18n-aria="aria.copyDemoPass">Copy</button>
+                  </span>
+                </div>
+              </details>
+            </div>
+            <details class="case-more">
+              <summary data-i18n="projects.labels.more">Project details</summary>
+              <dl class="case-details">
+                <div class="case-detail-item">
+                  <dt data-i18n="projects.labels.problem">Problem</dt>
+                  <dd data-i18n="projects.dyslexi.problem">Standard digital texts hinder decoding and reading rhythm for people with dyslexia due to visual density and the lack of built-in reading aids.</dd>
+                </div>
+                <div class="case-detail-item">
+                  <dt data-i18n="projects.labels.contribution">My contribution</dt>
+                  <dd data-i18n="projects.dyslexi.contribution">Designed and built the application end-to-end as my thesis: adaptive reader, colour-coded syllable segmentation, text-to-speech and per-word explanations.</dd>
+                </div>
+                <div class="case-detail-item">
+                  <dt data-i18n="projects.labels.decisions">Key technical decisions</dt>
+                  <dd data-i18n="projects.dyslexi.decisions">React and TypeScript frontend paired with a Python/FastAPI backend and PostgreSQL, connected to AI APIs for contextual word explanations. Packaged with Docker, automated tests, and GitHub Actions CI.</dd>
+                </div>
+              </dl>
+            </details>
+          </div>
+
+          <figure class="project-showcase ledger-artifact" aria-label="DyslexiAssist preview" data-i18n-aria="aria.dyslexiPreview">
+            <div class="showcase-bar">
+              <div class="segments showcase-tabs" role="group" aria-label="DyslexiAssist view" data-i18n-aria="projects.dyslexi.viewMode" hidden>
+                <button type="button" aria-pressed="true" data-i18n="projects.dyslexi.tabReader">Try reader</button>
+                <button type="button" aria-pressed="false" data-i18n="projects.dyslexi.tabCapture">App screenshot</button>
+              </div>
+            </div>
+
+            <div class="showcase-panel" id="dyslexi-panel-reader">
+              <div class="reader" hidden>
+                <div class="reader-toolbar">
+                  <span class="reader-label" data-i18n="projects.dyslexi.mode">Reading mode</span>
+                  <div class="segments segments-compact" role="group" data-i18n-aria="projects.dyslexi.mode" aria-label="Reading mode">
+                    <button type="button" aria-pressed="false" data-i18n="projects.dyslexi.original">Original</button>
+                    <button type="button" aria-pressed="true" data-i18n="projects.dyslexi.adapted">Syllables</button>
+                  </div>
+                </div>
+                <p id="reading-sample"></p>
+                <p class="reading-tip" data-i18n="projects.dyslexi.tip">Select an underlined word to see its meaning.</p>
+                <div class="word-help" aria-live="polite">
+                  <strong id="word"></strong>
+                  <span id="definition"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="showcase-panel" id="dyslexi-panel-capture">
+              <div class="project-showcase-frame">
+                <picture>
+                  <source srcset="../assets/dyslexiassist-preview.webp" type="image/webp">
+                  <img
+                    src="../assets/dyslexiassist-preview.png"
+                    alt="DyslexiAssist reader with colour-coded syllables and options to explain and listen to a word."
+                    data-i18n-alt="projects.dyslexi.imageAlt"
+                    class="project-showcase-img"
+                    width="1789"
+                    height="801"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </picture>
+              </div>
+              <div class="capture-caption">
+                <span data-i18n="projects.dyslexi.caption">Live DyslexiAssist interface in production</span>
+                <a href="../assets/dyslexiassist-preview.webp" target="_blank" rel="noopener noreferrer" class="showcase-full-link">
+                  <span data-i18n="projects.dyslexi.fullSize">Enlarge screenshot</span>
+                  <span aria-hidden="true">↗</span>
+                  <span class="sr-only" data-i18n="aria.newTab"> (opens in a new tab)</span>
+                </a>
+              </div>
+            </div>
+          </figure>
+        </article>
+
+        <!-- VeilRAG -->
+        <article class="ledger-case carousel-slide" data-project="veilrag" aria-labelledby="title-veilrag">
+          <figure class="project-cover cover-veilrag">
+            <figcaption data-i18n="projects.veilrag.summary">Local output (v0.1): 0 unreadable files and 18 PII findings detected.</figcaption>
+          </figure>
+          <div class="ledger-copy" id="proj-veilrag">
+            <p class="project-meta"><span data-i18n="projects.veilrag.meta">Open source</span> <span class="project-status" data-i18n="projects.veilrag.status">In development (v0.1)</span></p>
+            <h3 id="title-veilrag" class="project-title">VeilRAG</h3>
+            <p class="project-hook" data-i18n="projects.veilrag.hook">Personal data is flagged before documents are indexed, not after the AI has already read them.</p>
+            <p class="project-desc" data-i18n="projects.veilrag.desc">I’m building a Rust tool that detects personal data in text, CSV and JSON files before they reach an AI system. All scanning runs locally.</p>
+            <p class="project-result">
+              <strong data-i18n="projects.veilrag.resultValue">18 synthetic files scanned</strong> <span class="project-result-context" data-i18n="projects.veilrag.resultContext">in a local test with no real data.</span>
+            </p>
+            <p class="project-stack" data-i18n="projects.veilrag.stack">Rust, privacy, GDPR, RAG, and security.</p>
+            <div class="project-links">
+              <a href="https://github.com/veilRAG/veilrag" target="_blank" rel="noopener noreferrer" class="project-ext-link">
+                <span data-i18n="projects.veilrag.repo">GitHub</span>
+                <span aria-hidden="true">↗</span>
+                <span class="sr-only" data-i18n="aria.newTab"> (opens in a new tab)</span>
+              </a>
+            </div>
+            <details class="case-more">
+              <summary data-i18n="projects.labels.more">Project details</summary>
+              <dl class="case-details">
+                <div class="case-detail-item">
+                  <dt data-i18n="projects.labels.problem">Problem</dt>
+                  <dd data-i18n="projects.veilrag.problem">Documents fed into a RAG system often contain personal data and secrets that nobody has reviewed. Once indexed, they can appear in model responses, and it can be hard to prove what each system received.</dd>
+                </div>
+                <div class="case-detail-item">
+                  <dt data-i18n="projects.veilrag.goals">Plans for v1.0</dt>
+                  <dd>
+                    <ul>
+                      <li data-i18n="projects.veilrag.detect">Detect and validate Spanish IDs, tax and social security numbers, IBANs, payment cards, phone numbers and emails. Flag possible health or trade union data (GDPR Article 9), API keys, tokens and passwords.</li>
+                      <li data-i18n="projects.veilrag.sanitize">Replace sensitive data with placeholders such as [DNI_1].</li>
+                      <li data-i18n="projects.veilrag.verify">Use an optionally signed SHA-256 manifest to confirm that the files sent to the AI match the reviewed files.</li>
+                      <li data-i18n="projects.veilrag.formats">Read PDF, Word, Excel and ZIP files safely and flag any files that could not be analysed.</li>
+                      <li data-i18n="projects.veilrag.reports">Display results in a local web dashboard and printable reports.</li>
+                      <li data-i18n="projects.veilrag.release">Ship a single binary for Linux, Windows and macOS with an SBOM and verifiable builds.</li>
+                    </ul>
+                  </dd>
+                </div>
+                <div class="case-detail-item">
+                  <dt data-i18n="projects.labels.decisions">Key technical decisions</dt>
+                  <dd data-i18n="projects.veilrag.decisions">A Rust core without unsafe code, isolated extractors with memory and time limits, ZIP bomb protection, fuzz testing, public accuracy and performance benchmarks and strict dependency controls.</dd>
+                </div>
+                <div class="case-detail-item">
+                  <dt data-i18n="projects.veilrag.futureTitle">Beyond v1</dt>
+                  <dd data-i18n="projects.veilrag.future">Optional Google Drive, SharePoint, Notion and S3 connectors to check which documents each RAG system has indexed, plus a proxy for LLMs and MCP servers to log what data each agent accesses in real time.</dd>
+                </div>
+              </dl>
+            </details>
+          </div>
+
+          <div class="vr-artifact">
+            <div class="segments" role="group" hidden aria-label="VeilRAG view" data-i18n-aria="projects.veilrag.view">
+              <button type="button" aria-pressed="true" aria-controls="vr-demo" data-i18n="projects.veilrag.demo">How it works</button>
+              <button type="button" aria-pressed="false" aria-controls="vr-roadmap" data-i18n="projects.veilrag.roadmap">Roadmap</button>
+            </div>
+            <figure id="vr-demo" class="ledger-artifact terminal" aria-label="Example of using VeilRAG in the terminal" data-i18n-aria="projects.veilrag.example">
+<pre lang="en"><span class="t-cmd"><span aria-hidden="true">$ </span>veilrag scan evaluation-v1</span>
+Files discovered: 18
+Files analyzed: 18
+Files requiring review: 0
+<span class="scan-breakdown">Files unreadable: 0
+Files unsupported: 0
+Files truncated: 0
+DNI: 2
+Email: 2
+Spanish phone: 2
+IBAN: 2
+NIE: 2
+Payment card: 2
+CIF: 2
+NIF: 2
+NUSS: 2
+</span>Total findings: 18
+Status: <strong>COMPLETE</strong></pre>
+              <figcaption class="artifact-note" data-i18n="projects.veilrag.note">Local test with 18 synthetic files. "Files requiring review: 0" means every file was fully readable (0 unreadable, unsupported, or truncated), not that it was free of sensitive data (18 findings).</figcaption>
+            </figure>
+
+            <div id="vr-roadmap" class="ledger-artifact roadmap" hidden>
+              <p class="roadmap-title" data-i18n="projects.veilrag.roadmapTitle">Roadmap to v1.0</p>
+              <ol>
+                <li class="is-now"><b>v0.1</b><span><span data-i18n="projects.veilrag.engine">Text scanner for Spanish IDs, IBANs and cards</span> <span class="roadmap-now" data-i18n="projects.veilrag.now">Now</span></span></li>
+                <li><b>v0.2</b><span data-i18n="projects.veilrag.secrets">Secrets, sanitisation and verifiable manifests</span></li>
+                <li><b>v0.3</b><span data-i18n="projects.veilrag.docs">PDF, Word, Excel and ZIP</span></li>
+                <li><b>v0.4</b><span data-i18n="projects.veilrag.isolation">Isolation, fuzzing and benchmarks</span></li>
+                <li><b>v0.5</b><span data-i18n="projects.veilrag.panel">Local dashboard and printable reports</span></li>
+                <li class="is-goal"><b>v1.0</b><span data-i18n="projects.veilrag.stable">Stable, signed cross-platform release</span></li>
+              </ol>
+              <p class="roadmap-after" data-i18n="projects.veilrag.next">Plans after v1.0 include cloud connectors and real-time tracing for agents and MCP.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Norway economic analysis -->
+        <article class="ledger-case carousel-slide" data-project="norway" aria-labelledby="title-norway">
+          <figure class="project-cover cover-norway">
+            <figcaption>
+              <strong data-i18n="projects.norway.balance">Norway’s fiscal balance</strong>
+              <span data-i18n="projects.norway.unit">% of GDP (approximate values)</span>
+            </figcaption>
+            <div class="balance-key">
+              <span><i class="legend-swatch legend-primary"></i><span data-i18n="projects.norway.general">General</span></span>
+              <span><i class="legend-swatch legend-deficit"></i><span data-i18n="projects.norway.nonOil">Non-oil structural</span></span>
+            </div>
+          </figure>
+          <div class="ledger-copy" id="proj-norway">
+            <p class="project-meta" data-i18n="projects.norway.meta">Business thesis</p>
+            <h3 id="title-norway" class="project-title" data-i18n="projects.norway.title">Norway Fiscal Analysis</h3>
+            <p class="project-hook" data-i18n="projects.norway.hook">Without oil, Norway’s surplus turns into a deficit.</p>
+            <p class="project-desc" data-i18n="projects.norway.desc">I compared ten years of public accounts to measure how much Norway’s surplus depends on oil and the role of its sovereign wealth fund.</p>
+            <p class="project-result">
+              <strong data-i18n="projects.norway.resultValue">10/10 with Honours</strong><span class="project-result-context" data-i18n="projects.norway.resultContext">: in 2024, +14.1% general balance vs. −10.3% non-oil (approx.).</span>
+            </p>
+            <p class="project-stack" data-i18n="projects.norway.stack">Macroeconomics, data analysis, and economic policy.</p>
+            <div class="project-links">
+              <a
+                href="https://hdl.handle.net/10045/168010"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-ext-link"
+              >
+                <span data-i18n="projects.norway.ruaLink">Read thesis</span>
+                <span aria-hidden="true">↗</span>
+                <span class="sr-only" data-i18n="aria.newTab"> (opens in a new tab)</span>
+              </a>
+            </div>
+            <details class="case-more">
+              <summary data-i18n="projects.labels.more">Project details</summary>
+              <dl class="case-details">
+                <div class="case-detail-item">
+                  <dt data-i18n="projects.labels.problem">Problem</dt>
+                  <dd data-i18n="projects.norway.problem">Assess whether Norway’s fiscal strength relies solely on oil and gas revenues or rests on an institutional framework resilient to energy cycles.</dd>
+                </div>
+                <div class="case-detail-item">
+                  <dt data-i18n="projects.labels.contribution">My contribution</dt>
+                  <dd data-i18n="projects.norway.contribution">Compiled and analysed comparative macroeconomic series (2015–2024) covering fiscal balance, productivity, foreign trade and fiscal rules against benchmark economies like Germany.</dd>
+                </div>
+                <div class="case-detail-item">
+                  <dt data-i18n="projects.labels.decisions">Key technical decisions</dt>
+                  <dd data-i18n="projects.norway.decisions">Contrasted general fiscal balance against non-oil structural balance using official World Bank and Norwegian Ministry of Finance data to isolate energy revenues.</dd>
+                </div>
+              </dl>
+            </details>
+          </div>
+
+          <div class="ledger-artifact chart-box">
+            <div class="chart-top">
+              <span class="chart-heading" data-i18n="projects.norway.chartTitle">General fiscal balance vs. non-oil structural balance</span>
+              <span class="chart-sub" data-i18n="projects.norway.chartUnit">Percentage of GDP from 2015 to 2024 (Thesis Figure 33, approximate values)</span>
+            </div>
+            <div class="chart-year" hidden>
+              <label for="year"><span data-i18n="projects.norway.year">Year</span> <strong id="year-value">2024</strong></label>
+              <input type="range" min="2015" max="2024" value="2024" id="year">
+            </div>
+            <div class="chart-legend">
+              <label class="legend-item">
+                <input type="checkbox" checked hidden>
+                <span class="legend-swatch legend-primary" aria-hidden="true"></span>
+                <span data-i18n="projects.norway.legendGeneral">Norway (general balance)</span>
+                <strong></strong>
+              </label>
+              <label class="legend-item">
+                <input type="checkbox" checked hidden>
+                <span class="legend-swatch legend-deficit" aria-hidden="true"></span>
+                <span data-i18n="projects.norway.legendNonOil">Norway (non-oil structural)</span>
+                <strong></strong>
+              </label>
+              <label class="legend-item">
+                <input type="checkbox" checked hidden>
+                <span class="legend-swatch legend-ref" aria-hidden="true"></span>
+                <span data-i18n="projects.norway.legendRef">Germany (ref.)</span>
+                <strong></strong>
+              </label>
+            </div>
+            <svg viewBox="0 0 460 202" class="macro-svg" role="img" aria-label="Evolution of Norway general fiscal balance (+14.1% in 2024) vs. non-oil structural balance (-10.3%) and Germany (-1.7%) from 2015 to 2024" data-i18n-aria="aria.norwayChart">
+              <g class="macro-grid">
+                <line x1="46" y1="46.1" x2="442" y2="46.1"></line>
+                <line x1="46" y1="83.8" x2="442" y2="83.8"></line>
+                <line x1="46" y1="121.5" x2="442" y2="121.5" class="macro-zero-line"></line>
+                <line x1="46" y1="159.2" x2="442" y2="159.2"></line>
+              </g>
+              <g class="macro-y-labels">
+                <text x="38" y="50" text-anchor="end">+20%</text>
+                <text x="38" y="88" text-anchor="end">+10%</text>
+                <text x="38" y="125" text-anchor="end">0%</text>
+                <text x="38" y="163" text-anchor="end">-10%</text>
+              </g>
+              <!-- Germany reference series -->
+              <polyline
+                points="46.0,118.9 89.6,118.5 133.1,118.9 176.7,117.3 220.2,118.5 263.8,135.1 307.3,134.7 350.9,130.9 394.4,129.0 438.0,127.9"
+                class="macro-line-secondary"
+              ></polyline>
+              <!-- Norway non-oil structural balance -->
+              <polyline
+                points="46.0,146.0 89.6,149.4 133.1,150.1 176.7,148.6 220.2,150.9 263.8,165.2 307.3,161.0 350.9,157.3 394.4,158.8 438.0,160.3"
+                class="macro-line-deficit"
+              ></polyline>
+              <!-- Norway general fiscal balance -->
+              <polyline
+                points="46.0,97.8 89.6,104.5 133.1,101.5 176.7,89.8 220.2,93.2 263.8,128.3 307.3,83.8 350.9,22.4 394.4,55.9 438.0,68.4"
+                class="macro-line-primary"
+              ></polyline>
+              <!-- Key data callouts -->
+              <text x="350.9" y="14" text-anchor="middle" class="macro-callout-primary" data-i18n="projects.norway.chartPeak">+26.3%</text>
+              <g class="macro-labels">
+                <text x="46.0" y="192" text-anchor="middle">2015</text>
+                <text x="176.7" y="192" text-anchor="middle">2018</text>
+                <text x="263.8" y="192" text-anchor="middle">2020</text>
+                <text x="350.9" y="192" text-anchor="middle">2022</text>
+                <text x="438.0" y="192" text-anchor="middle">2024</text>
+              </g>
+            </svg>
+            <div class="chart-finding">
+              <p class="chart-finding-text" data-i18n="projects.norway.findingText">In 2024, Norway recorded a surplus of 14.1% of GDP. Excluding oil revenue and adjusting for the economic cycle, the structural balance was −10.3%.</p>
+            </div>
+            <p class="artifact-note" data-i18n="projects.norway.chartFoot">Source: World Bank (2026) &amp; Norwegian Ministry of Finance (2025).</p>
+          </div>
+        </article>
+
+        <!-- Snowflake pipeline -->
+        <article class="ledger-case carousel-slide" data-project="dxc" aria-labelledby="title-dxc">
+          <figure class="project-cover cover-dxc">
+            <figcaption>
+              <strong data-i18n="projects.dxc.flowTitle">Medallion architecture</strong>
+              <span data-i18n="projects.dxc.flowSubtitle">Training data flow across Snowflake and Power BI</span>
+            </figcaption>
+            <ol class="medallion-flow">
+              <li class="stage-bronze">
+                <strong>Bronze</strong>
+                <span data-i18n="projects.dxc.stageBronze">Lossless ingestion of events and orders with load metadata and lineage.</span>
+              </li>
+              <li class="stage-silver">
+                <strong>Silver</strong>
+                <span data-i18n="projects.dxc.stageSilver">Deduplication, strict typing, joins, and null, key and range quality checks.</span>
+              </li>
+              <li class="stage-gold">
+                <strong>Gold</strong>
+                <span data-i18n="projects.dxc.stageGold">Business KPI aggregations and curated metric tables ready for reporting.</span>
+              </li>
+              <li class="stage-bi">
+                <strong>Power BI</strong>
+                <span data-i18n="projects.dxc.stageBi">Sample executive dashboards fed directly from Gold without manual cleaning.</span>
+              </li>
+            </ol>
+          </figure>
+          <div class="ledger-copy" id="proj-dxc">
+            <p class="project-meta" data-i18n="projects.dxc.meta">DXC Technology · Training, 2026</p>
+            <h3 id="title-dxc" class="project-title" data-i18n="projects.dxc.title">Snowflake Data Pipeline</h3>
+            <p class="project-desc" data-i18n="projects.dxc.desc">Built an end-to-end training pipeline in Snowflake (Bronze, Silver and Gold) and a KPI model feeding Power BI dashboards during a data engineering bootcamp, practising ingestion, data quality and modelling on simulated operational data.</p>
+            <p class="project-stack" data-i18n="projects.dxc.stack">Snowflake, SQL, Power BI, and Medallion architecture.</p>
+          </div>
+        </article>
+
+            </div>
+          </div>
+
+          <nav class="project-index" aria-label="Projects" data-i18n-aria="projects.heading">
+            <a href="#proj-dyslexiassist">DyslexiAssist</a>
+            <a href="#proj-veilrag">VeilRAG</a>
+            <a href="#proj-norway"><span data-i18n="projects.norway.short">Norway</span></a>
+            <a href="#proj-dxc">Snowflake</a>
+          </nav>
+
+          <p class="sr-only carousel-status" role="status" aria-live="polite" aria-atomic="true" data-carousel-status></p>
+        </div>
+
+        <dialog class="project-dialog" id="project-dialog" aria-labelledby="project-dialog-title">
+          <div class="project-dialog-inner">
+            <div class="project-dialog-head">
+              <div>
+                <div class="project-meta" id="project-dialog-meta"></div>
+                <h2 class="project-dialog-title" id="project-dialog-title"></h2>
+              </div>
+              <button
+                type="button"
+                class="dialog-close"
+                data-dialog-close
+                autofocus
+                aria-label="Close project details"
+                data-i18n-aria="aria.closeDetails"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+            </div>
+            <div class="project-dialog-body" id="project-dialog-body"></div>
+          </div>
+        </dialog>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE & EDUCATION -->
+    <section class="timeline-section" id="trayectoria">
+      <div class="container">
+        <div class="career-grid">
+          <!-- Experience Column -->
+          <div class="career-col">
+            <h2 class="section-title" data-i18n="timeline.heading">Experience</h2>
+
+            <!-- Chronological time-span overview (2021 → hoy) -->
+            <div class="chrono-chart" aria-hidden="true">
+              <div class="chrono-axis" aria-hidden="true">
+                <span>2021</span>
+                <span>2022</span>
+                <span>2023</span>
+                <span>2024</span>
+                <span>2025</span>
+                <span>2026</span>
+                <span class="chrono-now" data-i18n="timeline.now">Now</span>
+              </div>
+              <div class="chrono-tracks">
+                <div class="chrono-row">
+                  <span class="chrono-label">DXC</span>
+                  <div class="chrono-bar-track">
+                    <span class="chrono-bar chrono-bar-dxc"></span>
+                  </div>
+                </div>
+                <div class="chrono-row">
+                  <span class="chrono-label">Mediateca</span>
+                  <div class="chrono-bar-track">
+                    <span class="chrono-bar chrono-bar-mediateca"></span>
+                  </div>
+                </div>
+                <div class="chrono-row">
+                  <span class="chrono-label">FFCV</span>
+                  <div class="chrono-bar-track">
+                    <span class="chrono-bar chrono-bar-ffcv is-ongoing"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <ol class="timeline-rail">
+              <li class="timeline-card">
+                <div class="timeline-card-top">
+                  <span class="timeline-pill" data-i18n="timeline.dxc.date">Feb–May 2026</span>
+                  <span class="timeline-org">DXC Technology</span>
+                </div>
+                <h3 class="timeline-role" data-i18n="timeline.dxc.role">Data Engineering Intern</h3>
+                <p class="timeline-desc" data-i18n="timeline.dxc.desc">Built a Snowflake pipeline and Power BI dashboards during a data engineering bootcamp.</p>
+              </li>
+
+              <li class="timeline-card">
+                <div class="timeline-card-top">
+                  <span class="timeline-pill" data-i18n="timeline.mediateca.date">Sep 2025–Feb 2026</span>
+                  <span class="timeline-org" data-i18n="timeline.mediateca.org">University of Alicante</span>
+                </div>
+                <h3 class="timeline-role" data-i18n="timeline.mediateca.role">Mediateca Support Intern</h3>
+                <p class="timeline-desc" data-i18n="timeline.mediateca.desc">400-hour internship providing direct technical support for students and university staff across hardware and software workflows.</p>
+              </li>
+
+              <li class="timeline-card is-ongoing-card">
+                <div class="timeline-card-top">
+                  <span class="timeline-pill" data-i18n="timeline.referee.date">2021–present</span>
+                  <span class="timeline-org">FFCV</span>
+                </div>
+                <h3 class="timeline-role" data-i18n="timeline.referee.role">Federated Football Referee</h3>
+                <p class="timeline-desc" data-i18n="timeline.referee.desc">Officiating competitive matches across the Valencian Community since 2021.</p>
+              </li>
+            </ol>
+          </div>
+
+          <!-- Education Column -->
+          <div class="education-col" id="educacion">
+            <h2 class="section-title" data-i18n="education.heading">Education</h2>
+
+            <article class="education-card">
+              <div class="education-card-top">
+                <span class="education-pill">2021–2026</span>
+                <span class="education-org" data-i18n="education.degree.org">University of Alicante</span>
+              </div>
+
+              <h3 class="education-title" data-i18n="education.degree.role">Dual Degree in Computer Engineering and Business Administration</h3>
+              <p class="education-desc" data-i18n="education.degree.desc">Combined training in software engineering, data systems, and business administration.</p>
+
+              <p class="education-grades" data-i18n="education.degree.grades">Both theses scored 10/10, and the business one also earned Honours.</p>
+            </article>
+
+            <article class="education-card">
+              <div class="education-card-top">
+                <span class="education-pill" data-i18n="education.erasmus.date">Autumn 2024</span>
+                <span class="education-org" data-i18n="education.erasmus.org">NTNU · Trondheim, Norway</span>
+              </div>
+
+              <h3 class="education-title" data-i18n="education.erasmus.role">Erasmus Exchange Semester</h3>
+              <p class="education-desc" data-i18n="education.erasmus.desc">Exchange semester at the Norwegian University of Science and Technology (NTNU).</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT & SKILLS -->
+    <section class="about-section" id="sobre-mi">
+      <div class="container about-grid">
+        <div class="about-lead">
+          <h2 class="section-title" data-i18n="about.heading">About me</h2>
+          <p class="about-bio" data-i18n="about.bio1">I studied Computer Engineering and Business at the University of Alicante, including an Erasmus semester at NTNU (Trondheim, Norway). The reader I built for one thesis uses an example about the country I studied for the other.</p>
+          <p class="about-bio" data-i18n="about.bio2">I’ve also refereed competitive football since 2021. On the pitch I’ve learned to make decisions under pressure, explain them and resolve disagreements.</p>
+
+          <dl class="about-facts">
+            <div class="fact-item">
+              <dt data-i18n="about.factLangLabel">Languages</dt>
+              <dd data-i18n="about.factLangValue">Native Spanish, English (Cambridge C1 Advanced), and German A1.</dd>
+            </div>
+            <div class="fact-item">
+              <dt data-i18n="about.factLocationLabel">Location</dt>
+              <dd data-i18n="about.factLocationValue">Alicante, Spain · Open to relocation.</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="about-skills" role="region" aria-label="Technical and business skills" data-i18n-aria="aria.skills">
+          <div class="skill-group">
+            <h3 class="skill-group-title" data-i18n="skills.dataTitle">Data and engineering</h3>
+            <p class="skill-group-body" data-i18n="skills.dataBody">Python, SQL, Snowflake, Power BI, Medallion Architecture, Data Pipelines, Machine Learning, LLM APIs, Docker, Git, and CI/CD.</p>
+          </div>
+          <div class="skill-group">
+            <h3 class="skill-group-title" data-i18n="skills.csTitle">Computer science</h3>
+            <p class="skill-group-body" data-i18n="skills.csBody">React, TypeScript, FastAPI, PostgreSQL, intelligent systems, data structures, and automated testing.</p>
+          </div>
+          <div class="skill-group">
+            <h3 class="skill-group-title" data-i18n="skills.bizTitle">Business and finance</h3>
+            <p class="skill-group-body" data-i18n="skills.bizBody">Strategic management, economic policy, macroeconomic analysis, and financial accounting.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact-section" id="contacto">
+      <div class="container">
+        <h2 class="contact-heading" data-i18n="contact.heading">Write to me in Spanish or English.</h2>
+        <p class="contact-sub" data-i18n="contact.sub">You can write to me if you’re building a team or want to talk about VeilRAG or either thesis.</p>
+
+        <div class="contact-bar">
+          <div class="contact-email-wrap">
+            <a href="mailto:pablogarmed02@gmail.com" class="contact-email">pablogarmed02@gmail.com</a>
+            <button type="button" class="copy-email-btn" id="copy-email-btn" data-i18n="contact.copy">Copy email</button>
+          </div>
+
+          <div class="contact-links">
+            <a
+              href="../assets/CV_Pablo_Garcia_Medina.pdf"
+              download="CV_Pablo_Garcia_Medina.pdf"
+              class="ext-link"
+              data-cv-link
+            >
+              <span data-i18n="contact.cvLink">CV (PDF)</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+            <a href="https://github.com/pgm142-ua" target="_blank" rel="noopener noreferrer" class="ext-link">
+              GitHub <span aria-hidden="true">↗</span>
+              <span class="sr-only" data-i18n="aria.newTab"> (opens in a new tab)</span>
+            </a>
+            <a href="https://linkedin.com/in/pablo-garcia-medina" target="_blank" rel="noopener noreferrer" class="ext-link">
+              LinkedIn <span aria-hidden="true">↗</span>
+              <span class="sr-only" data-i18n="aria.newTab"> (opens in a new tab)</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="sr-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p data-i18n="footer.copy">© 2026 Pablo García Medina</p>
+      <p data-i18n="footer.location">Alicante, Spain</p>
+    </div>
+  </footer>
+
+  <script src="../js/i18n.js"></script>
+  <script src="../js/projects.js"></script>
+  <script src="../js/carousel.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

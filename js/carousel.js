@@ -7,12 +7,11 @@
   const tabs = Array.from(carousel.querySelectorAll('.project-index a'));
   const current = carousel.querySelector('[data-carousel-current]');
   const status = carousel.querySelector('[data-carousel-status]');
-  const autoplay = carousel.querySelector('[data-carousel-autoplay]');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const dialog = document.getElementById('project-dialog');
   const dialogBody = document.getElementById('project-dialog-body');
   // Keep the inline articles and native details when enhancement isn't supported.
-  if (!dialog.showModal || !Element.prototype.animate || slides.length < 2) return;
+  if (!dialog.showModal || slides.length < 2) return;
 
   const count = slides.length;
   const wrap = i => (i + count) % count;
@@ -21,10 +20,6 @@
   const title = slide => slide.querySelector('.project-title').textContent;
   let active = Math.max(0, fromHash(location.hash));
   let drag = null;
-  let paused = false;
-  let hovering = false;
-  let visible = !('IntersectionObserver' in window);
-  let progress;
 
   const defaultCtas = {
     veilrag: 'Ver análisis',
@@ -60,7 +55,7 @@
 
     const external = links.querySelector('a');
     story.append(hook, details.querySelector('.case-details'), slide.querySelector('.project-stack').cloneNode(true));
-    if (external) story.append(external.cloneNode(true));
+    if (external && !actions) story.append(external.cloneNode(true));
     if (actions) demo.append(actions);
     demo.append(artifact);
     panel.append(demo, story);
@@ -70,7 +65,6 @@
       if (primaryExample && primaryExample.getAttribute('aria-pressed') !== 'true') {
         primaryExample.click();
       }
-      setPaused(true);
       document.getElementById('project-dialog-meta').replaceChildren(
         slide.querySelector('.project-meta').cloneNode(true)
       );
@@ -79,7 +73,6 @@
       document.documentElement.classList.add('dialog-open');
       dialog.showModal();
       dialog.querySelector('.project-dialog-inner').scrollTop = 0;
-      syncPlayback();
     });
     return panel;
   });
@@ -91,50 +84,22 @@
   dialog.addEventListener('close', () => {
     panels.forEach(panel => { if (panel) panel.hidden = true; });
     document.documentElement.classList.remove('dialog-open');
-    syncPlayback();
   });
 
-  function updatePlaybackLabel() {
-    if (!labels) return;
-    autoplay.title = paused ? labels.resumeAuto : labels.pauseAuto;
-    autoplay.setAttribute('aria-label', autoplay.title);
-  }
-
-  function setPaused(nextPaused) {
-    paused = nextPaused;
-    carousel.classList.toggle('is-paused', paused);
-    autoplay.classList.toggle('is-paused', paused);
-    updatePlaybackLabel();
-    syncPlayback();
-  }
-
-  let labels;
   window.updateCarousel = function (translations) {
-    labels = translations;
-    carousel.setAttribute('aria-roledescription', labels.kind);
+    carousel.setAttribute('aria-roledescription', translations.kind);
     slides.forEach((slide, i) => {
       slide.setAttribute('role', 'group');
       slide.removeAttribute('aria-labelledby');
-      slide.setAttribute('aria-roledescription', labels.slide);
-      slide.setAttribute('aria-label', (i + 1) + ' ' + labels.slideOf + ' ' + count + ' · ' + title(slide));
+      slide.setAttribute('aria-roledescription', translations.slide);
+      slide.setAttribute('aria-label', (i + 1) + ' ' + translations.slideOf + ' ' + count + ' · ' + title(slide));
       const moreBtn = slide.querySelector('.project-more-btn');
       if (moreBtn) {
-        const ctaLabel = moreBtn.querySelector('[data-i18n]')?.textContent || labels.goTo;
+        const ctaLabel = moreBtn.querySelector('[data-i18n]')?.textContent || translations.goTo;
         moreBtn.setAttribute('aria-label', ctaLabel + ' · ' + title(slide));
       }
     });
-    updatePlaybackLabel();
   };
-
-  // The underline is also the clock. Pausing preserves the elapsed time.
-  function syncPlayback() {
-    if (!progress) return;
-    const canPlay = visible && !paused && !hovering && !drag && !dialog.open &&
-      !document.hidden && !reducedMotion.matches &&
-      !carousel.querySelector(':focus-visible:not([data-carousel-autoplay])');
-    if (canPlay) progress.play();
-    else progress.pause();
-  }
 
   function showSlide(index, announce) {
     active = wrap(index);
@@ -146,17 +111,6 @@
     });
     current.textContent = number(active + 1);
     if (announce) status.textContent = slides[active].getAttribute('aria-label');
-
-    if (progress) {
-      progress.onfinish = null;
-      progress.cancel();
-    }
-    progress = tabs[active].querySelector('.project-progress').animate(
-      [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
-      { duration: 9000, fill: 'both' }
-    );
-    progress.onfinish = () => goTo(active + 1, false, false);
-    syncPlayback();
   }
 
   // Position is measured in cards. It can cross zero in either direction.
@@ -197,9 +151,8 @@
     frame = requestAnimationFrame(move);
   }
 
-  function goTo(index, announce = true, manual = true) {
+  function goTo(index, announce = true) {
     if (dialog.open || drag) return;
-    if (manual && !paused) setPaused(true);
     const target = wrap(index);
     if (target !== active) {
       const step = index - active;
@@ -211,32 +164,9 @@
 
   carousel.querySelector('[data-carousel-prev]').addEventListener('click', () => goTo(active - 1));
   carousel.querySelector('[data-carousel-next]').addEventListener('click', () => goTo(active + 1));
-  autoplay.addEventListener('click', () => {
-    setPaused(!paused);
-  });
-  function syncMotion() {
-    autoplay.hidden = reducedMotion.matches;
+  reducedMotion.addEventListener('change', () => {
     if (reducedMotion.matches) settle();
-    syncPlayback();
-  }
-  reducedMotion.addEventListener('change', syncMotion);
-  document.addEventListener('visibilitychange', syncPlayback);
-  carousel.addEventListener('focusin', syncPlayback);
-  carousel.addEventListener('focusout', () => queueMicrotask(syncPlayback));
-  viewport.addEventListener('pointerenter', event => {
-    hovering = event.pointerType === 'mouse';
-    syncPlayback();
   });
-  viewport.addEventListener('pointerleave', () => {
-    hovering = false;
-    syncPlayback();
-  });
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => {
-      visible = entry.intersectionRatio >= 0.4;
-      syncPlayback();
-    }, { threshold: 0.4 }).observe(viewport);
-  }
 
   carousel.addEventListener('keydown', event => {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
@@ -271,7 +201,6 @@
       id: event.pointerId, x: event.clientX, y: event.clientY,
       lastX: event.clientX, time: event.timeStamp, velocity: 0, moving: false
     };
-    syncPlayback();
   });
 
   window.addEventListener('pointermove', event => {
@@ -282,7 +211,6 @@
       if (Math.max(Math.abs(dx), Math.abs(dy)) < 8) return;
       if (Math.abs(dx) <= Math.abs(dy)) {
         drag = null;
-        syncPlayback();
         return;
       }
       viewport.setPointerCapture(drag.id);
@@ -314,7 +242,6 @@
         settle();
       }
     }
-    syncPlayback();
   }
 
   window.addEventListener('pointerup', release);
@@ -323,14 +250,8 @@
     if (event.target === viewport) release(event);
   });
   carousel.querySelector('[data-carousel-total]').textContent = number(count);
-  tabs.forEach(tab => {
-    const bar = document.createElement('span');
-    bar.className = 'project-progress';
-    tab.append(bar);
-  });
   carousel.classList.add('is-ready');
   paint(active);
   showSlide(active, false);
-  syncMotion();
   if (fromHash(location.hash) >= 0) requestAnimationFrame(() => navigateToProject(location.hash));
 })();

@@ -48,8 +48,6 @@ window.PORTFOLIO_I18N = {
       },
       carousel: {
         goTo: 'Ver proyecto',
-        pauseAuto: 'Pausar cambio automático',
-        resumeAuto: 'Reanudar cambio automático',
         kind: 'carrusel',
         slide: 'diapositiva',
         slideOf: 'de'
@@ -79,8 +77,8 @@ window.PORTFOLIO_I18N = {
         desc: 'Creé un lector para personas con dislexia que permite escuchar una palabra, verla por sílabas o pedir una explicación sin perder el hilo del texto.',
         problem: 'Los textos digitales estándar dificultan la decodificación y el ritmo de lectura en personas con dislexia por la densidad visual y la falta de ayudas integradas.',
         contribution: 'Diseñé y desarrollé la aplicación de extremo a extremo como TFG: lector adaptable, segmentación silábica por colores, lectura en voz alta y explicaciones por palabra.',
-        decisions: 'Conecté el backend en Python con APIs de IA para explicar palabras en contexto. Cada lector puede ajustar las ayudas visuales.',
-        stack: 'Python, APIs de IA y adaptación de textos.',
+        decisions: 'Frontend en React y TypeScript con backend en Python/FastAPI y PostgreSQL, conectado a APIs de IA para explicar palabras en contexto. Empaquetado con Docker, tests automatizados y CI en GitHub Actions.',
+        stack: 'React, TypeScript, FastAPI, PostgreSQL, Docker, tests, CI y APIs de IA.',
         demoCta: 'Abrir demo',
         demoAccess: 'Datos de acceso',
         demoUserLabel: 'Usuario:',
@@ -92,15 +90,15 @@ window.PORTFOLIO_I18N = {
       },
       dxc: {
         title: 'Pipeline en Snowflake',
-        meta: 'DXC Technology, 2026',
-        desc: 'Implementé un pipeline completo en Snowflake (Bronze, Silver y Gold) y el modelo de indicadores que alimenta paneles ejecutivos en Power BI, sustituyendo limpiezas manuales sobre datos operacionales fragmentados.',
+        meta: 'DXC Technology · Formación, 2026',
+        desc: 'Implementé un pipeline completo de formación en Snowflake (Bronze, Silver y Gold) y el modelo de indicadores para paneles en Power BI durante un bootcamp de ingeniería de datos, practicando ingesta, calidad y modelado sobre datos operacionales simulados.',
         stack: 'Snowflake, SQL, Power BI y arquitectura Medallion.',
         flowTitle: 'Arquitectura Medallion',
-        flowSubtitle: 'Flujo de datos en Snowflake y Power BI',
+        flowSubtitle: 'Flujo de datos de formación en Snowflake y Power BI',
         stageBronze: 'Ingesta sin pérdida de eventos y pedidos con metadatos de carga y trazabilidad.',
         stageSilver: 'Deduplicación, tipado estricto, cruces y controles de nulidad, claves y rangos.',
         stageGold: 'Modelo de indicadores de negocio y agregación de KPIs listos para consulta.',
-        stageBi: 'Paneles ejecutivos alimentados desde Gold, sin limpiezas manuales previas.'
+        stageBi: 'Paneles ejecutivos de ejemplo alimentados desde Gold, sin limpiezas manuales previas.'
       },
       veilrag: {
         cta: 'Ver análisis',
@@ -129,8 +127,8 @@ window.PORTFOLIO_I18N = {
         future: 'Conectores opcionales con Google Drive, SharePoint, Notion y S3 para comprobar qué documentos están indexados de verdad en cada RAG, y un proxy para LLMs y servidores MCP que registre en tiempo real qué datos consulta cada agente.',
         demo: 'Cómo funciona',
         roadmap: 'Hoja de ruta',
-        summary: 'Salida de prueba en local (v0.1)',
-        note: 'Salida de la herramienta con 18 archivos sintéticos.',
+        summary: 'Salida en local (v0.1): 0 archivos con error de lectura y 18 hallazgos detectados.',
+        note: 'Prueba local con 18 archivos sintéticos. «Files requiring review: 0» indica que todos se pudieron leer por completo (0 ilegibles, no soportados o truncados), no que carezcan de datos sensibles (18 hallazgos).',
         roadmapTitle: 'Hoja de ruta hacia la v1.0',
         engine: 'Motor de detección de DNI, IBAN y tarjetas en texto',
         now: 'Ahora',
@@ -174,10 +172,12 @@ window.PORTFOLIO_I18N = {
       heading: 'Trayectoria',
       now: 'Hoy',
       dxc: {
+        date: 'Feb–may 2026',
         role: 'Data Engineering Intern',
         desc: 'Desarrollé un pipeline en Snowflake y cuadros de mando en Power BI durante un programa de formación en ingeniería de datos.'
       },
       mediateca: {
+        date: 'Sep 2025–feb 2026',
         org: 'Universidad de Alicante',
         role: 'Soporte técnico en Mediateca',
         desc: '400 horas de prácticas dando soporte técnico directo a estudiantes y personal docente en equipamiento y software.'
@@ -195,22 +195,28 @@ window.PORTFOLIO_I18N = {
         role: 'Doble Grado en Ingeniería Informática y ADE',
         desc: 'Formación conjunta en desarrollo de software, ingeniería de datos y administración de empresas.',
         grades: 'Saqué un 10 en los dos TFG, y el de ADE además con Matrícula de Honor.'
+      },
+      erasmus: {
+        date: 'Otoño 2024',
+        org: 'NTNU · Trondheim, Noruega',
+        role: 'Intercambio Erasmus',
+        desc: 'Semestre de intercambio en la Norwegian University of Science and Technology (NTNU).'
       }
     },
     about: {
       heading: 'Sobre mí',
-      bio1: 'Estudié Informática y ADE en la Universidad de Alicante. Para enseñar cómo funciona el lector que programé en un TFG, elegí un texto sobre el país que investigué en el otro, Noruega.',
+      bio1: 'Estudié Informática y ADE en la Universidad de Alicante, con un semestre Erasmus en la NTNU (Trondheim, Noruega). Para enseñar cómo funciona el lector que programé en un TFG, elegí un texto sobre el país que investigué en el otro.',
       bio2: 'Desde 2021 también arbitro partidos de fútbol federado. En el campo he aprendido a decidir bajo presión, explicar mis decisiones y resolver desacuerdos.',
       factLangLabel: 'Idiomas',
       factLangValue: 'Español nativo, inglés (Cambridge C1 Advanced) y alemán A1.',
       factLocationLabel: 'Ubicación',
-      factLocationValue: 'Alicante, España.'
+      factLocationValue: 'Alicante, España · Abierto a reubicación.'
     },
     skills: {
       dataTitle: 'Datos e ingeniería',
-      dataBody: 'Python, SQL, Snowflake, Power BI, arquitectura Medallion, pipelines de datos, Machine Learning, APIs de LLM, Git y DevOps.',
+      dataBody: 'Python, SQL, Snowflake, Power BI, arquitectura Medallion, pipelines de datos, Machine Learning, APIs de LLM, Docker, Git y CI/CD.',
       csTitle: 'Ingeniería informática',
-      csBody: 'Sistemas inteligentes, gestión de bases de datos, estructuras de datos y programación orientada a objetos.',
+      csBody: 'React, TypeScript, FastAPI, PostgreSQL, sistemas inteligentes, estructuras de datos y tests automatizados.',
       bizTitle: 'Negocio y finanzas',
       bizBody: 'Dirección estratégica, política económica, análisis macroeconómico y contabilidad financiera.'
     },
@@ -275,8 +281,6 @@ window.PORTFOLIO_I18N = {
       },
       carousel: {
         goTo: 'View project',
-        pauseAuto: 'Pause automatic rotation',
-        resumeAuto: 'Resume automatic rotation',
         kind: 'carousel',
         slide: 'slide',
         slideOf: 'of'
@@ -306,8 +310,8 @@ window.PORTFOLIO_I18N = {
         desc: 'I built a reader that lets people with dyslexia hear a word, see its syllables in colour or get an explanation without losing their place.',
         problem: 'Standard digital texts hinder decoding and reading rhythm for people with dyslexia due to visual density and the lack of built-in reading aids.',
         contribution: 'Designed and built the application end-to-end as my thesis: adaptive reader, colour-coded syllable segmentation, text-to-speech and per-word explanations.',
-        decisions: 'I connected the Python backend to AI APIs for word explanations in context. Readers can adjust the visual aids.',
-        stack: 'Python, AI APIs, and text adaptation.',
+        decisions: 'React and TypeScript frontend paired with a Python/FastAPI backend and PostgreSQL, connected to AI APIs for contextual word explanations. Packaged with Docker, automated tests, and GitHub Actions CI.',
+        stack: 'React, TypeScript, FastAPI, PostgreSQL, Docker, tests, CI, and AI APIs.',
         demoCta: 'Open live demo',
         demoAccess: 'Login details',
         demoUserLabel: 'Email:',
@@ -319,15 +323,15 @@ window.PORTFOLIO_I18N = {
       },
       dxc: {
         title: 'Snowflake Data Pipeline',
-        meta: 'DXC Technology, 2026',
-        desc: 'Implemented an end-to-end Snowflake pipeline (Bronze, Silver and Gold) and the KPI model feeding executive Power BI dashboards, replacing manual cleaning of fragmented operational data.',
+        meta: 'DXC Technology · Training, 2026',
+        desc: 'Built an end-to-end training pipeline in Snowflake (Bronze, Silver and Gold) and a KPI model feeding Power BI dashboards during a data engineering bootcamp, practising ingestion, data quality and modelling on simulated operational data.',
         stack: 'Snowflake, SQL, Power BI, and Medallion architecture.',
         flowTitle: 'Medallion architecture',
-        flowSubtitle: 'Data flow across Snowflake and Power BI',
+        flowSubtitle: 'Training data flow across Snowflake and Power BI',
         stageBronze: 'Lossless ingestion of events and orders with load metadata and lineage.',
         stageSilver: 'Deduplication, strict typing, joins, and null, key and range quality checks.',
         stageGold: 'Business KPI aggregations and curated metric tables ready for reporting.',
-        stageBi: 'Executive dashboards fed directly from Gold without manual cleaning.'
+        stageBi: 'Sample executive dashboards fed directly from Gold without manual cleaning.'
       },
       veilrag: {
         cta: 'View analysis',
@@ -356,8 +360,8 @@ window.PORTFOLIO_I18N = {
         future: 'Optional Google Drive, SharePoint, Notion and S3 connectors to check which documents each RAG system has indexed, plus a proxy for LLMs and MCP servers to log what data each agent accesses in real time.',
         demo: 'How it works',
         roadmap: 'Roadmap',
-        summary: 'Local test output (v0.1)',
-        note: 'CLI output for 18 synthetic files.',
+        summary: 'Local output (v0.1): 0 unreadable files and 18 PII findings detected.',
+        note: 'Local test with 18 synthetic files. "Files requiring review: 0" means every file was fully readable (0 unreadable, unsupported, or truncated), not that it was free of sensitive data (18 findings).',
         roadmapTitle: 'Roadmap to v1.0',
         engine: 'Text scanner for Spanish IDs, IBANs and cards',
         now: 'Now',
@@ -401,10 +405,12 @@ window.PORTFOLIO_I18N = {
       heading: 'Experience',
       now: 'Now',
       dxc: {
+        date: 'Feb–May 2026',
         role: 'Data Engineering Intern',
         desc: 'Built a Snowflake pipeline and Power BI dashboards during a data engineering bootcamp.'
       },
       mediateca: {
+        date: 'Sep 2025–Feb 2026',
         org: 'University of Alicante',
         role: 'Mediateca Support Intern',
         desc: '400-hour internship providing direct technical support for students and university staff across hardware and software workflows.'
@@ -422,22 +428,28 @@ window.PORTFOLIO_I18N = {
         role: 'Dual Degree in Computer Engineering and Business Administration',
         desc: 'Combined training in software engineering, data systems, and business administration.',
         grades: 'Both theses scored 10/10, and the business one also earned Honours.'
+      },
+      erasmus: {
+        date: 'Autumn 2024',
+        org: 'NTNU · Trondheim, Norway',
+        role: 'Erasmus Exchange Semester',
+        desc: 'Exchange semester at the Norwegian University of Science and Technology (NTNU).'
       }
     },
     about: {
       heading: 'About me',
-      bio1: 'I studied Computer Engineering and Business at the University of Alicante. The reader I built for one thesis uses an example about Norway, the country I studied for the other.',
+      bio1: 'I studied Computer Engineering and Business at the University of Alicante, including an Erasmus semester at NTNU (Trondheim, Norway). The reader I built for one thesis uses an example about the country I studied for the other.',
       bio2: 'I’ve also refereed competitive football since 2021. On the pitch I’ve learned to make decisions under pressure, explain them and resolve disagreements.',
       factLangLabel: 'Languages',
       factLangValue: 'Native Spanish, English (Cambridge C1 Advanced), and German A1.',
       factLocationLabel: 'Location',
-      factLocationValue: 'Alicante, Spain.'
+      factLocationValue: 'Alicante, Spain · Open to relocation.'
     },
     skills: {
       dataTitle: 'Data and engineering',
-      dataBody: 'Python, SQL, Snowflake, Power BI, Medallion Architecture, Data Pipelines, Machine Learning, LLM APIs, Git, and DevOps.',
+      dataBody: 'Python, SQL, Snowflake, Power BI, Medallion Architecture, Data Pipelines, Machine Learning, LLM APIs, Docker, Git, and CI/CD.',
       csTitle: 'Computer science',
-      csBody: 'Intelligent systems, database management, data structures, and object-oriented programming.',
+      csBody: 'React, TypeScript, FastAPI, PostgreSQL, intelligent systems, data structures, and automated testing.',
       bizTitle: 'Business and finance',
       bizBody: 'Strategic management, economic policy, macroeconomic analysis, and financial accounting.'
     },
